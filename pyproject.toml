@@ -11,6 +11,8 @@ dependencies = ["networkx>=3.4", "numpy>=2.1", "pandas>=2.2"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+figures = ["matplotlib>=3.9"]
+dashboard = ["streamlit>=1.40", "plotly>=6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

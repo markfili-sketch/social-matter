@@ -1,0 +1,11 @@
+{
+  "description": "One row per time step. Step 0 holds the initial sharers. A node is exposed when at least one neighbor shares in the recorded state.",
+  "unique": ["run_id", "step"],
+  "columns": {
+    "run_id": {"type": "string"},
+    "step": {"type": "integer", "min": 0},
+    "exposed_count": {"type": "integer", "min": 0},
+    "shared_count": {"type": "integer", "min": 0},
+    "new_shared_count": {"type": "integer", "min": 0}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "description": "One row per run. Shares are fractions from 0 to 1. Outcome columns are empty when status is failed, and note explains why.",
+  "unique": ["run_id"],
+  "columns": {
+    "run_id": {"type": "string"},
+    "pair_id": {"type": "string"},
+    "experiment_id": {"type": "string"},
+    "graph_id": {"type": "string"},
+    "seed_graph": {"type": "integer", "min": 0},
+    "seed_initial": {"type": "integer", "min": 0},
+    "n": {"type": "integer", "min": 1},
+    "k": {"type": "integer", "min": 1},
+    "n_initial": {"type": "integer", "min": 0},
+    "arm": {"type": "string", "values": ["low", "high"]},
+    "cross_edge_share": {"type": "number", "min": 0, "max": 1, "outcome": true},
+    "origin_group": {"type": "integer", "min": 0, "nullable": true, "note": "Empty when initial nodes are spread over groups (EXP-06)."},
+    "final_external_share": {"type": "number", "min": 0, "max": 1, "nullable": true, "note": "Empty when there is no single origin group (EXP-06)."},
+    "final_share": {"type": "number", "min": 0, "max": 1, "outcome": true},
+    "final_inactive_share": {"type": "number", "min": 0, "max": 1, "outcome": true, "note": "Share of initially inactive nodes that shared."},
+    "exposed_share": {"type": "number", "min": 0, "max": 1, "outcome": true},
+    "groups_reached": {"type": "integer", "min": 0, "outcome": true},
+    "steps_to_stop": {"type": "integer", "min": 0, "outcome": true, "note": "Steps with new sharers."},
+    "status": {"type": "string", "values": ["ok", "failed"]},
+    "note": {"type": "string", "nullable": true},
+    "commit": {"type": "string"}
+  }
+}

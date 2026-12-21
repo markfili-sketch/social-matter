@@ -1,0 +1,29 @@
+{
+  "config": {
+    "path": "example.toml",
+    "sha256": "b2e5abbb6443eee289befb52af943f10ce29a489ca8fb25705f9650a157c469d"
+  },
+  "commit": "93140f3a38b61d2c17fcdda7af3facf375f14245",
+  "python": "3.13.18",
+  "packages": {
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "groups": "node i belongs to group i // group_size",
+  "sha256_uncompressed": {
+    "runs": "81a772ca61eb7b8e419b193013d57e52d7192d0a7dfa5bee08bb312a5ca3a8b0",
+    "steps": "973d923106ac84af2caee1f41f1bb6109ca18cb2c88121c9c759bee67dd03768",
+    "graphs": "fa938840cea5fb514b730a10592b64dacf11eb3961f4a7b30e6e69df67c720f0",
+    "edges": "28cc3b886f22e82af5a3445fe39e2afd508e7b454d2535922e673fe929988861",
+    "initial": "5c2ab8f4b66bfc95ce1f63bcbde838395e632db9981aea9f3e2a55b057f459d8"
+  },
+  "rows": {
+    "runs": 4,
+    "steps": 46,
+    "graphs": 4,
+    "edges": 3200,
+    "initial": 2
+  },
+  "failed_runs": 0
+}

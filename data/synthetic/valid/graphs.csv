@@ -1,0 +1,5 @@
+graph_id,restarts,cross_edge_share,triangles,mean_distance,min_degree,max_degree
+example-lattice50-0000-low,0,0.10125,889,3.713467336683417,8,8
+example-lattice50-0000-high,0,0.5,189,2.850100502512563,8,8
+example-lattice50-0001-low,0,0.10125,864,3.8018592964824123,8,8
+example-lattice50-0001-high,0,0.5,152,2.848291457286432,8,8

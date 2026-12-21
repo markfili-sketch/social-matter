@@ -1,0 +1,19 @@
+# Small set used by the tests and the interface. Not evidence.
+stage = "example"
+
+[seeds]
+graph = 1000
+initial = 2000
+
+[design]
+groups = 4
+group_size = 50
+degree = 8
+cross_shares = [0.1, 0.5]
+tolerance = 0.02
+pairs = 2
+
+[[experiment]]
+id = "EXP-03"
+k = 2
+initial = 5
