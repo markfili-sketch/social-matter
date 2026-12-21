@@ -1,4 +1,4 @@
-.PHONY: install test demo pilot main analysis verify
+.PHONY: install test demo pilot main analysis verify reproduce
 install:
 	python -m pip install -r requirements.lock
 	python -m pip install --no-deps -e .
@@ -15,3 +15,8 @@ analysis:
 	python analysis/analyze.py results/main figures/main
 verify:
 	python -m replication.recompute results/main
+reproduce:
+	python -m social_matter.experiment configs/main.toml build/reproduced
+	python analysis/analyze.py build/reproduced build/figures
+	python -m replication.recompute build/reproduced
+	python -m replication.compare results/main build/reproduced
