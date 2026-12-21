@@ -17,9 +17,23 @@ on 40 random 200-node graphs.
 
 ## Limits
 
-- These are software controls. They are not evidence about the main question,
-  EXP-03, which has not been run.
+- These are software controls. They are not evidence about the main question.
 - The two implementations use different algorithms but have the same author, so
   they could share a misreading of the specification. This is a self-review.
 - "Exposed" counts every node with at least one active neighbor, including nodes
   that already share. An initial sharer with no active neighbor is not exposed.
+
+# Main results (SM19)
+
+`make reproduce` runs all 13,000 runs again, recomputes them with the second
+implementation and compares every file with `results/main`.
+
+| Date | Environment | Result |
+|---|---|---|
+| 2026-12-21 | Fresh clone and virtual environment, Python 3.13, locked dependencies | All six files identical, 0 discrepancies |
+| Every relevant push | GitHub Actions, Python 3.12 (`reproduce.yml`) | See the workflow history |
+
+Main BCa interval 0.54 to 5.72 points; percentile interval of the second
+implementation 0.57 to 5.69. Both ends agree within the 0.5-point tolerance.
+
+The main runs used commit `8acdaeb`, after the protocol commit `737264f`.

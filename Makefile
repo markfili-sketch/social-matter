@@ -1,4 +1,4 @@
-.PHONY: install test demo pilot main analysis verify reproduce
+.PHONY: install test demo pilot main analysis verify reproduce dashboard paper
 install:
 	python -m pip install -r requirements.lock
 	python -m pip install --no-deps -e .
@@ -20,3 +20,8 @@ reproduce:
 	python analysis/analyze.py build/reproduced build/figures
 	python -m replication.recompute build/reproduced
 	python -m replication.compare results/main build/reproduced
+dashboard:
+	streamlit run dashboard/app.py
+paper: analysis
+	python analysis/exploratory.py results/main
+	python paper/build.py

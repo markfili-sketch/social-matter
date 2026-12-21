@@ -1,0 +1,10 @@
+claim_id,claim,source,experiment_id,file,figure,reviewer,limitation
+CLM-01,More cross-group ties slightly increased mean external reach in the main comparison,,EXP-03,results/main/summary.csv,figures/main/differences.png,self-review,Small effect; interval close to zero; one configuration
+CLM-02,The sign of the difference changes with the number of initial nodes and the network size,,EXP-04,results/main/summary.csv,figures/main/differences.png,self-review,Descriptive; no correction for multiple comparisons
+CLM-03,The sign also changes with the procedure that builds the networks,,EXP-05,results/main/summary.csv,figures/main/differences.png,self-review,Only two procedures compared
+CLM-04,Outcomes are close to all or nothing,,EXP-03,results/main/runs.csv,figures/main/outcomes.png,self-review,200-node networks with uniform nodes
+CLM-05,Small runs fail at the group border at 10% and before filling the origin group at 50%,,EXP-03,results/main/small_runs_exploratory.csv,,self-review,Exploratory; added after seeing the results
+CLM-06,With threshold one everyone shares and with no initial node nobody does,docs/model.md THM-002 and THM-003,EXP-01 and EXP-02,results/main/runs.csv,,self-review,Follows from the rule; used as a software control
+CLM-07,Two implementations agree on all 13000 runs,,all,docs/reproduction.md,,self-review,Same author for both implementations
+CLM-08,Reinforcement and reach pull in opposite directions,REF-003; REF-004; REF-005; REF-007; REF-010,,literature/review.md,,self-review,Some sources read only as abstracts
+CLM-09,The project claims no novelty,docs/decisions.md D-01,,literature/review.md,,self-review,No systematic database search

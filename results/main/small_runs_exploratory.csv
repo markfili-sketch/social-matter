@@ -1,0 +1,14 @@
+experiment_id,arm,small_runs,filled_origin
+EXP-03,high,50,0
+EXP-03,low,75,74
+EXP-04-initial10,low,74,74
+EXP-04-initial3,high,458,0
+EXP-04-initial3,low,282,54
+EXP-04-k3,high,800,0
+EXP-04-k3,low,799,312
+EXP-04-k3-initial10,high,799,0
+EXP-04-k3-initial10,low,799,795
+EXP-04-n400,high,340,0
+EXP-04-n400,low,102,2
+EXP-05,high,116,0
+EXP-05,low,37,37

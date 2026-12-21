@@ -11,24 +11,44 @@ or truth, and its results do not transfer to real populations by themselves.
 - Full plan (Italian): [PROJECT_PLAN.md](PROJECT_PLAN.md)
 - Working rules: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-## Status
+## Result
 
-The synchronous threshold simulator works and passes the control experiments
-EXP-00, EXP-01 and EXP-02. See [docs/reproduction.md](docs/reproduction.md).
-The main comparison (EXP-03) has not been run, so there is no scientific result.
+With 800 matched pairs, raising the cross-group share of ties from 10% to 50%
+increased the mean external reach by 3.1 percentage points (95% interval 0.5 to
+5.7). **This does not generalize across our own variants:** the sign reverses with
+fewer initial sharers, larger groups or a second way of building the networks.
+
+![Paired differences](figures/main/differences.png)
+
+This is an open teaching replication. It claims no novelty, and every review so far
+is a self-review. Read the [paper draft](paper/paper.md), the
+[beginner's guide](docs/guide.md) or the [review report](docs/review-report.md).
 
 ## Use
 
 Requires Python 3.12 or later. Work in a virtual environment.
 
-| Command | Underlying Python command |
-|---|---|
-| `make install` | `python -m pip install -r requirements.lock && python -m pip install --no-deps -e .` |
-| `make test` | `python -m pytest -q` |
-| `make demo` | `python -m social_matter` |
+| Command | What it does | Underlying command |
+|---|---|---|
+| `make install` | Install locked dependencies | `python -m pip install -r requirements.lock && python -m pip install --no-deps -e .` |
+| `make test` | Run the tests | `python -m pytest -q` |
+| `make demo` | Print the four-node example | `python -m social_matter` |
+| `make dashboard` | Open the interface | `streamlit run dashboard/app.py` |
+| `make reproduce` | Repeat and compare the main results (about 3 minutes on 4 cores) | See `Makefile` |
+| `make paper` | Rebuild tables, figures and paper from saved results | See `Makefile` |
 
 ## Layout
 
-- `src/social_matter/`: simulation engine
-- `replication/`: second implementation, which never imports the engine
-- `tests/`: control experiments and cross-check
+| Path | Content |
+|---|---|
+| `src/social_matter/` | Engine, network pairs, record checks, statistics, experiment runner |
+| `replication/` | Second implementation, which never imports the engine |
+| `configs/`, `schemas/` | Experiment settings and file formats |
+| `results/`, `figures/` | Saved pilot and main results |
+| `analysis/`, `paper/` | Analysis scripts and paper draft |
+| `dashboard/` | Interactive interface |
+| `docs/`, `literature/` | Specification, protocol, ethics, guide, decisions, sources |
+
+## License
+
+None chosen yet, so all rights are reserved.

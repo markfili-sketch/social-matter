@@ -8,3 +8,6 @@
 | D-04 | 2026-12-21 | `runs.csv` has columns beyond the plan: `n_initial`, `arm`, `final_share`, `final_inactive_share`, `exposed_share`, `groups_reached`, `steps_to_stop`, `note`. | Needed for the secondary measures of section 4.4 and for EXP-06. |
 | D-05 | 2026-12-21 | EXP-05 starts from a random regular graph and reduces cross-group ties. | It reaches the same shares without ever building a lattice. |
 | D-06 | 2026-12-21 | 800 pairs per experiment in the main runs. | Pilot variability and a 3-point margin. See `docs/pilot-report.md`. |
+| D-07 | 2026-12-21 | The frozen protocol is commit `737264f`. The tag `protocol-v1` named in it could not be pushed and exists only locally. | The hosting access used for this work refuses tags. The commit hash identifies the same content. |
+| D-08 | 2026-12-21 | After the freeze, worker processes start with `spawn` (`8acdaeb`), before the main runs. | Avoids a deadlock risk. Results do not depend on the number of workers, and a test checks it. |
+| D-09 | 2026-12-21 | `analysis/exploratory.py` was added after seeing the main results. | It describes how runs stay small. It is labeled exploratory everywhere. |
