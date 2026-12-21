@@ -1,5 +1,7 @@
 # Community Structure and Narrative Sharing in Synthetic Social Networks: A Paired Threshold Simulation
 
+**Author.** Markiyan Filipchuk
+
 **Status.** Draft of an open teaching replication. Self-reviewed only, not
 submitted, no license chosen. Reference codes refer to
 [references.bib](../literature/references.bib).
@@ -178,5 +180,4 @@ and the construction of the network. We did not isolate either effect.
 Code, configurations, seeds, edges and results are in this repository, which is
 currently private. The author is responsible for the content. AI tools were used to
 draft code and text and to search the literature. There is no external data and no
-human participant. The authorship line and license are to be decided before any
-release.
+human participant. No license has been chosen, so all rights are reserved.

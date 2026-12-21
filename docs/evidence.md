@@ -27,4 +27,4 @@ the task in the last column. Dependencies constrain closing (plan, section 5).
 | SM20 | `dashboard/` | Ready, after SM14 and SM18 |
 | SM21 | [paper.md](../paper/paper.md), `paper/claims.csv` | Ready, after SM13 |
 | SM22 | [review-report.md](review-report.md) | Ready, after SM21 |
-| SM23 | [release-checklist.md](release-checklist.md) | Needs author names and licenses from the owner |
+| SM23 | [release-checklist.md](release-checklist.md) | Needs a license decision from the owner |

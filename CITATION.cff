@@ -1,7 +1,9 @@
 cff-version: 1.2.0
-message: "Draft. Author names and license are to be confirmed before any release."
+message: "Draft, not released. All rights reserved."
 title: "SOCIAL MATTER: a paired threshold simulation on synthetic networks"
 type: software
 version: 0.1.0
 authors:
-  - alias: markfili-sketch
+  - family-names: Filipchuk
+    given-names: Markiyan
+    alias: markfili-sketch
