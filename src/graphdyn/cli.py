@@ -9,7 +9,8 @@ from pathlib import Path
 
 from .engine import simulate
 from .registry import NETWORKS, RULES
-from .runner import STEPS, prepare, save, stream
+from .replay import replay
+from .runner import STEPS, preflight, prepare, save, stream
 from .scenario import load
 
 
@@ -26,6 +27,8 @@ def main(argv=None, prog="graphdyn", modules=()) -> int:
     trace.add_argument("scenario", type=Path)
     trace.add_argument("--run", type=int, default=0)
     trace.add_argument("--point", type=int, default=0, help="number of the tested setting")
+    again = commands.add_parser("replay", help="repeat a run saved by the browser simulator")
+    again.add_argument("file", type=Path)
     commands.add_parser("list", help="list rules, networks and their settings")
     args = parser.parse_args(argv)
     try:
@@ -49,6 +52,7 @@ def _run(args, modules) -> int:
 def _check(args, modules) -> int:
     for path in args.scenario:
         scenario = load(path)
+        preflight(scenario)
         points = len(scenario.points())
         print(f"{path}: correct, {points} settings, {points * scenario.runs} runs")
     return 0
@@ -65,6 +69,12 @@ def _trace(args, modules) -> int:
     print(json.dumps({"setting": points[args.point], "stop": result.stop, "period": result.period,
                       "steps": [{name: int((row == s).sum()) for s, name in enumerate(rule.states)}
                                 for row in result.states]}, indent=1))
+    return 0
+
+
+def _replay(args, modules) -> int:
+    for name, steps in replay(json.loads(args.file.read_text(encoding="utf-8"))):
+        print(f"{name}: {steps} steps, identical")
     return 0
 
 

@@ -66,12 +66,13 @@
       return this.cross >= target * m - 1e-9;
     }
 
-    /* Shuffle within-group edges only. strength 1 means ten tries per edge. */
+    /* Swap edges inside groups only. All four ends share a group, so every edge between
+       groups stays exactly as it is. strength 1 means ten tries per edge. */
     loosen(strength, r) {
-      const m = this.edges.length;
+      const m = this.edges.length, g = (v) => this.group(v);
       for (let t = 0; t < 10 * m * strength; t++)
-        this.swap(pick(r, m), pick(r, m), r() < 0.5, (gain, a, b, c) =>
-          this.group(a) === this.group(b) && this.group(a) === this.group(c) && gain === 0);
+        this.swap(pick(r, m), pick(r, m), r() < 0.5, (gain, a, b, c, d) =>
+          g(a) === g(b) && g(a) === g(c) && g(a) === g(d));
     }
 
     triangles() {
@@ -113,14 +114,21 @@
     return null;
   }
 
-  /* Starters (`nodes`), people who start a correction (`others`), and the origin group. */
-  function initial(p, seed) {
+  /* The most people who can start, together with those who start the correction. */
+  const capacity = (p) => (p.spread ? p.groups * p.size - 1 : p.size);
+
+  /* Starters (`nodes`), people who start a correction (`others`), and the origin group.
+     `chosen`: starters picked by hand. Impossible numbers are an error, never cut. */
+  function initial(p, seed, chosen) {
     const origin = seed % p.groups;
     const all = Array.from({ length: p.groups * p.size }, (_, i) => i);
     const from = p.spread ? all : all.filter((i) => Math.floor(i / p.size) === origin);
-    const nodes = sample(random((seed * 69069 + 12345) >>> 0), from, Math.min(p.initial, from.length));
+    if (!chosen && p.initial > from.length) throw new RangeError("too many starters");
+    const nodes = chosen || sample(random((seed * 69069 + 12345) >>> 0), from, p.initial);
     const taken = new Set(nodes), rest = from.filter((i) => !taken.has(i));
-    const others = sample(random((seed * 49157 + 31) >>> 0), rest, Math.min(p.correctors || 0, rest.length));
+    const wanted = p.rule === "competing" ? p.correctors || 0 : 0;
+    if (wanted > rest.length) throw new RangeError("too many people for the correction");
+    const others = sample(random((seed * 49157 + 31) >>> 0), rest, wanted);
     return { nodes, others, origin };
   }
 
@@ -147,8 +155,7 @@
     }[p.rule]();
     const seedings = [{ step: 0, nodes: start.nodes, state: 1 }];
     if (p.rule === "competing" && corrected) {
-      const first = new Set(start.nodes);
-      seedings.push({ step: p.delay, nodes: start.others.filter((v) => !first.has(v)), state: 2 });
+      seedings.push({ step: p.delay, nodes: start.others, state: 2 });
     }
     const rows = [], r = random((seed * 91193 + 5) >>> 0);
     const draw = (t, i) => {
@@ -165,6 +172,31 @@
     if (kind === "chance") for (const f of run.frames) f.forEach((x, i) => x === 1 && (out[i] = 1));
     else for (const f of end) f.forEach((x, i) => x === 1 && (out[i] += 1 / end.length));
     return out;
+  }
+
+  /* Without one origin group: the share of people who did not start anything. */
+  function summaryOthers(net, value, start) {
+    const out = new Set([...start.nodes, ...start.others]);
+    let sum = 0;
+    for (let v = 0; v < net.n; v++) if (!out.has(v)) sum += value[v];
+    const external = sum / Math.max(1, net.n - out.size);
+    return { external, kind: external >= 0.5 - EPS ? "cascade" : "short" };
+  }
+
+  /* The result of a run. One cut by the step limit is unresolved, unless it is already a
+     cascade that cannot be undone. `single`: all starters are in the origin group. */
+  function verdict(net, run, rule, start, single) {
+    const value = reached(net, run, rule.kind);
+    const got = single ? summary(net, value, start.origin) : summaryOthers(net, value, start);
+    const lasting = rule.kind === "reversible" ? !rule.off.some((x) => x) : true;
+    if (run.stop === "limit" && !(got.kind === "cascade" && lasting)) got.kind = "unresolved";
+    return got;
+  }
+
+  function wilson(hits, n) {
+    const z2 = 1.959963984540054 ** 2, p = hits / n, c = (p + z2 / (2 * n)) / (1 + z2 / n);
+    const h = Math.sqrt(z2 * (p * (1 - p) / n + z2 / (4 * n * n))) / (1 + z2 / n);
+    return [Math.max(0, c - h), Math.min(1, c + h)];
   }
 
   function summary(net, value, origin) {
@@ -220,8 +252,12 @@
     const next = RULES[rule.kind](rule), random = rule.kind === "chance", n = net.n;
     const pinned = new Uint8Array(n), last = Math.max(0, ...seedings.map((s) => s.step));
     const near = net.near.map((set) => [...set]);
+    let changed = 0; // people moved from one side to the other by a delayed start
     const seed = (state, t) => {
-      for (const s of seedings) if (s.step === t) for (const v of s.nodes) state[v] = s.state, pinned[v] = +!!s.pinned;
+      for (const s of seedings) if (s.step === t) for (const v of s.nodes) {
+        if (state[v] && state[v] !== s.state) changed++;
+        state[v] = s.state, pinned[v] = +!!s.pinned;
+      }
       return state;
     };
     const advance = (state, pick) => state.map((own, i) => {
@@ -234,19 +270,19 @@
     for (let t = 0; t <= maxSteps; t++) {
       const state = frames[t], settled = advance(state, zero);
       if (t >= last) {
-        if (settled.every((x, i) => x === state[i])) return { frames, stop: "stable", period: 0 };
+        if (settled.every((x, i) => x === state[i])) return { frames, stop: "stable", period: 0, changed };
         if (!random) {
           const key = state.join("");
-          if (seen.has(key)) return { frames, stop: "cycle", period: t - seen.get(key) };
+          if (seen.has(key)) return { frames, stop: "cycle", period: t - seen.get(key), changed };
           seen.set(key, t);
         }
       }
       if (t < maxSteps) frames.push(seed(random ? advance(state, (i) => draw(t, i)) : settled, t + 1));
     }
-    return { frames, stop: "limit", period: 0 };
+    return { frames, stop: "limit", period: 0, changed };
   }
 
-  const api = { evolve, setup, reached, summary, random, Network, rings, build, initial, thresholds, run, outcome };
+  const api = { evolve, setup, reached, summary, verdict, wilson, capacity, random, Network, rings, build, initial, thresholds, run, outcome };
   if (typeof module !== "undefined") module.exports = api;
   else root.Engine = api;
 })(typeof self !== "undefined" ? self : this);

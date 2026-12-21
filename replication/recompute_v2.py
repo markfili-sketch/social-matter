@@ -28,7 +28,7 @@ def coin_p(a, b):
     """Exact two-sided p-value, as a sum of outcomes no more likely than (a, b)."""
     n = a + b
     weight = [Fraction(factorial(n), factorial(i) * factorial(n - i)) for i in range(n + 1)]
-    return float(sum(w for w in weight if w <= weight[a]) / 2**n)
+    return sum(w for w in weight if w <= weight[a]) / 2**n
 
 
 def recompute(folder):
@@ -89,20 +89,36 @@ def recompute(folder):
 
 def check_tests(folder, results, plan):
     """Compare tests.csv with p-values computed here."""
-    p = []
+    p, facts = [], []
     for t in plan["contrast"]:
         a, b = results[t["experiment"], t["first"]], results[t["experiment"], t["second"]]
-        p.append(coin_p(sum(a[s] == "cascade" != b[s] for s in a),
-                        sum(b[s] == "cascade" != a[s] for s in a)))
+        facts.append((t["id"], t["experiment"], t["first"], t["second"], len(a),
+                      sum(a[s] == "cascade" != b[s] for s in a),
+                      sum(b[s] == "cascade" != a[s] for s in a)))
+        p.append(coin_p(*facts[-1][-2:]))
     for t in plan["failure_mode"]:
         values = list(results[t["experiment"], t["arm"]].values())
-        p.append(coin_p(values.count("border"), values.count("ignition")))
-    adjusted = [min(1.0, max(q * sum(x >= q for x in p) for q in p if q <= own)) for own in p]
+        ignition, border = values.count("ignition"), values.count("border")
+        facts.append((t["id"], t["experiment"], t["arm"], None, ignition + border, ignition, border))
+        p.append(coin_p(border, ignition))
+    adjusted = [min(Fraction(1), max(q * sum(x >= q for x in p) for q in p if q <= own)) for own in p]
     with open(Path(folder) / "tests.csv", newline="") as f:
         rows = list(csv.DictReader(f))
-    return [r["test_id"] for r, a, b in zip(rows, p, adjusted, strict=True)
-            if abs(float(r["p_value"]) - a) > 1e-4 * a + 1e-12
-            or abs(float(r["p_holm"]) - b) > 1e-4 * b + 1e-12]
+    saved = {r["test_id"]: r for r in rows}
+    if len(saved) != len(rows) or set(saved) != {fact[0] for fact in facts}:
+        return ["list"]
+    # Matched by name, with counts and probabilities. Relative error only: a zero is wrong.
+    close = lambda text, exact: abs(Fraction(text) - exact) <= exact / 10**5  # noqa: E731
+    wrong = []
+    for (name, experiment, first, second, sets, lost, won), a, b in zip(facts, p, adjusted):
+        r = saved[name]
+        same = (r["experiment_id"] == experiment and r["first"] == first
+                and (second is None or r["second"] == second)
+                and [int(r[c]) for c in ("sets", "only_first", "only_second")] == [sets, lost, won]
+                and close(r["p_value"], a) and close(r["p_holm"], b))
+        if not same:
+            wrong.append(name)
+    return wrong
 
 
 def main():

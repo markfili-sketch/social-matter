@@ -11,6 +11,8 @@ import pytest
 
 import social_matter
 from graphdyn import Chance, Competing, Network, Reversible, Seeding, Threshold, loop, simulate
+from graphdyn.replay import FORMAT
+from graphdyn.replay import replay as replay_file
 from replication.dynamics import replay
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -198,7 +200,37 @@ def test_loop_shows_memory_and_refuses_permanent_rules():
     (lambda: simulate(Network.from_edges(2, [(0, 1)]), Chance(0.5), []), "pass rng"),
     (lambda: simulate(Network.from_edges(2, [(0, 1)]), Threshold(1), [Seeding([5])]), "outside"),
     (lambda: simulate(Network.from_edges(2, [(0, 1)]), Threshold(1), [Seeding([0], 7)]), "state"),
+    (lambda: simulate(Network.from_edges(2, [(0, 1)]), Threshold(1), [Seeding([0.7])]), "whole"),
+    (lambda: simulate(Network.from_edges(2, [(0, 1)]), Threshold(1), [Seeding([True, False])]), "whole"),
+    (lambda: simulate(Network.from_edges(2, [(0, 1)]), Threshold(1), [Seeding([0], 1.5)]), "whole"),
 ])
 def test_wrong_input_is_refused(call, message):
     with pytest.raises(ValueError, match=message):
         call()
+
+
+def test_numpy_whole_numbers_are_accepted():
+    network = Network.from_edges(2, [(0, 1)])
+    assert simulate(network, Threshold(1), [Seeding(np.array([1], dtype=np.uint8))]).share() == 1
+
+
+def test_state_at_a_step_after_the_end():
+    pair = Network.from_edges(2, [(0, 1)])
+    run = simulate(pair, Reversible(1, 1), [Seeding([0])])
+    assert (run.stop, run.period) == ("cycle", 2)
+    assert [run.at(t, nodes=[0]) for t in range(6)] == [1, 0, 1, 0, 1, 0]
+
+
+def test_replay_of_a_saved_run():
+    case = random_case(2)  # the chance rule
+    rule, run = run_case(case)
+    saved = {"format": FORMAT, "runs": [{
+        "name": "A", "groups": [0] * case["n"], "edges": case["edges"], "rule": case["rule"],
+        "seedings": case["seedings"], "max_steps": MAX_STEPS, "draws": case["draws"],
+        "states": run.states.tolist(), "stop": run.stop, "period": run.period}]}
+    assert replay_file(saved) == [("A", run.steps)]
+    saved["runs"][0]["states"][-1][0] += 1
+    with pytest.raises(ValueError, match="differ"):
+        replay_file(saved)
+    with pytest.raises(ValueError, match="not a saved run"):
+        replay_file({"format": "other"})

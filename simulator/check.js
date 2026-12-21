@@ -15,7 +15,7 @@ if (process.argv[2] === "runs") {
   console.log(JSON.stringify(cases.map((c) => {
     const net = new E.Network(c.n, c.n, c.edges);
     const run = E.evolve(net, c.rule, c.seedings, (t, i) => c.draws[t][i], c.max_steps);
-    return { ...run, frames: run.frames.map((f) => [...f]) };
+    return { frames: run.frames.map((f) => [...f]), stop: run.stop, period: run.period };
   })));
 } else {
   const sets = +process.argv[3], shares = [0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7], out = {};

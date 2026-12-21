@@ -1,6 +1,11 @@
 {
   "scenario": "One contact can be enough",
   "scenario_sha256": "b617282b5563914bc589d1cefd00e3dc3cf1dc13add548cc0b222996b9976037",
+  "input_sha256": {},
+  "engine": {
+    "version": "0.2.0",
+    "graphdyn_sha256": "8aca0748d2f82d3735c0ad652b94aa1f806c569222a0ee87a5df9fa07c2c9c19"
+  },
   "python": "3.13.18",
   "packages": {
     "networkx": "3.7",
@@ -9,6 +14,6 @@
   },
   "sha256": {
     "runs.csv": "4a0d771ce771bcca303ee32c01554f463ac21ff4ddef329722798d58727921e3",
-    "summary.csv": "886699fa23827ba30f7d19eace937caf87b576aca9f6df989620ae0418c34fc3"
+    "summary.csv": "cc5bc87a13ea7347ef2c39a3bc625e48af60f531038b518a6bef463c057e60bd"
   }
 }

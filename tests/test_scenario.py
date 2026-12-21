@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 
 import social_matter.networks  # noqa: F401  (registers the grouped networks)
-from graphdyn.runner import prepare, run_scenario
+from graphdyn.runner import preflight, prepare, run_scenario, save
 from graphdyn.scenario import ScenarioError, draw_values, load, parse
 from social_matter.cli import main
 
@@ -69,6 +69,7 @@ def test_shipped_scenarios_are_correct(path):
     ("vary.0.key", "rule.missing", "not set"), ("vary.0.values", [], "at least one value"),
     ("vary.0.values", [0.1, "x"], "network.cross_share"),
     ("report", {"state": "c"}, "report.state"), ("report", {"when": "later"}, "report.when"),
+    ("report", {"among": "all"}, "report.among"), ("start.0.place", "anywhere", "report.among"),
     ("labels", {"c": "x"}, "labels"), ("loop", {"levels": [0, 1]}, "loop"),
 ])
 def test_errors_name_the_setting(path, value, message):
@@ -116,6 +117,7 @@ def test_command_line(tmp_path, capsys):
 name = "chain"
 runs = 2
 seed = 1
+report = { among = "others" }
 [network]
 kind = "edge-list"
 path = "edges.csv"
@@ -146,3 +148,85 @@ place = "hubs"
     (tmp_path / "groups.csv").write_text("node,group\na,x\n")
     assert main(["run", str(good), "--workers", "1"]) == 2
     assert "without a group" in capsys.readouterr().err
+
+
+# Defects found by the external review of 2026-12-22. Each test failed before its correction.
+
+def path_scenario(tmp_path, **changes):
+    """Seven nodes in a row, one starter, one contact needed."""
+    (tmp_path / "e.csv").write_text("source,target\n" + "".join(f"{i},{i + 1}\n" for i in range(6)))
+    return parse({"name": "path", "runs": 1, "seed": 1, "report": {"among": "others"},
+                  "network": {"kind": "edge-list", "path": "e.csv"},
+                  "rule": {"kind": "threshold", "threshold": 1}, "start": [{"count": 1}],
+                  **changes}, tmp_path)
+
+
+def test_runs_cut_by_the_limit_are_not_final(tmp_path):
+    cut = run_scenario(path_scenario(tmp_path, max_steps=1))
+    row = cut["summary"].iloc[0]
+    assert cut["runs"]["cascade"].isna().all()
+    assert (row["cascades"], row["unresolved"], row["cascade_low"], row["cascade_high"]) == (0, 1, 0, 1)
+    assert pd.isna(row["cascade_share"]) and pd.isna(row["mean_share_active"])
+    done = run_scenario(path_scenario(tmp_path, max_steps=10))["summary"].iloc[0]
+    assert (done["cascades"], done["unresolved"], done["cascade_share"]) == (1, 0, 1)
+
+
+def test_a_permanent_cascade_is_certain_before_the_end(tmp_path):
+    report = {"among": "others", "cascade": 0.1}
+    cut = run_scenario(path_scenario(tmp_path, max_steps=1, report=report))
+    assert cut["runs"]["stop"].eq("limit").all() and cut["runs"]["cascade"].eq(True).all()
+    rule = {"kind": "reversible", "on": 1, "off": 1}
+    cut = run_scenario(path_scenario(tmp_path, max_steps=1, report=report, rule=rule))
+    assert cut["runs"]["cascade"].isna().all()
+
+
+def test_a_horizon_makes_the_limit_part_of_the_question(tmp_path):
+    report = {"among": "others", "when": "horizon"}
+    row = run_scenario(path_scenario(tmp_path, max_steps=1, report=report))["summary"].iloc[0]
+    assert row["unresolved"] == 0 and row["cascade_share"] == 0
+
+
+@pytest.mark.parametrize("changes, message", [
+    ({"start": [{"count": 8}]}, "only 7 nodes available"),
+    ({"start": [{"count": 7}]}, "no node is left"),
+    ({"rule": {"kind": "reversible", "on": 1, "off": 0}, "loop": {"levels": [0, 1]}}, "never return"),
+    ({"report": {"among": "outside"}}, "one group"),
+])
+def test_impossible_plans_fail_before_the_run(tmp_path, changes, message):
+    with pytest.raises(ValueError, match=message):
+        preflight(path_scenario(tmp_path, **changes))
+
+
+def test_the_order_of_settings_does_not_matter(tmp_path):
+    mix = {"mix": {"0.1": 0.5, "0.9": 0.5}}
+    rules = [{"kind": "chance", "spread": mix, "stop": mix},
+             {"kind": "chance", "stop": mix, "spread": mix}]
+    first, second = (path_scenario(tmp_path, rule=rule) for rule in rules)
+    for run in range(5):
+        a, b = (prepare(s, s.plan({}), run)[1] for s in (first, second))
+        assert a.spread.tolist() == b.spread.tolist() and a.stop.tolist() == b.stop.tolist()
+
+
+def test_the_manifest_records_the_input_files(tmp_path):
+    (tmp_path / "s.toml").write_text(
+        'name = "p"\nruns = 1\nseed = 1\nreport = { among = "others" }\n[network]\nkind = "edge-list"\n'
+        'path = "e.csv"\n[rule]\nkind = "threshold"\nthreshold = 1\n[[start]]\ncount = 1\n')
+    sums = []
+    for text in ("source,target\na,b\nb,c\n", "source,target\na,b\nb,d\n"):
+        (tmp_path / "e.csv").write_text(text)
+        save(tmp_path / "s.toml", tmp_path / "out")
+        sums.append(json.loads((tmp_path / "out" / "manifest.json").read_text()))
+    assert sums[0]["scenario_sha256"] == sums[1]["scenario_sha256"]
+    assert sums[0]["input_sha256"] != sums[1]["input_sha256"]
+    assert sums[0]["engine"]["version"]
+
+
+def test_rewiring_inside_groups_leaves_the_rest_alone():
+    plain, mixed = (parse({**BASE, "vary": [], "network": {**BASE["network"], "inner_tries": t}})
+                    for t in (0, 5))
+    a, b = (prepare(s, s.plan({}), 0)[0] for s in (plain, mixed))
+    crossing = lambda net: {(int(x), int(y)) for x, y in zip(net.source, net.target)  # noqa: E731
+                            if net.groups[x] != net.groups[y]}
+    assert crossing(a) == crossing(b)
+    assert (a.reach == b.reach).all()
+    assert set(zip(a.source, a.target)) != set(zip(b.source, b.target))

@@ -86,6 +86,10 @@ class EdgeList:
     directed: bool = False
     groups: str = ""
 
+    def inputs(self) -> tuple:
+        """Files read by `build`, for the manifest."""
+        return tuple(x for x in (self.path, self.groups) if x)
+
     def build(self, rng, folder: Path) -> Network:
         edges = _read(folder / self.path, ("source", "target"))
         rows = _read(folder / self.groups, ("node", "group")) if self.groups else []

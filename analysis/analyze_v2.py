@@ -14,12 +14,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from social_matter.paired import binomial_two_sided, holm, mcnemar, wilson
+from social_matter.paired import binomial_exact, holm, mcnemar, scientific, wilson
 
 INK, MUTED, GRID = "#191919", "#666666", "#e7e7e7"
-OUTCOMES = {"cascade": ("#257de0", "Global cascade", None),
-            "border": ("#f47230", "Stopped at the border", "//"),
-            "ignition": ("#00b894", "Never filled the origin group", "..")}
+OUTCOMES = {"cascade": ("#257de0", "At least half outside", None),
+            "border": ("#f47230", "Origin group filled, less than half outside", "//"),
+            "ignition": ("#00b894", "Neither", "..")}
 
 
 def summarize(runs: pd.DataFrame) -> pd.DataFrame:
@@ -60,9 +60,12 @@ def confirm(runs: pd.DataFrame, plan: dict) -> pd.DataFrame:
                      "first": test["arm"], "second": "border among runs without a cascade",
                      "sets": total, "only_first": ignition, "only_second": border,
                      "difference": border / total if total else np.nan, "ci_low": low, "ci_high": high,
-                     "p_value": binomial_two_sided(border, total)})
+                     "p_value": None})
     table = pd.DataFrame(rows)
-    table["p_holm"] = holm(list(table["p_value"]))
+    # Exact fractions until the last moment: the smallest values do not fit in a float.
+    exact = [binomial_exact(int(b), int(a + b)) for a, b in zip(table["only_first"], table["only_second"])]
+    table["p_value"] = [scientific(p) for p in exact]
+    table["p_holm"] = [scientific(p) for p in holm(exact)]
     return table
 
 

@@ -81,3 +81,33 @@ for (const [, attributes, body] of html.matchAll(/<script([^>]*)>([\\s\\S]*?)<\\
     done = subprocess.run(["node", "-e", stub, str(ROOT / "simulator")],
                           capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr[-1500:]
+
+
+def test_loosening_keeps_every_edge_between_groups():
+    code = """
+const E = require(process.argv[1]), bad = [];
+const crossing = (g) => g.edges.filter(([a, b]) => g.group(a) !== g.group(b)).map((e) => e.slice().sort((x, y) => x - y).join()).sort().join(" ");
+for (let seed = 1; seed <= 20; seed++) for (const net of E.build({ groups: 4, size: 50, degree: 8 }, [0.05, 0.2, 0.6], seed)) {
+  const copy = net.copy(); copy.loosen(1, E.random(seed));
+  if (crossing(copy) !== crossing(net) || copy.near.some((s) => s.size !== 8)) bad.push(seed);
+}
+let refused = 0;
+try { E.initial({ groups: 4, size: 20, initial: 20, correctors: 5, rule: "competing" }, 1); } catch { refused = 1; }
+console.log(JSON.stringify([bad, refused]));
+"""
+    done = subprocess.run(["node", "-e", code, str(ROOT / "simulator" / "engine.js")],
+                          capture_output=True, text=True, check=True)
+    assert json.loads(done.stdout) == [[], 1]
+
+
+def test_a_run_cut_by_the_limit_has_no_verdict():
+    code = """
+const E = require(process.argv[1]);
+const net = new E.Network(8, 4, [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]);
+const start = { nodes: [0], others: [], origin: 0 }, rule = { kind: "threshold", threshold: Array(8).fill(1) };
+const kind = (max) => E.verdict(net, E.evolve(net, rule, [{ step: 0, nodes: [0], state: 1 }], null, max), rule, start, true).kind;
+console.log(JSON.stringify([2, 5, 6, 20].map(kind)));
+"""
+    done = subprocess.run(["node", "-e", code, str(ROOT / "simulator" / "engine.js")],
+                          capture_output=True, text=True, check=True)
+    assert json.loads(done.stdout) == ["unresolved", "cascade", "cascade", "cascade"]

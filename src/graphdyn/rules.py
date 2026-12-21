@@ -32,6 +32,11 @@ class Rule(ABC):
     def random(self) -> bool:
         return False
 
+    @property
+    def lasting(self) -> bool:
+        """True when a node never leaves a state other than rest."""
+        return self.permanent
+
     @abstractmethod
     def update(self, state: np.ndarray, counts: np.ndarray, draws: np.ndarray) -> np.ndarray:
         """Next state of all nodes. Must not change its arguments."""
@@ -89,6 +94,10 @@ class Reversible(Rule):
         _whole("off", self.off, 0)
         if (np.asarray(self.off) > np.asarray(self.on)).any():
             raise ValueError("off must not be larger than on")
+
+    @property
+    def lasting(self):
+        return not np.any(self.off)
 
     def update(self, state, counts, draws):
         return np.where(state == 1, counts[1] >= self.off, counts[1] >= self.on).astype(state.dtype)
@@ -150,6 +159,10 @@ class Competing(Rule):
         _probability("echo", self.echo)
         if self.tie not in ("a", "b", "more"):
             raise ValueError("tie must be a, b or more")
+
+    @property
+    def lasting(self):
+        return not np.any(self.switch)
 
     def update(self, state, counts, draws):
         heard_a, heard_b = counts[1] + self.echo * counts[2], counts[2]

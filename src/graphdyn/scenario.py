@@ -39,12 +39,16 @@ class Start:
 class Report:
     """Which state to follow, and the external share that counts as a cascade.
 
-    when: `end` counts nodes in that state when the run stops. `ever` counts nodes that
-    were in it at any time, for rules where nodes move on.
+    when: `end` counts nodes in that state when nothing changes any more. `ever` counts
+    nodes that were in it at any time, for rules where nodes move on. `horizon` counts
+    them at step `max_steps`, which then is part of the question.
+    among: `outside` counts nodes outside the origin group. `others` counts all nodes that
+    no [[start]] chose. It is the one to use when starters are not in a single group.
     """
 
     state: str = ""
     when: str = "end"
+    among: str = "outside"
     cascade: float = 0.5
 
 
@@ -181,8 +185,10 @@ def parse(table: dict, folder: Path = Path(".")) -> Scenario:
         raise ScenarioError("scenario: add at least one [[start]]")
     if not 0 < scenario.report.cascade <= 1:
         raise ScenarioError("report.cascade: must be above 0 and at most 1")
-    if scenario.report.when not in ("end", "ever"):
-        raise ScenarioError("report.when: use end or ever")
+    if scenario.report.when not in ("end", "ever", "horizon"):
+        raise ScenarioError("report.when: use end, ever or horizon")
+    if scenario.report.among not in ("outside", "others"):
+        raise ScenarioError("report.among: use outside or others")
     keys = [v.key for v in scenario.vary]
     if len(set(keys)) != len(keys) or any(not v.values for v in scenario.vary):
         raise ScenarioError("vary: each key appears once and needs at least one value")
@@ -190,6 +196,12 @@ def parse(table: dict, folder: Path = Path(".")) -> Scenario:
     for plan in plans:
         if scenario.report.state and scenario.report.state not in plan.rule.states:
             raise ScenarioError(f"report.state: the rule has {', '.join(plan.rule.states)}")
+        followed = scenario.report.state or plan.rule.states[1]
+        if scenario.report.among == "outside" and any(
+                s.place != "origin" for s in plan.starts
+                if (s.state or plan.rule.states[1]) == followed):
+            raise ScenarioError('report.among: these starters do not share one group, so "outside '
+                                'the origin group" has no meaning; set report.among = "others"')
         if unknown := set(scenario.labels) - set(plan.rule.states):
             raise ScenarioError(f"labels: unknown state {', '.join(sorted(unknown))}")
         if scenario.loop:

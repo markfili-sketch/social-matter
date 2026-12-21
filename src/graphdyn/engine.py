@@ -44,6 +44,16 @@ class Trajectory:
         end = self.states[-max(1, self.period):]
         return float(((end if nodes is None else end[:, nodes]) == state).mean())
 
+    def at(self, step: int, state: int = 1, nodes=None) -> float:
+        """Share of nodes in `state` at time `step`, also after the run ended."""
+        index = step
+        if step > self.steps:
+            if self.stop == "limit":
+                raise ValueError("the run stopped before this step")
+            index = self.steps - self.period + (step - self.steps) % max(1, self.period)
+        row = self.states[index]
+        return float(((row if nodes is None else row[nodes]) == state).mean())
+
     def ever(self, state: int = 1, nodes=None) -> float:
         """Share of nodes that were in `state` at any time."""
         was = (self.states == state).any(axis=0)
@@ -51,6 +61,16 @@ class Trajectory:
 
     def curve(self, state: int = 1) -> np.ndarray:
         return (self.states == state).mean(axis=1)
+
+
+def whole_numbers(values, what: str) -> np.ndarray:
+    """Node numbers as integers. Refuses 1.7, True and text instead of converting them."""
+    array = np.asarray(values)
+    if array.size == 0:
+        return np.zeros(0, dtype=np.int64)
+    if array.dtype.kind not in "iu":
+        raise ValueError(f"{what} must be whole numbers")
+    return array.astype(np.int64).reshape(-1)
 
 
 def simulate(network: Network, rule: Rule, seedings: Iterable[Seeding], *,
@@ -64,7 +84,9 @@ def simulate(network: Network, rule: Rule, seedings: Iterable[Seeding], *,
         raise ValueError("max_steps must not be negative")
     schedule: dict[int, list] = {}
     for seeding in seedings:
-        nodes = np.asarray(seeding.nodes, dtype=np.int64).reshape(-1)
+        nodes = whole_numbers(seeding.nodes, "node numbers")
+        whole_numbers([seeding.state], "states")
+        whole_numbers([seeding.step], "steps")
         if len(nodes) and (nodes.min() < 0 or nodes.max() >= network.n):
             raise ValueError("a seeding names a node outside the network")
         if not 0 <= seeding.state < len(rule.states):
@@ -118,20 +140,23 @@ def loop(network: Network, rule: Rule, order: Sequence[int], levels: Sequence[in
 
     At each level the first `level` nodes of `order` are pinned, and the run continues
     from where the previous level ended. If the way down differs from the way up at the
-    same level, the outcome depends on history. Permanent rules are refused, because
+    same level, the outcome depends on history. After a level that reaches the step limit,
+    every later level is marked `limit` too, because it starts from an unfinished state.
+    Permanent rules are refused, because
     there the difference would only repeat the assumption.
     """
-    if rule.permanent or (hasattr(rule, "off") and not np.any(rule.off)):
+    if rule.lasting:
         raise ValueError("a loop needs a rule that lets nodes return to rest")
     levels = list(levels)
     if levels != sorted(set(levels)) or not levels or levels[0] < 0 or levels[-1] > len(order):
         raise ValueError("levels must increase and stay within the listed nodes")
-    current, rows = None, []
+    current, rows, cut = None, [], False
     path = [("up", v) for v in levels] + [("down", v) for v in levels[-2::-1]]
     for direction, level in path:
         run = simulate(network, rule, [Seeding(order[:level], state, pinned=True)],
                        max_steps=max_steps, rng=rng, initial=current)
         current = run.states[-1]
+        cut = cut or run.stop == "limit"
         rows.append({"direction": direction, "level": level, "share": run.share(state),
-                     "stop": run.stop})
+                     "stop": "limit" if cut else run.stop})
     return rows

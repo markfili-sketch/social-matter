@@ -1,0 +1,188 @@
+# Study 3, pilot. Not used for conclusions. See docs/protocol-v3.md.
+stage = "v3pilot"
+
+[seeds]
+graph = 700000
+initial = 710000
+
+[design]
+sets = 300
+k = 2
+tolerance = 0.005
+tries_per_edge = 5
+max_tries = 400000
+
+[family.lattice]
+start = "lattice"
+sizes = [50, 50, 50, 50]
+degrees = [8, 8, 8, 8]
+
+[family.unequal]
+start = "lattice"
+sizes = [20, 40, 60, 80]
+degrees = [8, 8, 8, 8]
+
+[family.degrees]
+start = "lattice"
+sizes = [50, 50, 50, 50]
+degrees = [6, 10, 6, 10]
+
+[family.random]
+start = "random"
+sizes = [50, 50, 50, 50]
+degrees = [8, 8, 8, 8]
+
+[[experiment]]
+id = "EXP-13"
+family = "lattice"
+initial = 3
+shares = [0.02, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70]
+treatments = ["base", "replaced-0.8"]
+
+[[experiment]]
+id = "EXP-14"
+family = "lattice"
+initial = 3
+shares = [0.10, 0.20]
+treatments = ["tries", "replaced-0.2", "replaced-0.5"]
+
+[[experiment]]
+id = "EXP-15-initial5"
+family = "lattice"
+initial = 5
+shares = [0.10, 0.20]
+treatments = ["base", "replaced-0.8"]
+
+[[experiment]]
+id = "EXP-15-initial10"
+family = "lattice"
+initial = 10
+shares = [0.10, 0.20]
+treatments = ["base", "replaced-0.8"]
+
+[[experiment]]
+id = "EXP-16"
+family = "lattice"
+initial = "group"
+shares = [0.02, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70]
+treatments = ["base", "replaced-0.8"]
+
+[[experiment]]
+id = "EXP-17-unequal"
+family = "unequal"
+initial = 3
+shares = [0.10, 0.20]
+treatments = ["base", "replaced-0.8"]
+
+[[experiment]]
+id = "EXP-17-degrees"
+family = "degrees"
+initial = 3
+shares = [0.10, 0.20]
+treatments = ["base", "replaced-0.8"]
+
+[[experiment]]
+id = "EXP-17-random"
+family = "random"
+initial = 3
+shares = [0.10, 0.20]
+treatments = ["base", "replaced-0.8"]
+
+# Tests. Each compares cascades (1 or 0) of the same set across arms, with weights.
+# D = (treated 20% - treated 10%) - (base 20% - base 10%).
+[[test]]
+id = "D"
+role = "primary"
+family = "lattice"
+initial = 3
+arms = [[0.20, "replaced-0.8"], [0.10, "replaced-0.8"], [0.20, "base"], [0.10, "base"]]
+weights = [1, -1, -1, 1]
+
+[[test]]
+id = "A1"
+role = "secondary"
+family = "lattice"
+initial = 3
+arms = [[0.20, "tries"], [0.10, "tries"], [0.20, "base"], [0.10, "base"]]
+weights = [1, -1, -1, 1]
+
+[[test]]
+id = "A2"
+role = "secondary"
+family = "lattice"
+initial = 3
+arms = [[0.20, "base"], [0.10, "base"]]
+weights = [1, -1]
+
+[[test]]
+id = "A3"
+role = "secondary"
+family = "lattice"
+initial = 3
+arms = [[0.20, "replaced-0.8"], [0.10, "replaced-0.8"]]
+weights = [1, -1]
+
+[[test]]
+id = "A4"
+role = "secondary"
+family = "lattice"
+initial = 3
+arms = [[0.10, "replaced-0.8"], [0.10, "base"]]
+weights = [1, -1]
+
+[[test]]
+id = "A5"
+role = "secondary"
+family = "lattice"
+initial = 3
+arms = [[0.50, "replaced-0.8"], [0.50, "base"]]
+weights = [1, -1]
+
+[[test]]
+id = "B1"
+role = "secondary"
+family = "lattice"
+initial = 5
+arms = [[0.20, "replaced-0.8"], [0.10, "replaced-0.8"], [0.20, "base"], [0.10, "base"]]
+weights = [1, -1, -1, 1]
+
+[[test]]
+id = "B2"
+role = "secondary"
+family = "lattice"
+initial = 10
+arms = [[0.20, "replaced-0.8"], [0.10, "replaced-0.8"], [0.20, "base"], [0.10, "base"]]
+weights = [1, -1, -1, 1]
+
+[[test]]
+id = "B3"
+role = "secondary"
+family = "unequal"
+initial = 3
+arms = [[0.20, "replaced-0.8"], [0.10, "replaced-0.8"], [0.20, "base"], [0.10, "base"]]
+weights = [1, -1, -1, 1]
+
+[[test]]
+id = "B4"
+role = "secondary"
+family = "degrees"
+initial = 3
+arms = [[0.20, "replaced-0.8"], [0.10, "replaced-0.8"], [0.20, "base"], [0.10, "base"]]
+weights = [1, -1, -1, 1]
+
+[[test]]
+id = "Z"
+role = "control"
+family = "random"
+initial = 3
+arms = [[0.20, "replaced-0.8"], [0.10, "replaced-0.8"], [0.20, "base"], [0.10, "base"]]
+weights = [1, -1, -1, 1]
+
+# Does a full origin group reach the others just as often after inner ties change?
+[[test]]
+id = "E"
+role = "control"
+family = "lattice"
+initial = "group"
+arms = [[0.10, "replaced-0.8"], [0.10, "base"]]
+weights = [1, -1]
