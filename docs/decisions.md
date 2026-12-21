@@ -11,3 +11,4 @@
 | D-07 | 2026-12-21 | The frozen protocol is commit `737264f`. The tag `protocol-v1` named in it could not be pushed and exists only locally. | The hosting access used for this work refuses tags. The commit hash identifies the same content. |
 | D-08 | 2026-12-21 | After the freeze, worker processes start with `spawn` (`8acdaeb`), before the main runs. | Avoids a deadlock risk. Results do not depend on the number of workers, and a test checks it. |
 | D-09 | 2026-12-21 | `analysis/exploratory.py` was added after seeing the main results. | It describes how runs stay small. It is labeled exploratory everywhere. |
+| D-10 | 2026-12-21 | No license for now: all rights reserved, repository private. Decided by the project owner. | MIT with CC BY 4.0, and GPL-3.0 with CC BY-SA 4.0, were considered. SM23 stays open. |
