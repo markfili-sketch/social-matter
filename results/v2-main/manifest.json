@@ -1,0 +1,24 @@
+{
+  "commit": "284d0ea5d02c0c00b3ae885c4ee58890582790b6",
+  "python": "3.13.18",
+  "packages": {
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "config_sha256": "007a2d3165463c06a4cd9620a63037043d6b072d29c46ead0272adf10b406eef",
+  "sha256_uncompressed": {
+    "runs": "23963fe8c0aed3a4c7a72579fd07e12d34389cb0d16bfd59973261a8e61e7de1",
+    "graphs": "e9f0133d1d5e40e9bc91be9b77c299219eb8332490a4ec57197c4f180c68c7b4",
+    "edges": "63043bb6bbc118f534e420f5b7f9e87a0bc62f00c2a06254957298967c20e092",
+    "initial": "757f79352caddcb0c8957be516fc518aecbd82a84a540c62e36534c5878758f3"
+  },
+  "rows": {
+    "runs": 200000,
+    "graphs": 24000,
+    "edges": 22400000,
+    "initial": 28000
+  },
+  "failed_runs": 0,
+  "note": "edges.csv.gz is not committed for version 2; rerun the configuration to rebuild it"
+}

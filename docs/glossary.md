@@ -11,6 +11,14 @@
 | External share | Sharing nodes outside the origin group, divided by all nodes outside it | 75 of 150 is 50% | 75 of the 100 exposed external nodes |
 | Step | One synchronous update | Step 1 reads only step 0 | An hour or a day |
 
+## Outcome classes (version 2)
+
+| Term | Meaning |
+|---|---|
+| Cascade | At least half of the external nodes shared |
+| Border failure | No cascade, and at least 90% of the origin group shared |
+| Ignition failure | No cascade, and less than 90% of the origin group shared |
+
 ## Social assumptions
 
 | Assumption | What it leaves out |

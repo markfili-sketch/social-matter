@@ -36,4 +36,8 @@ implementation and compares every file with `results/main`.
 Main BCa interval 0.54 to 5.72 points; percentile interval of the second
 implementation 0.57 to 5.69. Both ends agree within the 0.5-point tolerance.
 
-The main runs used commit `8acdaeb`, after the protocol commit `737264f`.
+The version 2 runs used commit `284d0ea`. All 200,000 were recomputed by the second
+implementation without discrepancies, including the 17 tests and their adjustment.
+`make v2-check` repeats the first 200 sets and compares every row.
+
+The main runs of version 1 used commit `8acdaeb`, after the protocol commit `737264f`.

@@ -1,4 +1,4 @@
-.PHONY: install test demo pilot main analysis verify reproduce dashboard paper
+.PHONY: install test demo pilot main analysis verify reproduce dashboard paper v2 v2-check
 install:
 	python -m pip install -r requirements.lock
 	python -m pip install --no-deps -e .
@@ -25,3 +25,15 @@ dashboard:
 paper: analysis
 	python analysis/exploratory.py results/main
 	python paper/build.py
+v2:
+	python -m social_matter.design configs/v2-main.toml build/v2
+	python analysis/analyze_v2.py build/v2 build/v2-figures
+	python -m replication.recompute_v2 build/v2
+	python -m replication.compare_v2 results/v2-main build/v2
+v2-check:
+	mkdir -p build
+	sed 's/^sets = .*/sets = 200/' configs/v2-main.toml > build/v2-200.toml
+	python -m social_matter.design build/v2-200.toml build/v2-200
+	python analysis/analyze_v2.py build/v2-200 build/v2-200-figures
+	python -m replication.recompute_v2 build/v2-200
+	python -m replication.compare_v2 results/v2-main build/v2-200

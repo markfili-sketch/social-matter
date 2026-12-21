@@ -1,0 +1,199 @@
+# Version 2 main runs. Frozen with docs/protocol-v2.md.
+stage = "v2main"
+
+[seeds]
+graph = 500000
+initial = 600000
+
+[design]
+groups = 4
+group_size = 50
+degree = 8
+tolerance = 0.005
+sets = 2000
+
+[[experiment]]
+id = "EXP-07-initial3"
+k = 2
+initial = 3
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-07-initial5"
+k = 2
+initial = 5
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-07-initial10"
+k = 2
+initial = 10
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-08-initial3"
+k = 2
+initial = 3
+arms = ["lattice-0.10", "matched-0.10-0.50", "lattice-0.50"]
+
+[[experiment]]
+id = "EXP-08-initial5"
+k = 2
+initial = 5
+arms = ["lattice-0.10", "matched-0.10-0.50", "lattice-0.50"]
+
+[[experiment]]
+id = "EXP-09"
+k = 2
+initial = 50
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-10-initial5"
+k = 2
+initial = 5
+group_size = 100
+arms = ["lattice-0.10", "lattice-0.50"]
+
+[[experiment]]
+id = "EXP-10-initial10"
+k = 2
+initial = 10
+group_size = 100
+arms = ["lattice-0.10", "lattice-0.50"]
+
+[[experiment]]
+id = "EXP-11-initial10"
+k = 3
+initial = 10
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-11-initial15"
+k = 3
+initial = 15
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-11-initial20"
+k = 3
+initial = 20
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-12-initial1"
+initial = 1
+threshold_mix = {1 = 0.05, 2 = 0.9, 3 = 0.05}
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-12-initial3"
+initial = 3
+threshold_mix = {1 = 0.05, 2 = 0.9, 3 = 0.05}
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-12-initial5"
+initial = 5
+threshold_mix = {1 = 0.05, 2 = 0.9, 3 = 0.05}
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[confirmatory.contrast]]
+id = "R1"
+experiment = "EXP-07-initial5"
+first = "lattice-0.10"
+second = "lattice-0.50"
+
+[[confirmatory.contrast]]
+id = "S1"
+experiment = "EXP-07-initial5"
+first = "lattice-0.05"
+second = "lattice-0.20"
+
+[[confirmatory.contrast]]
+id = "S2"
+experiment = "EXP-07-initial5"
+first = "lattice-0.20"
+second = "lattice-0.70"
+
+[[confirmatory.contrast]]
+id = "S3"
+experiment = "EXP-07-initial3"
+first = "lattice-0.05"
+second = "lattice-0.20"
+
+[[confirmatory.contrast]]
+id = "S4"
+experiment = "EXP-07-initial3"
+first = "lattice-0.20"
+second = "lattice-0.70"
+
+[[confirmatory.contrast]]
+id = "C1"
+experiment = "EXP-08-initial3"
+first = "lattice-0.10"
+second = "matched-0.10-0.50"
+
+[[confirmatory.contrast]]
+id = "C2"
+experiment = "EXP-08-initial3"
+first = "matched-0.10-0.50"
+second = "lattice-0.50"
+
+[[confirmatory.contrast]]
+id = "C3"
+experiment = "EXP-08-initial5"
+first = "lattice-0.10"
+second = "matched-0.10-0.50"
+
+[[confirmatory.contrast]]
+id = "C4"
+experiment = "EXP-08-initial5"
+first = "matched-0.10-0.50"
+second = "lattice-0.50"
+
+[[confirmatory.contrast]]
+id = "N1"
+experiment = "EXP-10-initial5"
+first = "lattice-0.10"
+second = "lattice-0.50"
+
+[[confirmatory.contrast]]
+id = "N2"
+experiment = "EXP-10-initial10"
+first = "lattice-0.10"
+second = "lattice-0.50"
+
+[[confirmatory.contrast]]
+id = "K1"
+experiment = "EXP-11-initial15"
+first = "lattice-0.10"
+second = "lattice-0.30"
+
+[[confirmatory.contrast]]
+id = "K2"
+experiment = "EXP-11-initial15"
+first = "lattice-0.30"
+second = "lattice-0.70"
+
+[[confirmatory.contrast]]
+id = "H1"
+experiment = "EXP-12-initial3"
+first = "lattice-0.05"
+second = "lattice-0.20"
+
+[[confirmatory.contrast]]
+id = "H2"
+experiment = "EXP-12-initial3"
+first = "lattice-0.20"
+second = "lattice-0.70"
+
+[[confirmatory.failure_mode]]
+id = "F1"
+experiment = "EXP-07-initial5"
+arm = "lattice-0.10"
+
+[[confirmatory.failure_mode]]
+id = "F2"
+experiment = "EXP-07-initial5"
+arm = "lattice-0.50"

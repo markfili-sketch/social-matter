@@ -12,3 +12,6 @@
 | D-08 | 2026-12-21 | After the freeze, worker processes start with `spawn` (`8acdaeb`), before the main runs. | Avoids a deadlock risk. Results do not depend on the number of workers, and a test checks it. |
 | D-09 | 2026-12-21 | `analysis/exploratory.py` was added after seeing the main results. | It describes how runs stay small. It is labeled exploratory everywhere. |
 | D-10 | 2026-12-21 | No license for now: all rights reserved, repository private. Decided by the project owner. | MIT with CC BY 4.0, and GPL-3.0 with CC BY-SA 4.0, were considered. SM23 stays open. |
+| D-11 | 2026-12-21 | Version 2 of the protocol, frozen in commit `284d0ea`. Version 1 is kept unchanged. | An external critique of version 1, forwarded by the project owner, listed weaknesses that needed new experiments. |
+| D-12 | 2026-12-21 | Edges of version 2 are not committed (66 MB). They are rebuilt from the seeds, and the manifest keeps their checksum. | Repository size. The second implementation checked all of them before removal. |
+| D-13 | 2026-12-21 | The browser simulator is the main interface for new users. The Streamlit dashboard stays for the saved results of version 1. | It needs no installation. |

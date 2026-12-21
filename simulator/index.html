@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Social Matter simulator</title>
+<meta name="description" content="An interactive simulator of how a message spreads through two synthetic social networks with different shares of ties between groups. You set group size, contacts, threshold and starters, play the spread step by step, edit the starters by tapping people, and repeat it hundreds of times to chart how often it reaches everyone. Complex contagion, threshold model, network science.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#191919,#f0f0f0);--soft:light-dark(#5c5c5c,#adadad);--line:light-dark(#dcdcdc,#3a3a3a);--edge:light-dark(#0000001c,#ffffff1c);--band:light-dark(#ffd23f,#3b2f00);--field:light-dark(#fff,#242424);
+--start:light-dark(#6a4ce2,#9887ef);--shared:light-dark(#257de0,#338ced);--exposed:light-dark(#f47230,#e76624);--stop:light-dark(#00b894,#00a888);--none:light-dark(#8a8a8a,#8f8f8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:22px max(4vw,16px)}.wrap{max-width:1240px;margin:auto}
+header{background:var(--band)}header .wrap{display:flex;gap:16px;justify-content:space-between;align-items:start}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}h2{font-size:26px;line-height:1.1;margin:0 0 8px}
+p{margin:0 0 10px;max-width:68ch}.soft{color:var(--soft)}
+button,select,input[type=number]{font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px}
+button{cursor:pointer;font-weight:600;flex:none}button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--shared);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets{margin-bottom:16px}
+.nets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.net h3{margin:0;font-size:18px}.net label{display:block}.net canvas{width:100%;aspect-ratio:1;display:block;cursor:pointer;touch-action:manipulation}
+.big{font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.verdict{min-height:3em}
+input[type=range]{width:100%;height:32px;accent-color:var(--ink);margin:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0;font-size:15px}.key span{display:flex;align-items:center;gap:7px}
+.key svg{width:16px;height:16px;flex:none}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.controls label b,.net label b{font-variant-numeric:tabular-nums}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{flex:none;width:20px;height:20px;accent-color:var(--ink)}
+.bars{display:flex;gap:clamp(4px,1vw,12px);height:300px;margin-top:14px;border-bottom:1px solid var(--soft)}
+.bar{flex:1;display:flex;flex-direction:column;position:relative}.bar i{display:block;border-bottom:2px solid var(--bg)}
+.i0{background:var(--stop);background-image:radial-gradient(var(--bg) 1.2px,transparent 1.5px);background-size:8px 8px}
+.i1{background:var(--exposed);background-image:repeating-linear-gradient(135deg,transparent 0 5px,var(--bg) 5px 6.5px)}.i2{background:var(--shared)}
+.xs{display:flex;gap:clamp(4px,1vw,12px)}.xs span{flex:1;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}.xs b{display:block;font-size:15px}
+.sw{width:18px;height:18px;border-radius:3px}
+progress{width:160px;accent-color:var(--ink)}
+.notes{border-top:1px solid var(--line)}.notes .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.notes h3{margin:0 0 4px;font-size:18px}
+@media(max-width:520px){.nets{gap:10px}.big{font-size:24px}.net h3{font-size:15px}.bars{height:220px}.xs span{font-size:12px}.xs b{font-size:12px}}
+</style></head><body>
+<header class="band"><div class="wrap"><div><h1 data-t="title"></h1><p data-t="lead"></p></div><button id="lang" aria-label="Language"></button></div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="row presets" id="presets"></div>
+<div class="nets">
+<div class="net"><label for="shareA"><h3><span data-t="ties"></span> <b id="vA"></b></h3></label><input type="range" id="shareA" min="2" max="70"><canvas id="cA"></canvas><div class="big" id="nA"></div><div class="soft verdict" id="oA"></div></div>
+<div class="net"><label for="shareB"><h3><span data-t="ties"></span> <b id="vB"></b></h3></label><input type="range" id="shareB" min="2" max="70"><canvas id="cB"></canvas><div class="big" id="nB"></div><div class="soft verdict" id="oB"></div></div>
+</div>
+<div class="key" id="key"></div>
+<div class="row"><button class="main" id="play"></button><button id="back">◀</button><button id="next">▶</button><button id="reset" data-t="reset"></button><b id="step" aria-live="polite"></b>
+<button id="fresh" data-t="fresh"></button></div>
+<div class="controls" id="controls"></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2 data-t="repeatTitle"></h2><p data-t="repeatLead"></p>
+<div class="row"><select id="times" aria-label="N"><option>100</option><option selected>300</option><option>1000</option></select><button class="main" id="many"></button><progress id="prog" max="1" value="0" hidden></progress><button id="copy" data-t="copy" disabled></button><span id="copied" class="soft" aria-live="polite"></span></div>
+<div class="bars" id="bars"></div><div class="xs" id="xs"></div>
+<div class="key" id="key2"></div><p class="soft" id="basis"></p>
+</div></section>
+<section class="band notes"><div class="wrap">
+<div><h3 data-t="n1"></h3><p data-t="n1t"></p></div><div><h3 data-t="n2"></h3><p data-t="n2t"></p></div><div><h3 data-t="n3"></h3><p data-t="n3t"></p></div>
+</div></section>
+</main>
+<script src="engine.js"></script>
+<script>{
+const T={
+en:{title:"How far does a message travel?",lead:"The same people start the same message in two networks. Only the share of ties between groups differs. A person repeats it after hearing it from enough different contacts.",
+ties:"Ties between groups:",reset:"Reset",fresh:"New networks",play:"Play",pause:"Pause",step:(a,b)=>`Step ${a} of ${b}`,
+key:["Starter","Repeats it","Heard it, silent","Has not heard it"],shared:(a,n)=>`${a} of ${n} repeat it`,
+kinds:{cascade:"Reaches at least half of the people outside the starting group.",border:"Fills the starting group, then stops at the border.",ignition:"Stops before filling the starting group."},
+spread:"Reached so far:",free:p=>`Final reach: ${p}% of everyone.`,
+size:"People per group",groups:"Groups",degree:"Contacts per person",k:"Contacts needed (threshold)",initial:"Starters",loosen:"Loosen friend circles inside groups",mixed:"Mixed thresholds (5% one less, 5% one more)",spreadOut:"Starters spread over all groups",
+presets:["Main comparison","Few starters","Best mix","Demanding rule"],
+repeatTitle:"Repeat it many times",repeatLead:"One run can mislead. Here the settings above are repeated on new networks and new starters, for nine shares of ties between groups.",many:"Run the experiment",stop:"Stop",copy:"Copy data (CSV)",copied:"Copied",nocopy:"Copy was refused by the browser",
+bars:["Reaches half or more outside","Stops at the border","Never fills the starting group"],basis:(n,t)=>`${n} runs per bar. ${t&&t+" "}The number is the share of runs that reach at least half of the people outside the starting group.`,
+stale:"Settings have changed since this chart.",
+n1:"Why both extremes fail",n1t:"With few ties between groups, a message fills its group and rarely gets confirmed outside. With many, starters seldom share contacts, so nobody hears it twice.",
+n2:"What this is",n2t:"A small model with artificial people and fixed rules. Everyone decides at the same moment, and sharing is permanent. You can tap people to add or remove starters.",
+n3:"What it is not",n3t:"It says nothing about real platforms, or about what people believe. Repeating a message can mean denying it. Runs made here are for exploring and are not the results of the study.",
+fail:"These settings cannot produce connected networks. Try fewer contacts or larger groups."},
+it:{title:"Quanto lontano arriva un messaggio?",lead:"Le stesse persone lanciano lo stesso messaggio in due reti. Cambia solo la quota di legami tra gruppi. Una persona lo ripete dopo averlo sentito da abbastanza contatti diversi.",
+ties:"Legami tra gruppi:",reset:"Ricomincia",fresh:"Nuove reti",play:"Avvia",pause:"Pausa",step:(a,b)=>`Passo ${a} di ${b}`,
+key:["Lo lancia","Lo ripete","L'ha sentito, tace","Non l'ha sentito"],shared:(a,n)=>`${a} su ${n} lo ripetono`,
+kinds:{cascade:"Raggiunge almeno metà delle persone fuori dal gruppo di partenza.",border:"Riempie il gruppo di partenza e si ferma al confine.",ignition:"Si ferma prima di riempire il gruppo di partenza."},
+spread:"Raggiunti finora:",free:p=>`Portata finale: ${p}% di tutti.`,
+size:"Persone per gruppo",groups:"Gruppi",degree:"Contatti per persona",k:"Contatti necessari (soglia)",initial:"Persone che iniziano",loosen:"Allenta le cerchie dentro i gruppi",mixed:"Soglie miste (5% una in meno, 5% una in più)",spreadOut:"Chi inizia è sparso in tutti i gruppi",
+presets:["Confronto principale","Pochi iniziatori","Dosaggio migliore","Regola esigente"],
+repeatTitle:"Ripetilo molte volte",repeatLead:"Una sola prova può ingannare. Qui le impostazioni di sopra vengono ripetute su reti nuove e con persone iniziali nuove, per nove quote di legami tra gruppi.",many:"Esegui l'esperimento",stop:"Ferma",copy:"Copia i dati (CSV)",copied:"Copiato",nocopy:"Il browser ha rifiutato la copia",
+bars:["Raggiunge metà o più, fuori","Si ferma al confine","Non riempie il gruppo di partenza"],basis:(n,t)=>`${n} prove per barra. ${t&&t+" "}Il numero è la quota di prove che raggiungono almeno metà delle persone fuori dal gruppo di partenza.`,
+stale:"Le impostazioni sono cambiate dopo questo grafico.",
+n1:"Perché i due estremi falliscono",n1t:"Con pochi legami tra gruppi il messaggio riempie il suo gruppo, ma fuori riceve raramente conferma. Con molti legami chi inizia ha pochi contatti in comune, e nessuno lo sente due volte.",
+n2:"Che cos'è",n2t:"Un piccolo modello con persone artificiali e regole fisse. Tutti decidono nello stesso momento e la condivisione è permanente. Tocca le persone per aggiungere o togliere chi inizia.",
+n3:"Che cosa non è",n3t:"Non dice nulla sulle piattaforme reali né su ciò che le persone credono. Ripetere un messaggio può voler dire smentirlo. Le prove fatte qui servono a esplorare e non sono i risultati dello studio.",
+fail:"Con queste impostazioni non si ottengono reti connesse. Prova con meno contatti o gruppi più grandi."}};
+const $=i=>document.getElementById(i),E=Engine,SH=[2,5,10,20,30,40,50,60,70];
+const FIELDS=[["initial",1,30,1],["k",1,4,1],["size",20,100,5],["groups",2,6,1],["degree",4,12,2],["loosen",0,100,10]];
+const BASE={shareA:10,shareB:50,initial:5,k:2,size:50,groups:4,degree:8,loosen:0,mixed:false,spread:false,seed:1};
+const PRE=[{},{initial:3},{initial:3,shareA:20,shareB:70},{k:3,initial:15,shareA:10,shareB:30}];
+let P={...BASE},lang=(navigator.language||"en").startsWith("it")?"it":"en",t=0,timer=0,nets,start,runs,custom=null,data=null,job=0;
+const L=()=>T[lang],par=()=>({...P,loosen:P.loosen/100}),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const css=n=>getComputedStyle(probe).getPropertyValue(n);const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);
+const colour=n=>{probe.style.color=`var(${n})`;probe.hidden=false;const c=getComputedStyle(probe).color;probe.hidden=true;return c};
+const snap=()=>({P,lang,t,custom,data});
+function rebuild(keep){
+  const p=par(),a=P.shareA/100,b=P.shareB/100,made=E.build(p,[Math.min(a,b),Math.max(a,b)],P.seed);
+  nets=made&&(a<=b?made:[made[1],made[0]]);
+  if(!keep)custom=null;start=E.initial(p,P.seed);if(custom)start.nodes=custom;recompute()}
+function recompute(){t=0;stop();const k=E.thresholds(par(),P.seed);runs=nets&&nets.map(n=>E.run(n,start.nodes,k));ui();draw()}
+const last=()=>runs?Math.max(...runs.map(r=>r.steps)):0;
+function place(net,w){const g=P.groups,cols=g<3?g:g<5?2:3,rows=Math.ceil(g/cols),cw=w/cols,ch=w/rows,R=Math.min(cw,ch)*.41;
+  return v=>{const q=net.group(v),i=v%net.size,x=(q%cols+.5)*cw,y=(Math.floor(q/cols)+.5)*ch,f=2*Math.PI*i/net.size;return[x+R*Math.cos(f),y+R*Math.sin(f)]}}
+function stateOf(net,at,v){if(at[v]===0)return 0;if(at[v]>0&&at[v]<=t)return 1;for(const w of net.near[v])if(at[w]>=0&&at[w]<=t)return 2;return 3}
+const COL=["--start","--shared","--exposed","--none"];
+function mark(c,s,x,y,r,col){c.beginPath();c.fillStyle=c.strokeStyle=col;
+  if(s===0){const q=r*1.75;c.moveTo(x,y-q);c.lineTo(x+q,y);c.lineTo(x,y+q);c.lineTo(x-q,y);c.closePath();c.fill()}
+  else if(s===1){c.arc(x,y,r*1.15,0,7);c.fill()}
+  else if(s===2){c.moveTo(x,y-r*1.15);c.lineTo(x+r*1.1,y+r*.8);c.lineTo(x-r*1.1,y+r*.8);c.closePath();c.fill()}
+  else{c.arc(x,y,r*.75,0,7);c.lineWidth=1.2;c.stroke()}}
+function draw(){["A","B"].forEach((id,i)=>{const cv=$("c"+id),w=cv.clientWidth;if(!w)return;const d=devicePixelRatio||1;cv.width=cv.height=w*d;const c=cv.getContext("2d");c.scale(d,d);
+  if(!nets){$("n"+id).textContent="";$("o"+id).textContent=L().fail;return}
+  const net=nets[i],at=runs[i].at,pos=place(net,w),xy=Array.from({length:net.n},(_,v)=>pos(v)),cols=COL.map(colour);
+  c.strokeStyle=colour("--edge");c.lineWidth=.7;c.beginPath();for(const[a,b]of net.edges){c.moveTo(...xy[a]);c.lineTo(...xy[b])}c.stroke();
+  const r=Math.max(2,Math.min(6,w*(P.groups<3?.35:.7)/net.size*.62));let n=0,heard=0;
+  for(let v=0;v<net.n;v++){const s=stateOf(net,at,v);if(s<2)n++;mark(c,s,...xy[v],r,cols[s])}
+  $("n"+id).textContent=L().shared(n,net.n);cv.setAttribute("role","img");cv.setAttribute("aria-label",$("n"+id).textContent);
+  const o=E.outcome(net,at,start.origin),plain=P.spread||(custom&&custom.some(v=>net.group(v)!==start.origin));
+  $("o"+id).textContent=t<last()?"":plain?L().free(Math.round(100*at.filter(x=>x>=0).length/net.n)):L().kinds[o.kind]});
+  $("step").textContent=L().step(t,last());$("back").disabled=!t;$("next").disabled=t>=last();$("play").textContent=timer?L().pause:L().play}
+function stop(){clearInterval(timer);timer=0}
+function go(d){t=Math.max(0,Math.min(last(),t+d));if(t>=last())stop();draw()}
+$("play").onclick=()=>{if(timer){stop();return draw()}if(t>=last())t=0;timer=setInterval(()=>go(1),still?1200:650);draw()};
+$("next").onclick=()=>{stop();go(1)};$("back").onclick=()=>{stop();go(-1)};$("reset").onclick=()=>{stop();t=0;draw()};
+$("fresh").onclick=()=>{P.seed=1+Math.floor(Math.random()*999999);rebuild()};
+["A","B"].forEach((id,i)=>{$("share"+id).oninput=e=>{P["share"+id]=+e.target.value;rebuild(true)};
+  $("c"+id).onclick=e=>{if(!nets)return;const b=e.target.getBoundingClientRect(),pos=place(nets[i],b.width);let best=0,bd=1e9;
+    for(let v=0;v<nets[i].n;v++){const[x,y]=pos(v),d=(x-e.clientX+b.left)**2+(y-e.clientY+b.top)**2;if(d<bd)bd=d,best=v}
+    if(bd>625)return;const s=new Set(start.nodes);s.has(best)?s.delete(best):s.add(best);custom=start.nodes=[...s].sort((x,y)=>x-y);recompute()}});
+function ui(){for(const id of["A","B"]){$("share"+id).value=P["share"+id];$("v"+id).textContent=P["share"+id]+"%"}
+  for(const[f]of FIELDS){const e=$(f);if(e){e.value=P[f];$("v_"+f).textContent=f==="initial"&&custom?custom.length:f==="loosen"?P[f]+"%":P[f]}}
+  for(const f of["mixed","spread"])if($(f))$(f).checked=P[f];chart()}
+const svg=(s)=>`<svg viewBox="0 0 16 16" style="color:var(${COL[s]})">${['<path fill="currentColor" d="M8 0l8 8-8 8-8-8z"/>','<circle cx="8" cy="8" r="6" fill="currentColor"/>','<path fill="currentColor" d="M8 2l7 12H1z"/>','<circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2"/>'][s]}</svg>`;
+function words(){document.documentElement.lang=lang;for(const e of document.querySelectorAll("[data-t]"))e.textContent=L()[e.dataset.t];
+  $("lang").textContent=lang==="it"?"English":"Italiano";
+  $("presets").innerHTML=L().presets.map((x,i)=>`<button data-i="${i}">${x}</button>`).join("");
+  $("key").innerHTML=L().key.map((x,i)=>`<span>${svg(i)}${x}</span>`).join("");
+  $("key2").innerHTML=L().bars.map((x,i)=>`<span><i class="sw i${2-i}"></i>${x}</span>`).join("");
+  $("controls").innerHTML=FIELDS.map(([f,a,b,s])=>`<label for="${f}">${L()[f]}: <b id="v_${f}"></b><input type="range" id="${f}" min="${a}" max="${b}" step="${s}"></label>`).join("")+["mixed","spread"].map(f=>`<label class="check"><input type="checkbox" id="${f}">${L()[f==="spread"?"spreadOut":f]}</label>`).join("");
+  for(const[f]of FIELDS)$(f).oninput=e=>{P[f]=+e.target.value;rebuild()};
+  for(const f of["mixed","spread"])$(f).onchange=e=>{P[f]=e.target.checked;rebuild()};
+  $("many").textContent=job?L().stop:L().many;ui();draw()}
+$("presets").onclick=e=>{const i=e.target.dataset.i;if(i){P={...BASE,...PRE[i]};rebuild()}};
+$("lang").onclick=()=>{lang=lang==="it"?"en":"it";words()};
+const sig=()=>JSON.stringify([P.initial,P.k,P.size,P.groups,P.degree,P.loosen,P.mixed]);
+function chart(){const d=data;$("bars").innerHTML=SH.map((_,i)=>{const c=d?d.c[i]:[0,0,0],n=d?Math.max(1,d.n):1;return`<div class="bar" style="justify-content:flex-end">${[2,1,0].map(j=>c[j]?`<i class="i${2-j}" style="height:${100*c[j]/n}%"></i>`:"").join("")}</div>`}).join("");
+  $("xs").innerHTML=SH.map((s,i)=>`<span>${s}%<b>${d&&d.n?Math.round(100*d.c[i][0]/d.n)+"%":""}</b></span>`).join("");
+  $("basis").textContent=d?L().basis(d.n,d.sig===sig()?"":L().stale):"";$("copy").disabled=!d||!!job}
+function many(count){const p={...par(),spread:false},id=++job,mine=data={n:0,c:SH.map(()=>[0,0,0]),sig:sig()};let s=0,made=0;const KIND={cascade:0,border:1,ignition:2};
+  $("many").textContent=L().stop;$("prog").hidden=false;
+  const end=()=>{job=0;$("prog").hidden=true;$("many").textContent=L().many;if(!mine.n){data=null;chart();$("basis").textContent=L().fail}else chart()};
+  (function work(){if(job!==id)return;const until=performance.now()+40;
+    while(made<count&&performance.now()<until){s++;if(s>count*3)break;const seed=500000+s,ns=E.build(p,SH.map(x=>x/100),seed);if(!ns)continue;
+      const st=E.initial(p,seed),k=E.thresholds(p,seed);ns.forEach((net,i)=>mine.c[i][KIND[E.outcome(net,E.run(net,st.nodes,k).at,st.origin).kind]]++);mine.n=++made}
+    $("prog").value=made/count;chart();made<count&&s<=count*3?setTimeout(work):end()})()}
+$("many").onclick=()=>{if(job){job=0;$("prog").hidden=true;$("many").textContent=L().many;chart()}else many(+$("times").value)};
+$("copy").onclick=async()=>{const h="share_between_groups,runs,cascade,border,ignition,settings\n",q=JSON.stringify(data.sig).replace(/\\"/g,'""');
+  try{await navigator.clipboard.writeText(h+SH.map((s,i)=>[s/100,data.n,...data.c[i],q].join()).join("\n"));$("copied").textContent=L().copied}catch{$("copied").textContent=L().nocopy}setTimeout(()=>$("copied").textContent="",2500)};
+const ro=new ResizeObserver(()=>draw());ro.observe($("cA"));new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",draw);
+function boot(d){let first=true;if(d&&d.P){P={...BASE,...d.P};lang=d.lang||lang;custom=d.custom||null;data=d.data||null;first=false}
+  words();rebuild(true);if(!first){t=Math.min(d.t||0,last());draw()}else{t=Math.min(4,last());draw();many(300)}}
+hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data||{});
+}</script></body></html>

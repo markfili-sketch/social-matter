@@ -25,6 +25,7 @@ the task in the last column. Dependencies constrain closing (plan, section 5).
 | SM18 | `analysis/`, `results/main/summary.csv`, `figures/main/` | Ready, after SM17 |
 | SM19 | [reproduction.md](reproduction.md), `.github/workflows/reproduce.yml` | Ready, after SM18 |
 | SM20 | `dashboard/` | Ready, after SM14 and SM18 |
+| Version 2 | [protocol-v2.md](protocol-v2.md), `results/v2-main/`, `tests/test_design_v2.py`, `simulator/`, `tests/test_simulator.py` | Done, self-reviewed |
 | SM21 | [paper.md](../paper/paper.md), `paper/claims.csv` | Ready, after SM13 |
 | SM22 | [review-report.md](review-report.md) | Ready, after SM21 |
 | SM23 | [release-checklist.md](release-checklist.md) | Needs a license decision from the owner |

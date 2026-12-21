@@ -8,3 +8,7 @@ CLM-06,With threshold one everyone shares and with no initial node nobody does,d
 CLM-07,Two implementations agree on all 13000 runs,,all,docs/reproduction.md,,self-review,Same author for both implementations
 CLM-08,Reinforcement and reach pull in opposite directions,REF-003; REF-004; REF-005; REF-007; REF-010,,literature/review.md,,self-review,Some sources read only as abstracts
 CLM-09,The project claims no novelty,docs/decisions.md D-01,,literature/review.md,,self-review,No systematic database search
+CLM-10,The chance of a global cascade peaks at an intermediate cross-group share,REF-007; REF-011 for earlier evidence,EXP-07; EXP-11; EXP-12,results/v2-main/tests.csv,figures/v2-main/sweep.png,self-review,Four settings tested; grid of nine shares; small networks
+CLM-11,Failures happen at the group border at 10% and at the start at 50%,,EXP-07,results/v2-main/tests.csv,figures/v2-main/failure-modes.png,self-review,Five initial nodes and k=2; class limits are conventions
+CLM-12,Loss of triangles does not explain the fall with three initial nodes,,EXP-08,results/v2-main/tests.csv,,self-review,Mean distance not matched; depends on the order of the steps
+CLM-13,With initial nodes scaled to size no difference was found at 400 nodes,,EXP-10,results/v2-main/tests.csv,,self-review,Both networks almost always cascade so the test carries little information

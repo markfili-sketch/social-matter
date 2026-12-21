@@ -28,10 +28,15 @@ Take two schools of 200 students, each with exactly eight friends. In the first,
 90% of friendships stay inside the class. In the second, half cross classes. The
 same five students start the rumor in both.
 
-Friendships inside a class overlap: two of your friends probably know each other,
-so hearing the rumor twice is easy. Friendships across classes carry the rumor
-further, but each one arrives alone. With a rule of two, the two effects pull in
-opposite directions.
+The five starters are in one class. When most friendships stay inside it, two
+starters often share a friend, so someone soon hears the rumor twice. Friendships
+across classes scatter the starters' contacts, but they are the only way out.
+
+So both extremes fail. With very few cross-class friendships the rumor fills its class
+and stays there. With very many it may never get going. In our experiments it traveled
+best in between, and the best mix depended on how strict the rule was.
+
+Try it yourself: open `simulator/index.html` in a browser.
 
 ## 3. Sharing is not believing
 

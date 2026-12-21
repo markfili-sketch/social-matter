@@ -9,16 +9,20 @@ submitted, no license chosen. Reference codes refer to
 ## Abstract
 
 We ask how far a synthetic message travels when the ties of a network concentrate
-inside groups. We compare 800 matched pairs of networks with 200 nodes, equal
-degrees and the same five initial sharers, under a rule in which a node shares
-after two distinct neighbors have shared. Raising the cross-group share of ties
-from 10% to 50% changed the mean share of external nodes reached by
-{{EXP-03.mean_difference|pp}} percentage points (95% interval {{EXP-03.ci_low|pp}} to
-{{EXP-03.ci_high|pp}}). This small difference does not generalize across our own
-variants: it is negative with fewer initial sharers, with larger groups and with a
-second way of building the networks, and positive with more initial sharers. The
-results describe artificial rules on artificial networks. They say nothing about
-beliefs or real platforms.
+inside groups. A node shares after k distinct neighbors have shared. In a first
+study, 800 matched pairs of 200-node networks showed a small mean difference between
+10% and 50% cross-group ties, {{EXP-03.mean_difference|pp}} points (95% interval
+{{EXP-03.ci_low|pp}} to {{EXP-03.ci_high|pp}}), whose sign changed across variants. A second
+study, with a new frozen protocol, new seeds and 2,000 matched sets, points to a reason. The
+chance of a global cascade rises and then falls as cross-group ties increase. With k=2
+and three initial nodes it is {{v2:EXP-07-initial3:lattice-0.05:cascade_share|pct0}} at 5%,
+{{v2:EXP-07-initial3:lattice-0.20:cascade_share|pct0}} at 20% and
+{{v2:EXP-07-initial3:lattice-0.70:cascade_share|pct0}} at 70%. The same pattern holds with
+k=3 and with mixed thresholds, at different shares. With few cross-group ties, cascades
+stop at the border of the starting group. With many, they fail to start. When triangles
+are held fixed, the loss from more cross-group ties remains with three initial nodes.
+This agrees with earlier work and we claim no novelty. The results describe artificial
+rules on artificial networks. They say nothing about beliefs or real platforms.
 
 ## 1. Introduction
 
@@ -29,8 +33,9 @@ two opposed effects: it helps reinforcement inside a group and limits passage
 between groups [REF-005, REF-007].
 
 We rebuild this known tension in a small setting that a beginner can check by hand.
-**We claim no novelty.** The contribution is a matched design, a protocol frozen
-before the main runs, and a second implementation of the calculation.
+**We claim no novelty.** The contribution is a matched design, two protocols frozen
+before their main runs, a second implementation of the calculation, and a simulator
+that anyone can use in a browser.
 
 ## 2. Earlier work
 
@@ -43,8 +48,11 @@ in one of two communities, and Nematzadeh and co-authors [REF-007] found that an
 intermediate community strength lets a cascade spread with the fewest initial nodes.
 Wan and co-authors [REF-010] compared ring lattices with degree-preserving rewired
 networks under probabilistic reinforcement, and found that random networks spread as
-far or farther in most of the settings they studied. Our rule is bootstrap
-percolation [REF-008]. The [comparison table](../literature/review.md) lists the
+far or farther in most of the settings they studied. The optimum persists
+with many communities, and the same authors describe both sides of it: groups that are
+too insulated, and groups with too few internal ties to start [REF-011]. Triangles can
+raise or lower cascade size in random networks, depending on the mean degree [REF-012].
+Our rule is bootstrap percolation [REF-008]. The [comparison table](../literature/review.md) lists the
 limits of our search.
 
 ## 3. Model
@@ -70,7 +78,7 @@ to 50% for the second network of the pair.
 The two networks differ in several properties at once. We attribute differences to
 the pair of constructions, not to the cross-group share alone.
 
-## 4. Methods
+## 4. Study 1: methods
 
 The outcome is the share of the 150 nodes outside the origin group that have shared
 at the end. Both networks of a pair use the same five initial nodes, all in one
@@ -83,7 +91,7 @@ We resample pairs 10,000 times and report a 95% BCa interval. Secondary experime
 are descriptive, without correction for multiple comparisons. No run was excluded
 and no network failed to generate.
 
-## 5. Results
+## 5. Study 1: results
 
 **Controls.** With k=1 every node shared in all 100 runs, and with no initial node
 nobody shared or was exposed.
@@ -145,37 +153,141 @@ In EXP-03, almost all small runs at 10% filled the origin group and then failed 
 leave it. No small run at 50% filled the origin group: the message stopped earlier.
 This suggests two opposed ways to fail, one at the border between groups and one at
 the start. It is consistent with the change of sign: with three initial nodes, small
-runs became more common on both networks, and most of all at 50%. We have not tested this explanation on new seeds.
+runs became more common on both networks, and most of all at 50%. Study 2 tests this
+explanation on new seeds.
 
-## 6. Verification
+## 6. Study 2: methods
+
+Study 1 left open which cross-group share is best, whether triangles explain the
+difference, and how to summarize outcomes that are nearly all or nothing. The
+[second protocol](../docs/protocol-v2.md) was frozen after a new pilot of 150 sets. It
+was informed by study 1 and by that pilot.
+
+A set has one network seed, one choice of initial nodes in one group, and networks at
+nine cross-group shares from 2% to 70%, all with eight neighbors per node. There are
+2,000 sets and 200,000 runs. Each run is classed as a **cascade** (at least half of the
+external nodes shared), **border** (no cascade, at least 90% of the origin group shared)
+or **ignition** (no cascade, less than 90% of the origin group shared).
+
+**Triangle control.** Starting from the 10% network, we rewired only within-group edges
+until the triangle count matched the 50% network of the same set (means
+{{matched.triangles|int}} and {{matched.goal|int}}). Cross-group edges did not change. The
+10% to 50% difference then splits into a clustering step and a share step. Mean distance
+is not matched (3.16 and 2.85), and the split depends on the order of the steps.
+
+**Tests.** 17 preset tests: 15 paired contrasts with the exact McNemar test, and two
+exact tests on failure classes. P-values are adjusted together with the Holm method.
+Differences have Agresti-Min 95% intervals, not adjusted for multiplicity.
+
+## 7. Study 2: results
+
+No set failed to generate.
+
+![Cascade share by cross-group ties](../figures/v2-main/sweep.png)
+
+*Figure 3. Share of runs with a global cascade. Bands are 95% Wilson intervals.*
+
+| Runs with a cascade, by cross-group share | 2% | 5% | 10% | 20% | 30% | 40% | 50% | 60% | 70% |
+|---|---|---|---|---|---|---|---|---|---|
+| k=2, 3 initial | {{v2:EXP-07-initial3:lattice-0.02:cascade_share|pct0}} | {{v2:EXP-07-initial3:lattice-0.05:cascade_share|pct0}} | {{v2:EXP-07-initial3:lattice-0.10:cascade_share|pct0}} | {{v2:EXP-07-initial3:lattice-0.20:cascade_share|pct0}} | {{v2:EXP-07-initial3:lattice-0.30:cascade_share|pct0}} | {{v2:EXP-07-initial3:lattice-0.40:cascade_share|pct0}} | {{v2:EXP-07-initial3:lattice-0.50:cascade_share|pct0}} | {{v2:EXP-07-initial3:lattice-0.60:cascade_share|pct0}} | {{v2:EXP-07-initial3:lattice-0.70:cascade_share|pct0}} |
+| k=2, 5 initial | {{v2:EXP-07-initial5:lattice-0.02:cascade_share|pct0}} | {{v2:EXP-07-initial5:lattice-0.05:cascade_share|pct0}} | {{v2:EXP-07-initial5:lattice-0.10:cascade_share|pct0}} | {{v2:EXP-07-initial5:lattice-0.20:cascade_share|pct0}} | {{v2:EXP-07-initial5:lattice-0.30:cascade_share|pct0}} | {{v2:EXP-07-initial5:lattice-0.40:cascade_share|pct0}} | {{v2:EXP-07-initial5:lattice-0.50:cascade_share|pct0}} | {{v2:EXP-07-initial5:lattice-0.60:cascade_share|pct0}} | {{v2:EXP-07-initial5:lattice-0.70:cascade_share|pct0}} |
+| k=2, 10 initial | {{v2:EXP-07-initial10:lattice-0.02:cascade_share|pct0}} | {{v2:EXP-07-initial10:lattice-0.05:cascade_share|pct0}} | {{v2:EXP-07-initial10:lattice-0.10:cascade_share|pct0}} | {{v2:EXP-07-initial10:lattice-0.20:cascade_share|pct0}} | {{v2:EXP-07-initial10:lattice-0.30:cascade_share|pct0}} | {{v2:EXP-07-initial10:lattice-0.40:cascade_share|pct0}} | {{v2:EXP-07-initial10:lattice-0.50:cascade_share|pct0}} | {{v2:EXP-07-initial10:lattice-0.60:cascade_share|pct0}} | {{v2:EXP-07-initial10:lattice-0.70:cascade_share|pct0}} |
+| k=2, whole origin group | {{v2:EXP-09:lattice-0.02:cascade_share|pct0}} | {{v2:EXP-09:lattice-0.05:cascade_share|pct0}} | {{v2:EXP-09:lattice-0.10:cascade_share|pct0}} | {{v2:EXP-09:lattice-0.20:cascade_share|pct0}} | {{v2:EXP-09:lattice-0.30:cascade_share|pct0}} | {{v2:EXP-09:lattice-0.40:cascade_share|pct0}} | {{v2:EXP-09:lattice-0.50:cascade_share|pct0}} | {{v2:EXP-09:lattice-0.60:cascade_share|pct0}} | {{v2:EXP-09:lattice-0.70:cascade_share|pct0}} |
+| k=3, 10 initial | {{v2:EXP-11-initial10:lattice-0.02:cascade_share|pct0}} | {{v2:EXP-11-initial10:lattice-0.05:cascade_share|pct0}} | {{v2:EXP-11-initial10:lattice-0.10:cascade_share|pct0}} | {{v2:EXP-11-initial10:lattice-0.20:cascade_share|pct0}} | {{v2:EXP-11-initial10:lattice-0.30:cascade_share|pct0}} | {{v2:EXP-11-initial10:lattice-0.40:cascade_share|pct0}} | {{v2:EXP-11-initial10:lattice-0.50:cascade_share|pct0}} | {{v2:EXP-11-initial10:lattice-0.60:cascade_share|pct0}} | {{v2:EXP-11-initial10:lattice-0.70:cascade_share|pct0}} |
+| k=3, 15 initial | {{v2:EXP-11-initial15:lattice-0.02:cascade_share|pct0}} | {{v2:EXP-11-initial15:lattice-0.05:cascade_share|pct0}} | {{v2:EXP-11-initial15:lattice-0.10:cascade_share|pct0}} | {{v2:EXP-11-initial15:lattice-0.20:cascade_share|pct0}} | {{v2:EXP-11-initial15:lattice-0.30:cascade_share|pct0}} | {{v2:EXP-11-initial15:lattice-0.40:cascade_share|pct0}} | {{v2:EXP-11-initial15:lattice-0.50:cascade_share|pct0}} | {{v2:EXP-11-initial15:lattice-0.60:cascade_share|pct0}} | {{v2:EXP-11-initial15:lattice-0.70:cascade_share|pct0}} |
+| k=3, 20 initial | {{v2:EXP-11-initial20:lattice-0.02:cascade_share|pct0}} | {{v2:EXP-11-initial20:lattice-0.05:cascade_share|pct0}} | {{v2:EXP-11-initial20:lattice-0.10:cascade_share|pct0}} | {{v2:EXP-11-initial20:lattice-0.20:cascade_share|pct0}} | {{v2:EXP-11-initial20:lattice-0.30:cascade_share|pct0}} | {{v2:EXP-11-initial20:lattice-0.40:cascade_share|pct0}} | {{v2:EXP-11-initial20:lattice-0.50:cascade_share|pct0}} | {{v2:EXP-11-initial20:lattice-0.60:cascade_share|pct0}} | {{v2:EXP-11-initial20:lattice-0.70:cascade_share|pct0}} |
+| mixed, 1 initial | {{v2:EXP-12-initial1:lattice-0.02:cascade_share|pct0}} | {{v2:EXP-12-initial1:lattice-0.05:cascade_share|pct0}} | {{v2:EXP-12-initial1:lattice-0.10:cascade_share|pct0}} | {{v2:EXP-12-initial1:lattice-0.20:cascade_share|pct0}} | {{v2:EXP-12-initial1:lattice-0.30:cascade_share|pct0}} | {{v2:EXP-12-initial1:lattice-0.40:cascade_share|pct0}} | {{v2:EXP-12-initial1:lattice-0.50:cascade_share|pct0}} | {{v2:EXP-12-initial1:lattice-0.60:cascade_share|pct0}} | {{v2:EXP-12-initial1:lattice-0.70:cascade_share|pct0}} |
+| mixed, 3 initial | {{v2:EXP-12-initial3:lattice-0.02:cascade_share|pct0}} | {{v2:EXP-12-initial3:lattice-0.05:cascade_share|pct0}} | {{v2:EXP-12-initial3:lattice-0.10:cascade_share|pct0}} | {{v2:EXP-12-initial3:lattice-0.20:cascade_share|pct0}} | {{v2:EXP-12-initial3:lattice-0.30:cascade_share|pct0}} | {{v2:EXP-12-initial3:lattice-0.40:cascade_share|pct0}} | {{v2:EXP-12-initial3:lattice-0.50:cascade_share|pct0}} | {{v2:EXP-12-initial3:lattice-0.60:cascade_share|pct0}} | {{v2:EXP-12-initial3:lattice-0.70:cascade_share|pct0}} |
+| mixed, 5 initial | {{v2:EXP-12-initial5:lattice-0.02:cascade_share|pct0}} | {{v2:EXP-12-initial5:lattice-0.05:cascade_share|pct0}} | {{v2:EXP-12-initial5:lattice-0.10:cascade_share|pct0}} | {{v2:EXP-12-initial5:lattice-0.20:cascade_share|pct0}} | {{v2:EXP-12-initial5:lattice-0.30:cascade_share|pct0}} | {{v2:EXP-12-initial5:lattice-0.40:cascade_share|pct0}} | {{v2:EXP-12-initial5:lattice-0.50:cascade_share|pct0}} | {{v2:EXP-12-initial5:lattice-0.60:cascade_share|pct0}} | {{v2:EXP-12-initial5:lattice-0.70:cascade_share|pct0}} |
+
+**An intermediate share is best** in all four settings tested: k=2 with three and with
+five initial nodes, k=3 with fifteen, and mixed thresholds with three. The best share is
+not a constant. It is near 20% for k=2 and between 20% and 40% for k=3. With ten initial
+nodes and k=2 there is no decline up to 70%.
+
+| Test | Comparison | Change in cascades (points) | 95% interval | Sets gained / lost | Adjusted p |
+|---|---|---|---|---|---|
+| R1 | k=2, 5 initial: 10% to 50% (version 1 comparison) | {{v2:R1:difference|pp}} | {{v2:R1:ci_low|pp}} to {{v2:R1:ci_high|pp}} | {{v2:R1:only_second|int}} / {{v2:R1:only_first|int}} | {{v2:R1:p_holm|p}} |
+| S1 | k=2, 5 initial: 5% to 20% | {{v2:S1:difference|pp}} | {{v2:S1:ci_low|pp}} to {{v2:S1:ci_high|pp}} | {{v2:S1:only_second|int}} / {{v2:S1:only_first|int}} | {{v2:S1:p_holm|p}} |
+| S2 | k=2, 5 initial: 20% to 70% | {{v2:S2:difference|pp}} | {{v2:S2:ci_low|pp}} to {{v2:S2:ci_high|pp}} | {{v2:S2:only_second|int}} / {{v2:S2:only_first|int}} | {{v2:S2:p_holm|p}} |
+| S3 | k=2, 3 initial: 5% to 20% | {{v2:S3:difference|pp}} | {{v2:S3:ci_low|pp}} to {{v2:S3:ci_high|pp}} | {{v2:S3:only_second|int}} / {{v2:S3:only_first|int}} | {{v2:S3:p_holm|p}} |
+| S4 | k=2, 3 initial: 20% to 70% | {{v2:S4:difference|pp}} | {{v2:S4:ci_low|pp}} to {{v2:S4:ci_high|pp}} | {{v2:S4:only_second|int}} / {{v2:S4:only_first|int}} | {{v2:S4:p_holm|p}} |
+| C1 | 3 initial: fewer triangles, same cross-group edges | {{v2:C1:difference|pp}} | {{v2:C1:ci_low|pp}} to {{v2:C1:ci_high|pp}} | {{v2:C1:only_second|int}} / {{v2:C1:only_first|int}} | {{v2:C1:p_holm|p}} |
+| C2 | 3 initial: 10% to 50%, same triangles | {{v2:C2:difference|pp}} | {{v2:C2:ci_low|pp}} to {{v2:C2:ci_high|pp}} | {{v2:C2:only_second|int}} / {{v2:C2:only_first|int}} | {{v2:C2:p_holm|p}} |
+| C3 | 5 initial: fewer triangles, same cross-group edges | {{v2:C3:difference|pp}} | {{v2:C3:ci_low|pp}} to {{v2:C3:ci_high|pp}} | {{v2:C3:only_second|int}} / {{v2:C3:only_first|int}} | {{v2:C3:p_holm|p}} |
+| C4 | 5 initial: 10% to 50%, same triangles | {{v2:C4:difference|pp}} | {{v2:C4:ci_low|pp}} to {{v2:C4:ci_high|pp}} | {{v2:C4:only_second|int}} / {{v2:C4:only_first|int}} | {{v2:C4:p_holm|p}} |
+| N1 | 400 nodes, 5 initial: 10% to 50% | {{v2:N1:difference|pp}} | {{v2:N1:ci_low|pp}} to {{v2:N1:ci_high|pp}} | {{v2:N1:only_second|int}} / {{v2:N1:only_first|int}} | {{v2:N1:p_holm|p}} |
+| N2 | 400 nodes, 10 initial: 10% to 50% | {{v2:N2:difference|pp}} | {{v2:N2:ci_low|pp}} to {{v2:N2:ci_high|pp}} | {{v2:N2:only_second|int}} / {{v2:N2:only_first|int}} | {{v2:N2:p_holm|p}} |
+| K1 | k=3, 15 initial: 10% to 30% | {{v2:K1:difference|pp}} | {{v2:K1:ci_low|pp}} to {{v2:K1:ci_high|pp}} | {{v2:K1:only_second|int}} / {{v2:K1:only_first|int}} | {{v2:K1:p_holm|p}} |
+| K2 | k=3, 15 initial: 30% to 70% | {{v2:K2:difference|pp}} | {{v2:K2:ci_low|pp}} to {{v2:K2:ci_high|pp}} | {{v2:K2:only_second|int}} / {{v2:K2:only_first|int}} | {{v2:K2:p_holm|p}} |
+| H1 | mixed k, 3 initial: 5% to 20% | {{v2:H1:difference|pp}} | {{v2:H1:ci_low|pp}} to {{v2:H1:ci_high|pp}} | {{v2:H1:only_second|int}} / {{v2:H1:only_first|int}} | {{v2:H1:p_holm|p}} |
+| H2 | mixed k, 3 initial: 20% to 70% | {{v2:H2:difference|pp}} | {{v2:H2:ci_low|pp}} to {{v2:H2:ci_high|pp}} | {{v2:H2:only_second|int}} / {{v2:H2:only_first|int}} | {{v2:H2:p_holm|p}} |
+
+**The first comparison again.** On new seeds, 50% cross-group ties again gave slightly
+more cascades than 10% with five initial nodes (R1). The two shares lie on opposite
+sides of the peak, so their difference is a poor summary of the effect of structure.
+
+**Two ways to fail.** At 10%, {{v2:F1:only_second|int}} of {{v2:F1:sets|int}} runs without a
+cascade stopped at the border. At 50%, none of {{v2:F2:sets|int}} did: all failed to fill
+the origin group. Both tests have adjusted p < 0.0001. When the whole origin group starts
+(EXP-09), ignition cannot fail. Cascades then occur as often as with five or ten initial
+nodes up to 10%, and always from 20%. So the left side of the curve is set by the passage
+between groups, and the right side by the start.
+
+![Failure classes](../figures/v2-main/failure-modes.png)
+
+*Figure 4. How runs end, by cross-group share.*
+
+**Triangles.** With three initial nodes, fewer triangles with the same cross-group edges
+*increased* cascades (C1), and raising the share at a fixed triangle count reduced them
+(C2). Loss of triangles therefore does not explain the fall. With five initial nodes the
+clustering step was small and the share step was not distinguishable from zero (C3, C4).
+That mean hides both failure classes: {{v2:EXP-08-initial5:matched-0.10-0.50:border|int}}
+border failures before the step, {{v2:EXP-08-initial5:lattice-0.50:ignition|int}} ignition
+failures after it.
+
+**Size.** With 400 nodes and five initial nodes, 50% gave fewer cascades (N1). With ten,
+the same fraction as in 200 nodes, both networks almost always cascaded and no difference
+was found (N2). The size effect of study 1 came with a smaller fraction of initial nodes.
+
+## 8. Verification
 
 A second implementation, written with a different algorithm and only the standard
 library, rebuilt every network from its saved edges and recomputed all 13,000 runs
-without discrepancies. Repeating the whole experiment in a clean environment gave
-identical values. Both implementations have the same author, so this does not
+of study 1 and all 200,000 runs of study 2 without discrepancies. A third engine, in the
+browser simulator, agrees on the same networks, and its own network generator gives similar
+cascade rates. Repeating study 1 in full, and the first 200
+sets of study 2, in a clean environment gave identical values. All implementations have the same author, so this does not
 replace an independent review. See the [reproduction log](../docs/reproduction.md).
 
-## 7. Discussion
+## 9. Discussion
 
-In this setting, more cross-group ties slightly increased mean reach, but the
-direction depends on choices that a reader might consider minor. A single
-configuration could have supported opposite conclusions, depending on which one was
-chosen. The results are consistent with two opposed effects described in earlier
-work, reinforcement and reach, whose balance shifts with the initial nodes, the size
-and the construction of the network. We did not isolate either effect.
+Asking whether more or fewer cross-group ties help has no single answer in this model.
+Too few keep the message inside its group. Too many leave initial nodes with few shared
+contacts, so the message rarely reaches anyone twice. Between them lies a range where both
+steps work, and its position depends on the threshold and on the number of initial nodes.
+Study 1 compared two points on either side of that range, which is why small changes to the
+setting reversed its sign.
+
+The optimum was already known for fractional thresholds and large networks [REF-007,
+REF-011]. Here it appears with an absolute threshold, small networks and matched sets, and
+it persists when triangles are held fixed.
 
 **Limits**
 
-- Networks are small, and all nodes have the same degree and threshold.
-- Only two cross-group shares were compared, so no optimum can be located.
-- Swaps change cross-group ties, triangles and distances together.
-- In the 400-node variant the groups are larger too, while the number of initial
-  nodes stays at five.
+- Networks have 200 or 400 nodes, four equal groups and equal degrees. Thresholds vary
+  only in EXP-12, and only slightly.
+- Triangles were controlled, mean distance was not. The control was applied at 10% only.
+- Shares were tested on a grid, so the best share is known only roughly.
+- The 50% limit for a cascade and the 90% limit for a filled group are conventions.
+  Outcomes near 0 or 1 make the first one matter little.
+- Both protocols are internal and were written after seeing their pilots.
 - Sharing is permanent by rule, so permanence is not a finding.
 - Sharing is not endorsement. The same sentence can be quoted, denied or endorsed.
-- Several sources were read only as abstracts, and there was no systematic search.
+- One source was read only as an abstract, some were read through automated extraction,
+  and there was no systematic search.
 
-## 8. Availability and contributions
+## 10. Availability and contributions
 
 Code, configurations, seeds, edges and results are in this repository, which is
 currently private. The author is responsible for the content. AI tools were used to
