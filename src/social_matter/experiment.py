@@ -13,6 +13,7 @@ import subprocess
 import tomllib
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
+from multiprocessing import get_context
 from importlib.metadata import version
 from pathlib import Path
 
@@ -138,7 +139,7 @@ def run_config(config: dict, commit: str, workers: int = 1) -> dict:
     if workers == 1:
         parts = list(map(task, range(count)))
     else:
-        with ProcessPoolExecutor(workers) as pool:
+        with ProcessPoolExecutor(workers, get_context("spawn")) as pool:
             parts = list(pool.map(task, range(count), chunksize=4))
     runs, steps, graphs, edges, initials = (
         [row for part in parts for row in part[i]] for i in range(5)
