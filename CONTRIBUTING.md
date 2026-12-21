@@ -12,3 +12,11 @@ them, in sequence.
   `social_matter`.
 - A change to the scientific rules is recorded in `docs/decisions.md`.
 - Use synthetic data only. Commit no credentials or personal data.
+- Reviews go to a role with a matching second area. P01, P05 and P11 review only
+  the critical steps.
+- A check-in happens every two weeks. Once there is a second reviewer, a pull
+  request gets a first comment within 72 hours or is reassigned.
+- Section 10 extensions (language analysis, hysteresis, topology and K-theory,
+  empirical data) are frozen until milestone M4 is closed.
+- Use the full issue template for scientific, code and analysis tasks, and the
+  light one for setup and release tasks (SM01, SM03, SM23).

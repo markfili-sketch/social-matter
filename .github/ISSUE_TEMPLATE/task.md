@@ -1,6 +1,6 @@
 ---
-name: Task
-about: Planned SOCIAL MATTER task
+name: Full task
+about: Scientific, code or analysis task (SM02, SM04-SM22)
 title: "SMxx: "
 ---
 - **Owner and reviewer**:
