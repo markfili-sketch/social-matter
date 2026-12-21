@@ -8,11 +8,15 @@ the newest sharers instead of recounting neighborhoods.
 
 
 def replicate(nodes, edges, initial, k):
-    """Return the list of sharer sets, one per time step, from time 0."""
+    """Return the list of sharer sets, one per time step, from time 0.
+
+    `k` is a number, or a dictionary with the threshold of each node.
+    """
     contacts = {v: set() for v in nodes}
     for a, b in edges:
         contacts[a].add(b)
         contacts[b].add(a)
+    needed = k if isinstance(k, dict) else dict.fromkeys(contacts, k)
     received = dict.fromkeys(contacts, 0)
     has_shared = set(initial)
     history = [set(has_shared)]
@@ -23,7 +27,7 @@ def replicate(nodes, edges, initial, k):
             for target in contacts[source]:
                 received[target] += 1
                 touched.add(target)
-        frontier = {v for v in touched if v not in has_shared and received[v] >= k}
+        frontier = {v for v in touched if v not in has_shared and received[v] >= needed[v]}
         if frontier:
             has_shared |= frontier
             history.append(set(has_shared))

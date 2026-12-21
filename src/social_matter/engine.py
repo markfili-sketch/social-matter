@@ -25,7 +25,7 @@ class Step:
 @dataclass(frozen=True)
 class Run:
     n: int
-    k: int
+    k: int | Mapping[Hashable, int]
     steps: tuple[Step, ...]
 
     @property
@@ -37,7 +37,7 @@ class Run:
         return len(self.final.shared) / self.n
 
 
-def _check(graph: nx.Graph, initial: frozenset, k: int) -> None:
+def _check(graph: nx.Graph, initial: frozenset, k) -> None:
     if graph.is_directed() or graph.is_multigraph():
         raise ValueError("graph must be simple and undirected")
     if graph.number_of_nodes() == 0:
@@ -46,23 +46,30 @@ def _check(graph: nx.Graph, initial: frozenset, k: int) -> None:
         raise ValueError("graph must not contain self-loops")
     if not nx.is_connected(graph):
         raise ValueError("graph must be connected")
-    if isinstance(k, bool) or not isinstance(k, int) or k < 1:
-        raise ValueError("k must be a positive integer")
+    if isinstance(k, Mapping) and set(k) != set(graph):
+        raise ValueError("k must give one threshold for every node")
+    for value in set(k.values()) if isinstance(k, Mapping) else {k}:
+        if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+            raise ValueError("k must be a positive integer")
     if unknown := initial - set(graph):
         raise ValueError(f"initial nodes not in graph: {sorted(map(repr, unknown))}")
 
 
-def simulate(graph: nx.Graph, initial: Iterable[Hashable], k: int) -> Run:
-    """Run the process to its stopping state. `initial` may be empty."""
+def simulate(graph: nx.Graph, initial: Iterable[Hashable], k) -> Run:
+    """Run the process to its stopping state. `initial` may be empty.
+
+    `k` is one threshold for all nodes, or a mapping from node to threshold.
+    """
     start = frozenset(initial)
     _check(graph, start, k)
+    threshold = k if isinstance(k, Mapping) else dict.fromkeys(graph, k)
     shared = new = start
     steps = []
     while True:
         counts = {i: sum(j in shared for j in graph[i]) for i in graph}
         exposed = frozenset(i for i, c in counts.items() if c)
         steps.append(Step(len(steps), shared, exposed, new))
-        new = frozenset(i for i, c in counts.items() if c >= k) - shared
+        new = frozenset(i for i, c in counts.items() if c >= threshold[i]) - shared
         if not new:
             return Run(graph.number_of_nodes(), k, tuple(steps))
         shared = shared | new
