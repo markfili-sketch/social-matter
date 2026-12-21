@@ -1,0 +1,99 @@
+# Version 2 pilot. Its seeds are never used in the main runs.
+stage = "v2pilot"
+
+[seeds]
+graph = 300000
+initial = 400000
+
+[design]
+groups = 4
+group_size = 50
+degree = 8
+tolerance = 0.005
+sets = 150
+
+[[experiment]]
+id = "EXP-07-initial3"
+k = 2
+initial = 3
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-07-initial5"
+k = 2
+initial = 5
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-07-initial10"
+k = 2
+initial = 10
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-08-initial3"
+k = 2
+initial = 3
+arms = ["lattice-0.10", "matched-0.10-0.50", "lattice-0.50"]
+
+[[experiment]]
+id = "EXP-08-initial5"
+k = 2
+initial = 5
+arms = ["lattice-0.10", "matched-0.10-0.50", "lattice-0.50"]
+
+[[experiment]]
+id = "EXP-09"
+k = 2
+initial = 50
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-10-initial5"
+k = 2
+initial = 5
+group_size = 100
+arms = ["lattice-0.10", "lattice-0.50"]
+
+[[experiment]]
+id = "EXP-10-initial10"
+k = 2
+initial = 10
+group_size = 100
+arms = ["lattice-0.10", "lattice-0.50"]
+
+[[experiment]]
+id = "EXP-11-initial10"
+k = 3
+initial = 10
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-11-initial15"
+k = 3
+initial = 15
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-11-initial20"
+k = 3
+initial = 20
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-12-initial1"
+initial = 1
+threshold_mix = {1 = 0.05, 2 = 0.9, 3 = 0.05}
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-12-initial3"
+initial = 3
+threshold_mix = {1 = 0.05, 2 = 0.9, 3 = 0.05}
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
+
+[[experiment]]
+id = "EXP-12-initial5"
+initial = 5
+threshold_mix = {1 = 0.05, 2 = 0.9, 3 = 0.05}
+arms = ["lattice-0.02", "lattice-0.05", "lattice-0.10", "lattice-0.20", "lattice-0.30", "lattice-0.40", "lattice-0.50", "lattice-0.60", "lattice-0.70"]
