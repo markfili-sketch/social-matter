@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 build/
 results/v2-*/edges.csv.gz
+results/scenarios/*/runs.csv
+results/scenarios/*/loops.csv

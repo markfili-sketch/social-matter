@@ -1,0 +1,14 @@
+{
+  "scenario": "Correction delay",
+  "scenario_sha256": "9eb06adf6ea0524a52fe048771a4024e9650cf2d7c152e5e66e0502162ab40f6",
+  "python": "3.13.18",
+  "packages": {
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "sha256": {
+    "runs.csv": "0e5c9dc57f8a99b40ea1ad5fc23ce14c2b2fa7c70bd99e15d8bf551683b62a64",
+    "summary.csv": "25fcdcc6547ae1a6604020c3a255ea317cb38a8e642f407dd30467018ae621b6"
+  }
+}

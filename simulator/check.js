@@ -1,5 +1,6 @@
 /* Compare the browser engine with saved Python results.
    node simulator/check.js runs < cases.json   recompute given networks exactly
+   node simulator/check.js rules < cases.json  replay given runs of any rule
    node simulator/check.js rates SETS          cascade rates of its own networks */
 const E = require("./engine.js");
 if (process.argv[2] === "runs") {
@@ -8,6 +9,13 @@ if (process.argv[2] === "runs") {
     const net = new E.Network(c.n, c.size, c.edges);
     const { at, steps } = E.run(net, c.initial, c.k);
     return { ...E.outcome(net, at, c.origin), steps, triangles: net.triangles(), connected: net.connected() };
+  })));
+} else if (process.argv[2] === "rules") {
+  const cases = JSON.parse(require("fs").readFileSync(0, "utf8"));
+  console.log(JSON.stringify(cases.map((c) => {
+    const net = new E.Network(c.n, c.n, c.edges);
+    const run = E.evolve(net, c.rule, c.seedings, (t, i) => c.draws[t][i], c.max_steps);
+    return { ...run, frames: run.frames.map((f) => [...f]) };
   })));
 } else {
   const sets = +process.argv[3], shares = [0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7], out = {};

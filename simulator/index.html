@@ -18,7 +18,7 @@ button,select,input[type=number]{font:inherit;color:inherit;background:var(--fie
 button{cursor:pointer;font-weight:600;flex:none}button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid var(--shared);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.presets{margin-bottom:16px}
+.presets{margin-bottom:16px}.rule{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.rule select{max-width:100%}
 .nets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .net h3{margin:0;font-size:18px}.net label{display:block}.net canvas{width:100%;aspect-ratio:1;display:block;cursor:pointer;touch-action:manipulation}
 .big{font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -26,7 +26,7 @@ button{cursor:pointer;font-weight:600;flex:none}button.main{background:var(--ink
 input[type=range]{width:100%;height:32px;accent-color:var(--ink);margin:0}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0;font-size:15px}.key span{display:flex;align-items:center;gap:7px}
 .key svg{width:16px;height:16px;flex:none}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin-top:14px}
 .controls label b,.net label b{font-variant-numeric:tabular-nums}
 .check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{flex:none;width:20px;height:20px;accent-color:var(--ink)}
 .bars{display:flex;gap:clamp(4px,1vw,12px);height:300px;margin-top:14px;border-bottom:1px solid var(--soft)}
@@ -45,12 +45,13 @@ progress{width:160px;accent-color:var(--ink)}
 <section class="band"><div class="wrap">
 <div class="row presets" id="presets"></div>
 <div class="nets">
-<div class="net"><label for="shareA"><h3><span data-t="ties"></span> <b id="vA"></b></h3></label><input type="range" id="shareA" min="2" max="70"><canvas id="cA"></canvas><div class="big" id="nA"></div><div class="soft verdict" id="oA"></div></div>
-<div class="net"><label for="shareB"><h3><span data-t="ties"></span> <b id="vB"></b></h3></label><input type="range" id="shareB" min="2" max="70"><canvas id="cB"></canvas><div class="big" id="nB"></div><div class="soft verdict" id="oB"></div></div>
+<div class="net"><label for="shareA"><h3><span data-t="ties"></span> <b id="vA"></b></h3></label><input type="range" id="shareA" min="2" max="70"><canvas id="cA"></canvas><div class="big" id="nA"></div><div class="soft" id="c_A"></div><div class="soft verdict" id="oA"></div></div>
+<div class="net"><label for="shareB"><h3><span data-t="ties"></span> <b id="vB"></b></h3></label><input type="range" id="shareB" min="2" max="70"><canvas id="cB"></canvas><div class="big" id="nB"></div><div class="soft" id="c_B"></div><div class="soft verdict" id="oB"></div></div>
 </div>
 <div class="key" id="key"></div>
 <div class="row"><button class="main" id="play"></button><button id="back">◀</button><button id="next">▶</button><button id="reset" data-t="reset"></button><b id="step" aria-live="polite"></b>
 <button id="fresh" data-t="fresh"></button></div>
+<div class="row rule"><label for="rule"><b data-t="rule"></b></label><select id="rule"></select><button id="toml" data-t="toml"></button><span id="tomlDone" class="soft" aria-live="polite"></span></div>
 <div class="controls" id="controls"></div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -66,66 +67,78 @@ progress{width:160px;accent-color:var(--ink)}
 <script src="engine.js"></script>
 <script>{
 const T={
-en:{title:"How far does a message travel?",lead:"The same people start the same message in two networks. Only the share of ties between groups differs. A person repeats it after hearing it from enough different contacts.",
+en:{title:"How far does a message travel?",lead:"The same people start the same message in two networks, side by side. A person repeats it according to the rule you choose.",
 ties:"Ties between groups:",reset:"Reset",fresh:"New networks",play:"Play",pause:"Pause",step:(a,b)=>`Step ${a} of ${b}`,
-key:["Starter","Repeats it","Heard it, silent","Has not heard it"],shared:(a,n)=>`${a} of ${n} repeat it`,
+key:["Starter","Repeats it","Heard it, silent","Has not heard it","Repeats the correction","Lost interest"],shared:(a,n)=>`${a} of ${n} repeat it`,
 kinds:{cascade:"Reaches at least half of the people outside the starting group.",border:"Fills the starting group, then stops at the border.",ignition:"Stops before filling the starting group."},
 spread:"Reached so far:",free:p=>`Final reach: ${p}% of everyone.`,
-size:"People per group",groups:"Groups",degree:"Contacts per person",k:"Contacts needed (threshold)",initial:"Starters",loosen:"Loosen friend circles inside groups",mixed:"Mixed thresholds (5% one less, 5% one more)",spreadOut:"Starters spread over all groups",
-presets:["Main comparison","Few starters","Best mix","Demanding rule"],
+size:"People per group",groups:"Groups",degree:"Contacts per person",k:"Contacts needed (threshold)",initial:"Starters",loosen:"Loosen friend circles inside groups",
+rule:"How a message passes on",rules:{threshold:"Enough different contacts",reversible:"Enough contacts, and can stop",chance:"By chance, at every contact",competing:"Message against correction"},
+off:"Contacts needed to keep repeating",chance:"Chance to pass on, per contact",f_stop:"Chance to lose interest, per step",kb:"Contacts needed for the correction",correctors:"People who start the correction",delay:"Correction starts at step",echo:"How much the correction repeats the message",careful:"People who need one more contact",
+versus:"Right side: same network, without the correction",corr:(a,n)=>`${a} repeat the correction`,once:(a,n)=>`${a} of ${n} have repeated it`,cycle:"It never settles: some people keep switching on and off.",toml:"Copy as scenario file",spreadOut:"Starters spread over all groups",
+presets:["Main comparison","Best mix","Demanding rule","One contact is enough","Careful readers","Correction at once","Late correction","Correction that repeats"],
 repeatTitle:"Repeat it many times",repeatLead:"One run can mislead. Here the settings above are repeated on new networks and new starters, for nine shares of ties between groups.",many:"Run the experiment",stop:"Stop",copy:"Copy data (CSV)",copied:"Copied",nocopy:"Copy was refused by the browser",
 bars:["Reaches half or more outside","Stops at the border","Never fills the starting group"],basis:(n,t)=>`${n} runs per bar. ${t&&t+" "}The number is the share of runs that reach at least half of the people outside the starting group.`,
 stale:"Settings have changed since this chart.",
-n1:"Why both extremes fail",n1t:"With few ties between groups, a message fills its group and rarely gets confirmed outside. With many, starters seldom share contacts, so nobody hears it twice.",
-n2:"What this is",n2t:"A small model with artificial people and fixed rules. Everyone decides at the same moment, and sharing is permanent. You can tap people to add or remove starters.",
+n1:"Why both extremes fail",n1t:"This holds when a person needs several contacts. With few ties between groups, a message fills its group and rarely gets confirmed outside. With many, starters seldom share contacts, so nobody hears it twice. When one contact can be enough, more ties help and then stop mattering.",
+n2:"What this is",n2t:"A small model with artificial people and fixed rules. Everyone decides at the same moment. People, networks and rules are assumptions, not measurements. You can tap people to add or remove starters.",
 n3:"What it is not",n3t:"It says nothing about real platforms, or about what people believe. Repeating a message can mean denying it. Runs made here are for exploring and are not the results of the study.",
 fail:"These settings cannot produce connected networks. Try fewer contacts or larger groups."},
-it:{title:"Quanto lontano arriva un messaggio?",lead:"Le stesse persone lanciano lo stesso messaggio in due reti. Cambia solo la quota di legami tra gruppi. Una persona lo ripete dopo averlo sentito da abbastanza contatti diversi.",
+it:{title:"Quanto lontano arriva un messaggio?",lead:"Le stesse persone lanciano lo stesso messaggio in due reti affiancate. Una persona lo ripete secondo la regola che scegli.",
 ties:"Legami tra gruppi:",reset:"Ricomincia",fresh:"Nuove reti",play:"Avvia",pause:"Pausa",step:(a,b)=>`Passo ${a} di ${b}`,
-key:["Lo lancia","Lo ripete","L'ha sentito, tace","Non l'ha sentito"],shared:(a,n)=>`${a} su ${n} lo ripetono`,
+key:["Lo lancia","Lo ripete","L'ha sentito, tace","Non l'ha sentito","Ripete la smentita","Ha perso interesse"],shared:(a,n)=>`${a} su ${n} lo ripetono`,
 kinds:{cascade:"Raggiunge almeno metà delle persone fuori dal gruppo di partenza.",border:"Riempie il gruppo di partenza e si ferma al confine.",ignition:"Si ferma prima di riempire il gruppo di partenza."},
 spread:"Raggiunti finora:",free:p=>`Portata finale: ${p}% di tutti.`,
-size:"Persone per gruppo",groups:"Gruppi",degree:"Contatti per persona",k:"Contatti necessari (soglia)",initial:"Persone che iniziano",loosen:"Allenta le cerchie dentro i gruppi",mixed:"Soglie miste (5% una in meno, 5% una in più)",spreadOut:"Chi inizia è sparso in tutti i gruppi",
-presets:["Confronto principale","Pochi iniziatori","Dosaggio migliore","Regola esigente"],
+size:"Persone per gruppo",groups:"Gruppi",degree:"Contatti per persona",k:"Contatti necessari (soglia)",initial:"Persone che iniziano",loosen:"Allenta le cerchie dentro i gruppi",
+rule:"Come passa il messaggio",rules:{threshold:"Abbastanza contatti diversi",reversible:"Abbastanza contatti, ma si può smettere",chance:"A caso, a ogni contatto",competing:"Messaggio contro smentita"},
+off:"Contatti necessari per continuare",chance:"Probabilità di passarlo, per contatto",f_stop:"Probabilità di perdere interesse, per passo",kb:"Contatti necessari per la smentita",correctors:"Persone che lanciano la smentita",delay:"La smentita parte al passo",echo:"Quanto la smentita ripete il messaggio",careful:"Persone a cui serve un contatto in più",
+versus:"A destra: stessa rete, senza smentita",corr:(a,n)=>`${a} ripetono la smentita`,once:(a,n)=>`${a} su ${n} lo hanno ripetuto`,cycle:"Non si ferma mai: alcune persone continuano ad accendersi e spegnersi.",toml:"Copia come file di scenario",spreadOut:"Chi inizia è sparso in tutti i gruppi",
+presets:["Confronto principale","Dosaggio migliore","Regola esigente","Basta un contatto","Lettori attenti","Smentita immediata","Smentita in ritardo","Smentita che ripete"],
 repeatTitle:"Ripetilo molte volte",repeatLead:"Una sola prova può ingannare. Qui le impostazioni di sopra vengono ripetute su reti nuove e con persone iniziali nuove, per nove quote di legami tra gruppi.",many:"Esegui l'esperimento",stop:"Ferma",copy:"Copia i dati (CSV)",copied:"Copiato",nocopy:"Il browser ha rifiutato la copia",
 bars:["Raggiunge metà o più, fuori","Si ferma al confine","Non riempie il gruppo di partenza"],basis:(n,t)=>`${n} prove per barra. ${t&&t+" "}Il numero è la quota di prove che raggiungono almeno metà delle persone fuori dal gruppo di partenza.`,
 stale:"Le impostazioni sono cambiate dopo questo grafico.",
-n1:"Perché i due estremi falliscono",n1t:"Con pochi legami tra gruppi il messaggio riempie il suo gruppo, ma fuori riceve raramente conferma. Con molti legami chi inizia ha pochi contatti in comune, e nessuno lo sente due volte.",
-n2:"Che cos'è",n2t:"Un piccolo modello con persone artificiali e regole fisse. Tutti decidono nello stesso momento e la condivisione è permanente. Tocca le persone per aggiungere o togliere chi inizia.",
+n1:"Perché i due estremi falliscono",n1t:"Vale quando servono più contatti. Con pochi legami tra gruppi il messaggio riempie il suo gruppo, ma fuori riceve raramente conferma. Con molti legami chi inizia ha pochi contatti in comune, e nessuno lo sente due volte. Quando può bastare un contatto, più legami aiutano e poi smettono di contare.",
+n2:"Che cos'è",n2t:"Un piccolo modello con persone artificiali e regole fisse. Tutti decidono nello stesso momento. Persone, reti e regole sono ipotesi, non misure. Tocca le persone per aggiungere o togliere chi inizia.",
 n3:"Che cosa non è",n3t:"Non dice nulla sulle piattaforme reali né su ciò che le persone credono. Ripetere un messaggio può voler dire smentirlo. Le prove fatte qui servono a esplorare e non sono i risultati dello studio.",
 fail:"Con queste impostazioni non si ottengono reti connesse. Prova con meno contatti o gruppi più grandi."}};
 const $=i=>document.getElementById(i),E=Engine,SH=[2,5,10,20,30,40,50,60,70];
-const FIELDS=[["initial",1,30,1],["k",1,4,1],["size",20,100,5],["groups",2,6,1],["degree",4,12,2],["loosen",0,100,10]];
-const BASE={shareA:10,shareB:50,initial:5,k:2,size:50,groups:4,degree:8,loosen:0,mixed:false,spread:false,seed:1};
-const PRE=[{},{initial:3},{initial:3,shareA:20,shareB:70},{k:3,initial:15,shareA:10,shareB:30}];
+const FIELDS=[["initial",1,30,1],["k",1,5,1,"threshold reversible competing"],["careful",0,100,5,"threshold reversible competing"],["off",0,5,1,"reversible"],["chance",1,50,1,"chance"],["stop",0,100,5,"chance"],["correctors",0,30,1,"competing"],["delay",0,12,1,"competing"],["kb",1,5,1,"competing"],["echo",0,100,10,"competing"],["size",20,100,5],["groups",2,6,1],["degree",4,12,2],["loosen",0,100,10]];
+const PC=["careful","chance","stop","echo","loosen"],CHECKS=[["versus","competing"],["spread",""]];
+const BASE={rule:"threshold",shareA:10,shareB:50,initial:5,k:2,careful:0,off:1,chance:10,stop:30,correctors:5,delay:0,kb:2,echo:0,size:50,groups:4,degree:8,loosen:0,versus:true,spread:false,seed:1};
+/* The seeds show runs close to the average of each setting. */
+const PRE=[{},{initial:3,shareA:20,shareB:70,seed:2},{k:3,initial:15,shareA:10,shareB:30,seed:2},{rule:"chance",shareA:2,shareB:50,seed:7},{careful:80,shareA:20,seed:3},{rule:"competing",shareA:20,seed:5},{rule:"competing",shareA:20,delay:3,seed:5},{rule:"competing",shareA:20,echo:50,seed:5}];
+const both=()=>P.rule==="competing"&&P.versus;
 let P={...BASE},lang=(navigator.language||"en").startsWith("it")?"it":"en",t=0,timer=0,nets,start,runs,custom=null,data=null,job=0;
-const L=()=>T[lang],par=()=>({...P,loosen:P.loosen/100}),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const L=()=>T[lang],par=()=>({...P,...Object.fromEntries(PC.map(f=>[f,P[f]/100]))}),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const css=n=>getComputedStyle(probe).getPropertyValue(n);const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);
 const colour=n=>{probe.style.color=`var(${n})`;probe.hidden=false;const c=getComputedStyle(probe).color;probe.hidden=true;return c};
 function rebuild(keep){
-  const p=par(),a=P.shareA/100,b=P.shareB/100,made=E.build(p,[Math.min(a,b),Math.max(a,b)],P.seed);
+  const p=par(),a=P.shareA/100,b=both()?a:P.shareB/100,made=a===b?(m=>m&&[m[0],m[0]])(E.build(p,[a],P.seed)):E.build(p,[Math.min(a,b),Math.max(a,b)],P.seed);
   nets=made&&(a<=b?made:[made[1],made[0]]);
   if(!keep)custom=null;start=E.initial(p,P.seed);if(custom)start.nodes=custom;recompute()}
-function recompute(){t=0;stop();const k=E.thresholds(par(),P.seed);runs=nets&&nets.map(n=>E.run(n,start.nodes,k));ui();draw()}
-const last=()=>runs?Math.max(...runs.map(r=>r.steps)):0;
+function recompute(){t=0;stop();runs=nets&&nets.map((n,i)=>{const s=E.setup(par(),start,P.seed,!(i&&both()));return{...E.evolve(n,s.rule,s.seedings,s.draw),kind:P.rule}});ui();draw()}
+const last=()=>runs?Math.max(...runs.map(r=>r.frames.length-1)):0;
 function place(net,w){const g=P.groups,cols=g<3?g:g<5?2:3,rows=Math.ceil(g/cols),cw=w/cols,ch=w/rows,R=Math.min(cw,ch)*.41;
   return v=>{const q=net.group(v),i=v%net.size,x=(q%cols+.5)*cw,y=(Math.floor(q/cols)+.5)*ch,f=2*Math.PI*i/net.size;return[x+R*Math.cos(f),y+R*Math.sin(f)]}}
-function stateOf(net,at,v){if(at[v]===0)return 0;if(at[v]>0&&at[v]<=t)return 1;for(const w of net.near[v])if(at[w]>=0&&at[w]<=t)return 2;return 3}
-const COL=["--start","--shared","--exposed","--none"];
+const frame=r=>r.frames[Math.min(t,r.frames.length-1)];
+function stateOf(net,now,first,v){if(now[v]===1)return first.has(v)?0:1;if(now[v]===2)return P.rule==='chance'?5:4;for(const w of net.near[v])if(now[w]===1)return 2;return 3}
+const COL=["--start","--shared","--exposed","--none","--stop","--soft"];
 function mark(c,s,x,y,r,col){c.beginPath();c.fillStyle=c.strokeStyle=col;
   if(s===0){const q=r*1.75;c.moveTo(x,y-q);c.lineTo(x+q,y);c.lineTo(x,y+q);c.lineTo(x-q,y);c.closePath();c.fill()}
   else if(s===1){c.arc(x,y,r*1.15,0,7);c.fill()}
   else if(s===2){c.moveTo(x,y-r*1.15);c.lineTo(x+r*1.1,y+r*.8);c.lineTo(x-r*1.1,y+r*.8);c.closePath();c.fill()}
+  else if(s===4)c.fillRect(x-r,y-r,2*r,2*r);
+  else if(s===5){c.lineWidth=1.6;c.moveTo(x-r*.8,y-r*.8);c.lineTo(x+r*.8,y+r*.8);c.moveTo(x+r*.8,y-r*.8);c.lineTo(x-r*.8,y+r*.8);c.stroke()}
   else{c.arc(x,y,r*.75,0,7);c.lineWidth=1.2;c.stroke()}}
 function draw(){["A","B"].forEach((id,i)=>{const cv=$("c"+id),w=cv.clientWidth;if(!w)return;const d=devicePixelRatio||1;cv.width=cv.height=w*d;const c=cv.getContext("2d");c.scale(d,d);
   if(!nets){$("n"+id).textContent="";$("o"+id).textContent=L().fail;return}
-  const net=nets[i],at=runs[i].at,pos=place(net,w),xy=Array.from({length:net.n},(_,v)=>pos(v)),cols=COL.map(colour);
+  const net=nets[i],now=frame(runs[i]),first=new Set(start.nodes),pos=place(net,w),xy=Array.from({length:net.n},(_,v)=>pos(v)),cols=COL.map(colour);
   c.strokeStyle=colour("--edge");c.lineWidth=.7;c.beginPath();for(const[a,b]of net.edges){c.moveTo(...xy[a]);c.lineTo(...xy[b])}c.stroke();
-  const r=Math.max(2,Math.min(6,w*(P.groups<3?.35:.7)/net.size*.62));let n=0,heard=0;
-  for(let v=0;v<net.n;v++){const s=stateOf(net,at,v);if(s<2)n++;mark(c,s,...xy[v],r,cols[s])}
-  $("n"+id).textContent=L().shared(n,net.n);cv.setAttribute("role","img");cv.setAttribute("aria-label",$("n"+id).textContent);
-  const o=E.outcome(net,at,start.origin),plain=P.spread||(custom&&custom.some(v=>net.group(v)!==start.origin));
-  $("o"+id).textContent=t<last()?"":plain?L().free(Math.round(100*at.filter(x=>x>=0).length/net.n)):L().kinds[o.kind]});
+  const r=Math.max(2,Math.min(6,w*(P.groups<3?.35:.7)/net.size*.62));let n=0,other=0;
+  for(let v=0;v<net.n;v++){const s=stateOf(net,now,first,v);if(s<2)n++;if(s>3)other++;mark(c,s,...xy[v],r,cols[s])}
+  $("n"+id).textContent=P.rule==="chance"?L().once(n+other,net.n):L().shared(n,net.n);$("c"+"_"+id).textContent=P.rule==="competing"?L().corr(other):"";cv.setAttribute("role","img");cv.setAttribute("aria-label",$("n"+id).textContent);
+  const got=E.reached(net,runs[i],P.rule),o=E.summary(net,got,start.origin),plain=P.spread||(custom&&custom.some(v=>net.group(v)!==start.origin));
+  $("o"+id).textContent=t<last()?"":runs[i].stop==="cycle"?L().cycle:plain?L().free(Math.round(100*got.reduce((x,y)=>x+y,0)/net.n)):L().kinds[o.kind]});
   $("step").textContent=L().step(t,last());$("back").disabled=!t;$("next").disabled=t>=last();$("play").textContent=timer?L().pause:L().play}
 function stop(){clearInterval(timer);timer=0}
 function go(d){t=Math.max(0,Math.min(last(),t+d));if(t>=last())stop();draw()}
@@ -136,22 +149,25 @@ $("fresh").onclick=()=>{P.seed=1+Math.floor(Math.random()*999999);rebuild()};
   $("c"+id).onclick=e=>{if(!nets)return;const b=e.target.getBoundingClientRect(),pos=place(nets[i],b.width);let best=0,bd=1e9;
     for(let v=0;v<nets[i].n;v++){const[x,y]=pos(v),d=(x-e.clientX+b.left)**2+(y-e.clientY+b.top)**2;if(d<bd)bd=d,best=v}
     if(bd>625)return;const s=new Set(start.nodes);s.has(best)?s.delete(best):s.add(best);custom=start.nodes=[...s].sort((x,y)=>x-y);recompute()}});
-function ui(){for(const id of["A","B"]){$("share"+id).value=P["share"+id];$("v"+id).textContent=P["share"+id]+"%"}
-  for(const[f]of FIELDS){const e=$(f);if(e){e.value=P[f];$("v_"+f).textContent=f==="initial"&&custom?custom.length:f==="loosen"?P[f]+"%":P[f]}}
-  for(const f of["mixed","spread"])if($(f))$(f).checked=P[f];chart()}
-const svg=(s)=>`<svg viewBox="0 0 16 16" style="color:var(${COL[s]})">${['<path fill="currentColor" d="M8 0l8 8-8 8-8-8z"/>','<circle cx="8" cy="8" r="6" fill="currentColor"/>','<path fill="currentColor" d="M8 2l7 12H1z"/>','<circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2"/>'][s]}</svg>`;
+function ui(){for(const id of["A","B"]){const f="share"+(both()?"A":id);$("share"+id).value=P[f];$("v"+id).textContent=P[f]+"%"}$("shareB").disabled=both();$("rule").value=P.rule;
+  for(const[f]of FIELDS){const e=$(f);if(e){e.value=P[f];$("v_"+f).textContent=f==="initial"&&custom?custom.length:PC.includes(f)?P[f]+"%":P[f]}}
+  for(const[f]of CHECKS)if($(f))$(f).checked=P[f];chart()}
+const svg=(s)=>`<svg viewBox="0 0 16 16" style="color:var(${COL[s]})">${['<path fill="currentColor" d="M8 0l8 8-8 8-8-8z"/>','<circle cx="8" cy="8" r="6" fill="currentColor"/>','<path fill="currentColor" d="M8 2l7 12H1z"/>','<circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2"/>','<path fill="currentColor" d="M2 2h12v12H2z"/>','<path fill="none" stroke="currentColor" stroke-width="2.5" d="M3 3l10 10M13 3L3 13"/>'][s]}</svg>`;
 function words(){document.documentElement.lang=lang;for(const e of document.querySelectorAll("[data-t]"))e.textContent=L()[e.dataset.t];
   $("lang").textContent=lang==="it"?"English":"Italiano";
   $("presets").innerHTML=L().presets.map((x,i)=>`<button data-i="${i}">${x}</button>`).join("");
-  $("key").innerHTML=L().key.map((x,i)=>`<span>${svg(i)}${x}</span>`).join("");
+  $("key").innerHTML=L().key.map((x,i)=>i===4&&P.rule!=="competing"||i===5&&P.rule!=="chance"?"":`<span>${svg(i)}${x}</span>`).join("");
+  $("rule").innerHTML=Object.entries(L().rules).map(([v,x])=>`<option value="${v}">${x}</option>`).join("");
   $("key2").innerHTML=L().bars.map((x,i)=>`<span><i class="sw i${2-i}"></i>${x}</span>`).join("");
-  $("controls").innerHTML=FIELDS.map(([f,a,b,s])=>`<label for="${f}">${L()[f]}: <b id="v_${f}"></b><input type="range" id="${f}" min="${a}" max="${b}" step="${s}"></label>`).join("")+["mixed","spread"].map(f=>`<label class="check"><input type="checkbox" id="${f}">${L()[f==="spread"?"spreadOut":f]}</label>`).join("");
-  for(const[f]of FIELDS)$(f).oninput=e=>{P[f]=+e.target.value;rebuild()};
-  for(const f of["mixed","spread"])$(f).onchange=e=>{P[f]=e.target.checked;rebuild()};
+  const on=w=>!w||w.split(" ").includes(P.rule);
+  $("controls").innerHTML=FIELDS.filter(f=>on(f[4])).map(([f,a,b,s])=>`<label for="${f}">${L()["f_"+f]||L()[f]}: <b id="v_${f}"></b><input type="range" id="${f}" min="${a}" max="${b}" step="${s}"></label>`).join("")+CHECKS.filter(c=>on(c[1])).map(([f])=>`<label class="check"><input type="checkbox" id="${f}">${L()[f==="spread"?"spreadOut":f]}</label>`).join("");
+  for(const[f]of FIELDS)if($(f))$(f).oninput=e=>{P[f]=+e.target.value;if(P.off>P.k)f==="off"?P.k=P.off:P.off=P.k;rebuild()};
+  for(const[f]of CHECKS)if($(f))$(f).onchange=e=>{P[f]=e.target.checked;rebuild()};
   $("many").textContent=job?L().stop:L().many;ui();draw()}
-$("presets").onclick=e=>{const i=e.target.dataset.i;if(i){P={...BASE,...PRE[i]};rebuild()}};
+$("presets").onclick=e=>{const i=e.target.dataset.i;if(i){P={...BASE,...PRE[i]};rebuild();words()}};
+$("rule").onchange=e=>{P.rule=e.target.value;rebuild();words()};
 $("lang").onclick=()=>{lang=lang==="it"?"en":"it";words()};
-const sig=()=>JSON.stringify([P.initial,P.k,P.size,P.groups,P.degree,P.loosen,P.mixed]);
+const sig=()=>JSON.stringify(Object.fromEntries([["rule",P.rule],...FIELDS.filter(([,,,,w])=>!w||w.split(" ").includes(P.rule)).map(([f])=>[f,P[f]])]));
 function chart(){const d=data;$("bars").innerHTML=SH.map((_,i)=>{const c=d?d.c[i]:[0,0,0],n=d?Math.max(1,d.n):1;return`<div class="bar" style="justify-content:flex-end">${[2,1,0].map(j=>c[j]?`<i class="i${2-j}" style="height:${100*c[j]/n}%"></i>`:"").join("")}</div>`}).join("");
   $("xs").innerHTML=SH.map((s,i)=>`<span>${s}%<b>${d&&d.n?Math.round(100*d.c[i][0]/d.n)+"%":""}</b></span>`).join("");
   $("basis").textContent=d?L().basis(d.n,d.sig===sig()?"":L().stale):"";$("copy").disabled=!d||!!job}
@@ -160,11 +176,21 @@ function many(count){const p={...par(),spread:false},id=++job,mine=data={n:0,c:S
   const end=()=>{job=0;$("prog").hidden=true;$("many").textContent=L().many;if(!mine.n){data=null;chart();$("basis").textContent=L().fail}else chart()};
   (function work(){if(job!==id)return;const until=performance.now()+40;
     while(made<count&&performance.now()<until){s++;if(s>count*3)break;const seed=500000+s,ns=E.build(p,SH.map(x=>x/100),seed);if(!ns)continue;
-      const st=E.initial(p,seed),k=E.thresholds(p,seed);ns.forEach((net,i)=>mine.c[i][KIND[E.outcome(net,E.run(net,st.nodes,k).at,st.origin).kind]]++);mine.n=++made}
+      const st=E.initial(p,seed),u=E.setup(p,st,seed);ns.forEach((net,i)=>mine.c[i][KIND[E.summary(net,E.reached(net,E.evolve(net,u.rule,u.seedings,u.draw),p.rule),st.origin).kind]]++);mine.n=++made}
     $("prog").value=made/count;chart();made<count&&s<=count*3?setTimeout(work):end()})()}
 $("many").onclick=()=>{if(job){job=0;$("prog").hidden=true;$("many").textContent=L().many;chart()}else many(+$("times").value)};
-$("copy").onclick=async()=>{const h="share_between_groups,runs,cascade,border,ignition,settings\n",q=JSON.stringify(data.sig).replace(/\\"/g,'""');
-  try{await navigator.clipboard.writeText(h+SH.map((s,i)=>[s/100,data.n,...data.c[i],q].join()).join("\n"));$("copied").textContent=L().copied}catch{$("copied").textContent=L().nocopy}setTimeout(()=>$("copied").textContent="",2500)};
+/* The same settings as a scenario file for the command line. */
+function scenario(){const p=par(),k=p.careful?`{ base = ${p.k}, share = ${p.careful}, add = 1 }`:p.k,at=p.spread?"anywhere":"origin";
+  const rule={threshold:`threshold = ${k}`,reversible:`on = ${k}\noff = ${p.off}`,chance:`spread = ${p.chance}\nstop = ${p.stop}`,competing:`threshold_a = ${k}\nthreshold_b = ${p.kb}\necho = ${p.echo}`}[p.rule];
+  return`name = "From the browser simulator"\nruns = 1000\nseed = ${p.seed}\n${p.rule==="chance"?'report = { when = "ever" }\n':""}${p.loosen?"# Loosened friend circles exist only in the browser and are left out here.\n":""}
+[network]\nkind = "grouped"\ncross_share = ${p.shareA/100}\ngroups = ${p.groups}\nsize = ${p.size}\ndegree = ${p.degree}\n
+[rule]\nkind = "${p.rule}"\n${rule}\n
+[[start]]\ncount = ${p.initial}\nplace = "${at}"\n${p.rule==="competing"&&p.correctors?`\n[[start]]\nstate = "b"\ncount = ${p.correctors}\nplace = "${at}"\nstep = ${p.delay}\n`:""}
+[[vary]]\nkey = "network.cross_share"\nvalues = [${SH.map(x=>x/100).join(", ")}]\n`}
+async function clip(text,where){try{await navigator.clipboard.writeText(text);$(where).textContent=L().copied}catch{$(where).textContent=L().nocopy}setTimeout(()=>$(where).textContent="",2500)}
+$("toml").onclick=()=>clip(scenario(),"tomlDone");
+$("copy").onclick=()=>{const h="share_between_groups,runs,cascade,border,ignition,settings\n",q=JSON.stringify(data.sig).replace(/\\"/g,'""');
+  clip(h+SH.map((s,i)=>[s/100,data.n,...data.c[i],q].join()).join("\n"),"copied")};
 const ro=new ResizeObserver(()=>draw());ro.observe($("cA"));new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",draw);
 function boot(d){let first=true;if(d&&d.P){P={...BASE,...d.P};lang=d.lang||lang;custom=d.custom||null;data=d.data||null;first=false}

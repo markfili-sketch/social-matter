@@ -1,0 +1,33 @@
+name = "Correction delay"
+description = "A narrative and its correction start in the same group. How much does a late correction cost, and what if it repeats the claim?"
+runs = 1000
+seed = 71000
+labels = { a = "narrative", b = "correction" }
+report = { state = "a", cascade = 0.5 }
+
+[network]
+kind = "grouped"
+cross_share = 0.2
+
+[rule]
+kind = "competing"
+threshold_a = 2
+threshold_b = 2
+echo = 0.0
+
+[[start]] # the narrative
+state = "a"
+count = 5
+
+[[start]] # the correction
+state = "b"
+count = 5
+step = 0
+
+[[vary]]
+key = "rule.echo"
+values = [0.0, 0.5, 1.0]
+
+[[vary]]
+key = "start.1.step"
+values = [0, 1, 2, 3, 4]

@@ -6,6 +6,8 @@ on:
       - "src/**"
       - "configs/*main.toml"
       - "analysis/**"
+      - "scenarios/**"
+      - "results/scenarios/**"
       - "requirements.lock"
       - "results/main/**"
       - "results/v2-main/**"
@@ -16,7 +18,7 @@ jobs:
   reproduce:
     strategy:
       matrix:
-        target: [reproduce, v2-check]
+        target: [reproduce, v2-check, scenarios-check]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

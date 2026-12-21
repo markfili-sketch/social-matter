@@ -1,4 +1,4 @@
-.PHONY: install test demo pilot main analysis verify reproduce dashboard paper v2 v2-check
+.PHONY: scenarios scenarios-check install test demo pilot main analysis verify reproduce dashboard paper v2 v2-check
 install:
 	python -m pip install -r requirements.lock
 	python -m pip install --no-deps -e .
@@ -37,3 +37,9 @@ v2-check:
 	python analysis/analyze_v2.py build/v2-200 build/v2-200-figures
 	python -m replication.recompute_v2 build/v2-200
 	python -m replication.compare_v2 results/v2-main build/v2-200
+scenarios:
+	python analysis/scenarios.py run results/scenarios
+	python analysis/scenarios.py figure results/scenarios figures/scenarios.png
+scenarios-check:
+	python analysis/scenarios.py run build/scenarios
+	python analysis/scenarios.py compare results/scenarios build/scenarios

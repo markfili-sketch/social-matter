@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg">
+    <img alt="K₀ Lab" src="assets/logo/logo-light.svg" width="300">
+  </picture>
+</p>
+
 # SOCIAL MATTER
 
 How does the spread of a synthetic narrative change when relationships are
@@ -30,9 +37,26 @@ the [beginner's guide](docs/guide.md) or the [review report](docs/review-report.
 
 ## Simulator
 
-Open [simulator/index.html](simulator/index.html) in a browser. Nothing to install. Change
-the networks, the rule and the starters, watch the spread step by step, and repeat it
-hundreds of times. English and Italian.
+Open [simulator/index.html](simulator/index.html) in a browser. Nothing to install. Choose
+how a message passes on, change the networks and the people, watch it step by step, and
+repeat it hundreds of times. English and Italian.
+
+| Rule | What it asks |
+|---|---|
+| Threshold | How many different contacts must confirm a message? |
+| Reversible | What if people stop when too few contacts still repeat it? |
+| Chance | What if one contact can be enough? |
+| Competing | Can a correction catch up with a message? |
+
+For larger or repeatable work, describe the same settings in a
+[scenario file](docs/engine.md#scenario-files) and run it:
+
+```sh
+social-matter run scenarios/correction-delay.toml
+```
+
+The [first scenarios](docs/scenarios.md) are exploratory. The
+[engine](docs/engine.md) is general and separate from the social part.
 
 ## Use
 
@@ -47,17 +71,20 @@ Requires Python 3.12 or later. Work in a virtual environment.
 | `make reproduce` | Repeat and compare the main results (about 3 minutes on 4 cores) | See `Makefile` |
 | `make v2` | Repeat and compare the 200,000 runs of version 2 (about 10 minutes on 4 cores) | See `Makefile` |
 | `make v2-check` | Same, for the first 200 sets (about 1 minute) | See `Makefile` |
+| `make scenarios` | Run the four example scenarios (about 20 seconds on 4 cores) | See `Makefile` |
 | `make paper` | Rebuild tables, figures and paper from saved results | See `Makefile` |
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `src/social_matter/` | Engine, network pairs, record checks, statistics, experiment runner |
 | `replication/` | Second implementation, which never imports the engine |
 | `configs/`, `schemas/` | Experiment settings and file formats |
 | `results/`, `figures/` | Saved pilot and main results of both versions |
 | `analysis/`, `paper/` | Analysis scripts and paper draft |
+| `src/graphdyn/` | General engine, scenario files and command line |
+| `src/social_matter/` | Social networks, and the engine of studies 1 and 2 |
+| `scenarios/` | Example scenario files |
 | `simulator/` | Browser simulator and its engine |
 | `dashboard/` | Interface to the saved results of version 1 |
 | `docs/`, `literature/` | Specification, protocol, ethics, guide, decisions, sources |

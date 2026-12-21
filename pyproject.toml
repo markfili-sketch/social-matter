@@ -4,10 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "social-matter"
-version = "0.1.0"
-description = "Threshold-contagion simulations on synthetic networks"
+version = "0.2.0"
+description = "Simulator of how messages spread through synthetic networks, on a general engine"
 requires-python = ">=3.12"
 dependencies = ["networkx>=3.4", "numpy>=2.1", "pandas>=2.2"]
+
+[project.scripts]
+graphdyn = "graphdyn.cli:main"
+social-matter = "social_matter.cli:main"
 
 [project.optional-dependencies]
 test = ["pytest>=8"]

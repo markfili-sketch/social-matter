@@ -15,3 +15,6 @@
 | D-11 | 2026-12-21 | Version 2 of the protocol, frozen in commit `284d0ea`. Version 1 is kept unchanged. | An external critique of version 1, forwarded by the project owner, listed weaknesses that needed new experiments. |
 | D-12 | 2026-12-21 | Edges of version 2 are not committed (66 MB). They are rebuilt from the seeds, and the manifest keeps their checksum. | Repository size. The second implementation checked all of them before removal. |
 | D-13 | 2026-12-21 | The browser simulator is the main interface for new users. The Streamlit dashboard stays for the saved results of version 1. | It needs no installation. |
+| D-14 | 2026-12-21 | The repository is public. No license is granted, so all rights stay reserved. Decided by the project owner. Replaces the visibility part of D-10. | |
+| D-15 | 2026-12-21 | Reversible sharing and competing messages are built now, before M4 is closed, because the project owner asked for an advanced simulator. The other extensions of section 10 stay frozen. | Waiting for M4 would leave the simulator limited to one rule. New results are labeled exploratory. |
+| D-16 | 2026-12-21 | The general engine is a separate package, `graphdyn`, without social terms. The engine of studies 1 and 2 is unchanged. | One engine for both would put published results at risk with each new rule. Other fields can add their own package. |

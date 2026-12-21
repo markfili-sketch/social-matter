@@ -1,0 +1,14 @@
+{
+  "scenario": "Letting go",
+  "scenario_sha256": "4ee46707f59daf55f9abb13c282ac3473443f11b3da796cfbc9916fa17c09d53",
+  "python": "3.13.18",
+  "packages": {
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "sha256": {
+    "loops.csv": "4ce761802bf3a68453efa49c7207842738d5ef9faed5d626e3b60d64a7c4fae7",
+    "loop_summary.csv": "4ffa934d3816b51c5f3b2d16dcc2e58c5eaff3fb5bb1b08a9dda86d62979b52f"
+  }
+}

@@ -1,0 +1,19 @@
+name = "Careful readers"
+description = "Some people need one more confirmation before they repeat a message. How many are needed to stop cascades?"
+runs = 1000
+seed = 72000
+
+[network]
+kind = "grouped"
+cross_share = 0.2
+
+[rule]
+kind = "threshold"
+threshold = { base = 2, share = 0.0, add = 1 }
+
+[[start]]
+count = 5
+
+[[vary]]
+key = "rule.threshold.share"
+values = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0]

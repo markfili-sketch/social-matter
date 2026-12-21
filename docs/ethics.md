@@ -11,7 +11,8 @@ project. No account, profile, message or image of a real person is used.
 | Reading sharing as belief | Glossary, captions and paper say that sharing is a rule, not an opinion |
 | Reading steps as time | Axes say "step" |
 | Applying results to real platforms | The paper states that results do not transfer by themselves |
-| Using the model to plan manipulation | It is a small deterministic model with uniform nodes, and gives no operational advice |
+| Reading *echo* as proof that corrections backfire | The setting is an assumption, stated wherever it is shown, with the evidence against a general effect |
+| Using the model to plan manipulation | It is a small model of artificial people, and gives no operational advice |
 
 **Checklist for data and screens**
 

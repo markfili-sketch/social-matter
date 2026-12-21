@@ -14,6 +14,9 @@
 | REF-010 Wan et al. 2025 | Probability rises after i distinct sources; ring lattice against degree-preserving rewiring | Random ties favor reach and clustered ties favor reinforcement; random networks do as well or better in most of the parameter space | Probabilistic rule | Our deterministic threshold is a limiting case (p1=0, p2=1, unlimited influence) |
 | REF-011 Nematzadeh et al. 2018 | Fractional threshold, two or many communities | The optimum persists with many communities; too few cross ties insulate groups, too many leave groups unable to start | Triangles not analyzed | Our two failure classes describe the same two sides, with an absolute threshold and small networks |
 | REF-012 Hackett et al. 2011 | Fractional threshold on random networks with a controlled number of triangles | Triangles can raise or lower cascade size, depending on mean degree | No communities | We vary triangles inside groups while cross-group edges stay fixed |
+| REF-013 Goles and Olivos 1981 | Symmetric binary threshold networks | Synchronous runs end still or with period two | Bibliographic record only; we prove the case we use | Bounds the cycles of the reversible rule |
+| REF-014 Swire-Thompson et al. 2020 | Review of experiments on corrections | No robust backfire effect; avoiding repetition of the claim seems unnecessary | About beliefs, not sharing in networks | Our echo is an assumption without support as a general effect |
+| REF-015 Budak et al. 2011 | Two competing campaigns, chance rule | Delay of the good campaign matters most | One contact can be enough | We use thresholds and show the same direction |
 
 ## Positioning
 
@@ -54,3 +57,6 @@ networks that was not read. The longer 2018 paper by Nematzadeh and co-authors
 written, after its protocol was frozen. A search that finds nothing similar
 would not prove originality. Quotations should be checked against the published
 versions before the paper is submitted.
+
+REF-013 to REF-015 were added for the general engine. REF-014 and REF-015 were read
+through automated extraction, REF-013 only as a bibliographic record.
