@@ -93,7 +93,7 @@ def outcome_figure(runs, path):
         for i in (0, 9):
             b = bars[i]
             ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5, f"{share[i]:.0f}%",
-                    ha="center", fontsize=9, color=INK)
+                    ha="center", fontsize=8, color=INK)
     _style(ax)
     ax.grid(axis="y", color=GRID, linewidth=0.8)
     ax.set_ylim(0, 108)

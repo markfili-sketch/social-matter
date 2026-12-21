@@ -1,0 +1,801 @@
+experiment_id,pair_id,nodes
+EXP-03,pilot-lattice50-0000,24 35 38 44 49
+EXP-04-initial3,pilot-lattice50-0000,25 36 40
+EXP-04-initial10,pilot-lattice50-0000,1 22 29 31 32 34 38 39 44 49
+EXP-04-k3,pilot-lattice50-0000,24 35 38 44 49
+EXP-04-k3-initial10,pilot-lattice50-0000,1 22 29 31 32 34 38 39 44 49
+EXP-04-n400,pilot-lattice100-0000,51 73 78 88 89
+EXP-05,pilot-random50-0000,24 35 38 44 49
+EXP-06,pilot-lattice50-0000,34 94 99 131 189
+EXP-03,pilot-lattice50-0001,53 71 80 81 88
+EXP-04-initial3,pilot-lattice50-0001,53 72 82
+EXP-04-initial10,pilot-lattice50-0001,52 53 69 70 77 78 84 94 95 97
+EXP-04-k3,pilot-lattice50-0001,53 71 80 81 88
+EXP-04-k3-initial10,pilot-lattice50-0001,52 53 69 70 77 78 84 94 95 97
+EXP-04-n400,pilot-lattice100-0001,106 144 161 165 178
+EXP-05,pilot-random50-0001,53 71 80 81 88
+EXP-06,pilot-lattice50-0001,20 70 130 138 153
+EXP-03,pilot-lattice50-0002,101 115 118 122 136
+EXP-04-initial3,pilot-lattice50-0002,119 123 138
+EXP-04-initial10,pilot-lattice50-0002,100 104 105 113 115 116 120 132 136 140
+EXP-04-k3,pilot-lattice50-0002,101 115 118 122 136
+EXP-04-k3-initial10,pilot-lattice50-0002,100 104 105 113 115 116 120 132 136 140
+EXP-04-n400,pilot-lattice100-0002,202 230 238 247 276
+EXP-05,pilot-random50-0002,101 115 118 122 136
+EXP-06,pilot-lattice50-0002,1 15 93 115 154
+EXP-03,pilot-lattice50-0003,163 166 168 170 171
+EXP-04-initial3,pilot-lattice50-0003,164 167 172
+EXP-04-initial10,pilot-lattice50-0003,158 162 164 166 168 170 178 189 193 197
+EXP-04-k3,pilot-lattice50-0003,163 166 168 170 171
+EXP-04-k3-initial10,pilot-lattice50-0003,158 162 164 166 168 170 178 189 193 197
+EXP-04-n400,pilot-lattice100-0003,328 333 337 340 344
+EXP-05,pilot-random50-0003,163 166 168 170 171
+EXP-06,pilot-lattice50-0003,21 42 77 108 198
+EXP-03,pilot-lattice50-0004,14 16 30 31 38
+EXP-04-initial3,pilot-lattice50-0004,15 32 40
+EXP-04-initial10,pilot-lattice50-0004,0 12 14 21 27 28 29 31 34 38
+EXP-04-k3,pilot-lattice50-0004,14 16 30 31 38
+EXP-04-k3-initial10,pilot-lattice50-0004,0 12 14 21 27 28 29 31 34 38
+EXP-04-n400,pilot-lattice100-0004,30 32 63 78 98
+EXP-05,pilot-random50-0004,14 16 30 31 38
+EXP-06,pilot-lattice50-0004,0 15 88 131 181
+EXP-03,pilot-lattice50-0005,60 64 68 73 91
+EXP-04-initial3,pilot-lattice50-0005,61 68 93
+EXP-04-initial10,pilot-lattice50-0005,54 59 62 66 69 71 83 84 87 92
+EXP-04-k3,pilot-lattice50-0005,60 64 68 73 91
+EXP-04-k3-initial10,pilot-lattice50-0005,54 59 62 66 69 71 83 84 87 92
+EXP-04-n400,pilot-lattice100-0005,122 128 137 147 185
+EXP-05,pilot-random50-0005,60 64 68 73 91
+EXP-06,pilot-lattice50-0005,21 84 114 123 154
+EXP-03,pilot-lattice50-0006,103 104 109 111 119
+EXP-04-initial3,pilot-lattice50-0006,109 112 120
+EXP-04-initial10,pilot-lattice50-0006,103 106 108 110 117 119 142 144 147 149
+EXP-04-k3,pilot-lattice50-0006,103 104 109 111 119
+EXP-04-k3-initial10,pilot-lattice50-0006,103 106 108 110 117 119 142 144 147 149
+EXP-04-n400,pilot-lattice100-0006,207 208 218 224 240
+EXP-05,pilot-random50-0006,103 104 109 111 119
+EXP-06,pilot-lattice50-0006,19 95 144 153 154
+EXP-03,pilot-lattice50-0007,154 157 160 171 188
+EXP-04-initial3,pilot-lattice50-0007,154 172 190
+EXP-04-initial10,pilot-lattice50-0007,153 156 159 165 169 179 184 189 194 195
+EXP-04-k3,pilot-lattice50-0007,154 157 160 171 188
+EXP-04-k3-initial10,pilot-lattice50-0007,153 156 159 165 169 179 184 189 194 195
+EXP-04-n400,pilot-lattice100-0007,308 314 320 345 379
+EXP-05,pilot-random50-0007,154 157 160 171 188
+EXP-06,pilot-lattice50-0007,29 97 141 157 160
+EXP-03,pilot-lattice50-0008,10 12 31 32 43
+EXP-04-initial3,pilot-lattice50-0008,11 13 45
+EXP-04-initial10,pilot-lattice50-0008,9 11 19 24 28 29 36 38 44 46
+EXP-04-k3,pilot-lattice50-0008,10 12 31 32 43
+EXP-04-k3-initial10,pilot-lattice50-0008,9 11 19 24 28 29 36 38 44 46
+EXP-04-n400,pilot-lattice100-0008,21 26 62 66 89
+EXP-05,pilot-random50-0008,10 12 31 32 43
+EXP-06,pilot-lattice50-0008,45 80 89 120 174
+EXP-03,pilot-lattice50-0009,53 66 68 83 97
+EXP-04-initial3,pilot-lattice50-0009,53 67 99
+EXP-04-initial10,pilot-lattice50-0009,52 59 61 64 66 67 72 79 92 98
+EXP-04-k3,pilot-lattice50-0009,53 66 68 83 97
+EXP-04-k3-initial10,pilot-lattice50-0009,52 59 61 64 66 67 72 79 92 98
+EXP-04-n400,pilot-lattice100-0009,106 133 138 166 196
+EXP-05,pilot-random50-0009,53 66 68 83 97
+EXP-06,pilot-lattice50-0009,23 61 124 132 159
+EXP-03,pilot-lattice50-0010,100 104 108 132 142
+EXP-04-initial3,pilot-lattice50-0010,109 133 144
+EXP-04-initial10,pilot-lattice50-0010,100 103 106 107 113 124 128 136 137 142
+EXP-04-k3,pilot-lattice50-0010,100 104 108 132 142
+EXP-04-k3-initial10,pilot-lattice50-0010,100 103 106 107 113 124 128 136 137 142
+EXP-04-n400,pilot-lattice100-0010,200 208 217 266 288
+EXP-05,pilot-random50-0010,100 104 108 132 142
+EXP-06,pilot-lattice50-0010,37 50 54 125 163
+EXP-03,pilot-lattice50-0011,154 163 172 187 190
+EXP-04-initial3,pilot-lattice50-0011,154 173 192
+EXP-04-initial10,pilot-lattice50-0011,151 153 162 165 166 169 173 183 186 187
+EXP-04-k3,pilot-lattice50-0011,154 163 172 187 190
+EXP-04-k3-initial10,pilot-lattice50-0011,151 153 162 165 166 169 173 183 186 187
+EXP-04-n400,pilot-lattice100-0011,308 327 346 375 382
+EXP-05,pilot-random50-0011,154 163 172 187 190
+EXP-06,pilot-lattice50-0011,24 88 101 136 166
+EXP-03,pilot-lattice50-0012,1 16 31 38 44
+EXP-04-initial3,pilot-lattice50-0012,1 32 45
+EXP-04-initial10,pilot-lattice50-0012,0 1 15 22 28 34 36 39 46 49
+EXP-04-k3,pilot-lattice50-0012,1 16 31 38 44
+EXP-04-k3-initial10,pilot-lattice50-0012,0 1 15 22 28 34 36 39 46 49
+EXP-04-n400,pilot-lattice100-0012,2 34 65 76 89
+EXP-05,pilot-random50-0012,1 16 31 38 44
+EXP-06,pilot-lattice50-0012,49 50 124 137 198
+EXP-03,pilot-lattice50-0013,60 70 74 87 89
+EXP-04-initial3,pilot-lattice50-0013,60 70 89
+EXP-04-initial10,pilot-lattice50-0013,51 56 59 64 66 67 71 83 85 88
+EXP-04-k3,pilot-lattice50-0013,60 70 74 87 89
+EXP-04-k3-initial10,pilot-lattice50-0013,51 56 59 64 66 67 71 83 85 88
+EXP-04-n400,pilot-lattice100-0013,121 141 148 178 198
+EXP-05,pilot-random50-0013,60 70 74 87 89
+EXP-06,pilot-lattice50-0013,14 89 101 123 156
+EXP-03,pilot-lattice50-0014,112 119 129 138 143
+EXP-04-initial3,pilot-lattice50-0014,130 140 145
+EXP-04-initial10,pilot-lattice50-0014,104 110 111 112 117 126 128 134 136 138
+EXP-04-k3,pilot-lattice50-0014,112 119 129 138 143
+EXP-04-k3-initial10,pilot-lattice50-0014,104 110 111 112 117 126 128 134 136 138
+EXP-04-n400,pilot-lattice100-0014,224 239 261 279 288
+EXP-05,pilot-random50-0014,112 119 129 138 143
+EXP-06,pilot-lattice50-0014,12 19 88 112 154
+EXP-03,pilot-lattice50-0015,153 168 173 178 190
+EXP-04-initial3,pilot-lattice50-0015,153 169 179
+EXP-04-initial10,pilot-lattice50-0015,153 155 157 163 166 168 171 175 186 187
+EXP-04-k3,pilot-lattice50-0015,153 168 173 178 190
+EXP-04-k3-initial10,pilot-lattice50-0015,153 155 157 163 166 168 171 175 186 187
+EXP-04-n400,pilot-lattice100-0015,307 338 347 358 382
+EXP-05,pilot-random50-0015,153 168 173 178 190
+EXP-06,pilot-lattice50-0015,13 69 123 140 155
+EXP-03,pilot-lattice50-0016,1 11 17 20 22
+EXP-04-initial3,pilot-lattice50-0016,12 17 21
+EXP-04-initial10,pilot-lattice50-0016,1 5 10 15 18 20 30 34 36 43
+EXP-04-k3,pilot-lattice50-0016,1 11 17 20 22
+EXP-04-k3-initial10,pilot-lattice50-0016,1 5 10 15 18 20 30 34 36 43
+EXP-04-n400,pilot-lattice100-0016,3 23 35 42 44
+EXP-05,pilot-random50-0016,1 11 17 20 22
+EXP-06,pilot-lattice50-0016,1 22 81 145 186
+EXP-03,pilot-lattice50-0017,54 56 63 71 83
+EXP-04-initial3,pilot-lattice50-0017,54 63 72
+EXP-04-initial10,pilot-lattice50-0017,53 55 61 69 70 71 79 80 92 95
+EXP-04-k3,pilot-lattice50-0017,54 56 63 71 83
+EXP-04-k3-initial10,pilot-lattice50-0017,53 55 61 69 70 71 79 80 92 95
+EXP-04-n400,pilot-lattice100-0017,108 113 127 144 167
+EXP-05,pilot-random50-0017,54 56 63 71 83
+EXP-06,pilot-lattice50-0017,43 71 106 133 173
+EXP-03,pilot-lattice50-0018,100 104 116 118 121
+EXP-04-initial3,pilot-lattice50-0018,100 104 119
+EXP-04-initial10,pilot-lattice50-0018,100 103 114 116 119 123 125 127 138 149
+EXP-04-k3,pilot-lattice50-0018,100 104 116 118 121
+EXP-04-k3-initial10,pilot-lattice50-0018,100 103 114 116 119 123 125 127 138 149
+EXP-04-n400,pilot-lattice100-0018,200 208 232 238 244
+EXP-05,pilot-random50-0018,100 104 116 118 121
+EXP-06,pilot-lattice50-0018,16 21 73 128 190
+EXP-03,pilot-lattice50-0019,152 155 165 168 191
+EXP-04-initial3,pilot-lattice50-0019,152 155 166
+EXP-04-initial10,pilot-lattice50-0019,151 152 153 154 164 166 184 187 192 196
+EXP-04-k3,pilot-lattice50-0019,152 155 165 168 191
+EXP-04-k3-initial10,pilot-lattice50-0019,151 152 153 154 164 166 184 187 192 196
+EXP-04-n400,pilot-lattice100-0019,305 310 332 337 382
+EXP-05,pilot-random50-0019,152 155 165 168 191
+EXP-06,pilot-lattice50-0019,39 68 91 136 151
+EXP-03,pilot-lattice50-0020,9 17 27 41 44
+EXP-04-initial3,pilot-lattice50-0020,9 18 46
+EXP-04-initial10,pilot-lattice50-0020,5 8 14 15 24 33 37 39 44 47
+EXP-04-k3,pilot-lattice50-0020,9 17 27 41 44
+EXP-04-k3-initial10,pilot-lattice50-0020,5 8 14 15 24 33 37 39 44 47
+EXP-04-n400,pilot-lattice100-0020,19 36 54 83 92
+EXP-05,pilot-random50-0020,9 17 27 41 44
+EXP-06,pilot-lattice50-0020,5 95 127 141 184
+EXP-03,pilot-lattice50-0021,51 58 60 65 96
+EXP-04-initial3,pilot-lattice50-0021,51 60 98
+EXP-04-initial10,pilot-lattice50-0021,51 57 58 59 63 67 76 86 92 98
+EXP-04-k3,pilot-lattice50-0021,51 58 60 65 96
+EXP-04-k3-initial10,pilot-lattice50-0021,51 57 58 59 63 67 76 86 92 98
+EXP-04-n400,pilot-lattice100-0021,103 116 120 131 195
+EXP-05,pilot-random50-0021,51 58 60 65 96
+EXP-06,pilot-lattice50-0021,26 88 101 158 159
+EXP-03,pilot-lattice50-0022,102 121 132 137 146
+EXP-04-initial3,pilot-lattice50-0022,102 122 148
+EXP-04-initial10,pilot-lattice50-0022,102 109 116 117 119 129 133 135 141 149
+EXP-04-k3,pilot-lattice50-0022,102 121 132 137 146
+EXP-04-k3-initial10,pilot-lattice50-0022,102 109 116 117 119 129 133 135 141 149
+EXP-04-n400,pilot-lattice100-0022,205 244 265 275 296
+EXP-05,pilot-random50-0022,102 121 132 137 146
+EXP-06,pilot-lattice50-0022,32 37 67 137 167
+EXP-03,pilot-lattice50-0023,150 174 184 187 189
+EXP-04-initial3,pilot-lattice50-0023,175 186 188
+EXP-04-initial10,pilot-lattice50-0023,150 159 171 175 180 183 185 189 198 199
+EXP-04-k3,pilot-lattice50-0023,150 174 184 187 189
+EXP-04-k3-initial10,pilot-lattice50-0023,150 159 171 175 180 183 185 189 198 199
+EXP-04-n400,pilot-lattice100-0023,301 351 370 376 379
+EXP-05,pilot-random50-0023,150 174 184 187 189
+EXP-06,pilot-lattice50-0023,42 50 89 109 159
+EXP-03,pilot-lattice50-0024,0 3 38 43 48
+EXP-04-initial3,pilot-lattice50-0024,0 3 45
+EXP-04-initial10,pilot-lattice50-0024,0 3 11 21 25 26 34 38 39 47
+EXP-04-k3,pilot-lattice50-0024,0 3 38 43 48
+EXP-04-k3-initial10,pilot-lattice50-0024,0 3 11 21 25 26 34 38 39 47
+EXP-04-n400,pilot-lattice100-0024,1 7 77 88 98
+EXP-05,pilot-random50-0024,0 3 38 43 48
+EXP-06,pilot-lattice50-0024,22 76 138 143 177
+EXP-03,pilot-lattice50-0025,55 71 86 90 95
+EXP-04-initial3,pilot-lattice50-0025,72 88 97
+EXP-04-initial10,pilot-lattice50-0025,55 63 68 69 70 82 86 90 93 99
+EXP-04-k3,pilot-lattice50-0025,55 71 86 90 95
+EXP-04-k3-initial10,pilot-lattice50-0025,55 63 68 69 70 82 86 90 93 99
+EXP-04-n400,pilot-lattice100-0025,112 145 174 181 194
+EXP-05,pilot-random50-0025,55 71 86 90 95
+EXP-06,pilot-lattice50-0025,20 94 114 155 190
+EXP-03,pilot-lattice50-0026,111 115 128 132 134
+EXP-04-initial3,pilot-lattice50-0026,111 116 136
+EXP-04-initial10,pilot-lattice50-0026,101 102 110 113 125 129 131 141 144 148
+EXP-04-k3,pilot-lattice50-0026,111 115 128 132 134
+EXP-04-k3-initial10,pilot-lattice50-0026,101 102 110 113 125 129 131 141 144 148
+EXP-04-n400,pilot-lattice100-0026,223 231 258 265 271
+EXP-05,pilot-random50-0026,111 115 128 132 134
+EXP-06,pilot-lattice50-0026,28 32 79 143 151
+EXP-03,pilot-lattice50-0027,166 171 174 175 183
+EXP-04-initial3,pilot-lattice50-0027,172 175 184
+EXP-04-initial10,pilot-lattice50-0027,155 160 165 169 171 172 179 190 195 199
+EXP-04-k3,pilot-lattice50-0027,166 171 174 175 183
+EXP-04-k3-initial10,pilot-lattice50-0027,155 160 165 169 171 172 179 190 195 199
+EXP-04-n400,pilot-lattice100-0027,333 344 350 351 368
+EXP-05,pilot-random50-0027,166 171 174 175 183
+EXP-06,pilot-lattice50-0027,41 98 105 166 175
+EXP-03,pilot-lattice50-0028,8 11 16 32 41
+EXP-04-initial3,pilot-lattice50-0028,8 16 43
+EXP-04-initial10,pilot-lattice50-0028,2 7 9 14 16 22 23 29 32 37
+EXP-04-k3,pilot-lattice50-0028,8 11 16 32 41
+EXP-04-k3-initial10,pilot-lattice50-0028,2 7 9 14 16 22 23 29 32 37
+EXP-04-n400,pilot-lattice100-0028,17 22 33 65 85
+EXP-05,pilot-random50-0028,8 11 16 32 41
+EXP-06,pilot-lattice50-0028,11 32 75 123 166
+EXP-03,pilot-lattice50-0029,55 56 60 89 97
+EXP-04-initial3,pilot-lattice50-0029,56 57 61
+EXP-04-initial10,pilot-lattice50-0029,54 55 56 59 69 72 79 85 88 94
+EXP-04-k3,pilot-lattice50-0029,55 56 60 89 97
+EXP-04-k3-initial10,pilot-lattice50-0029,54 55 56 59 69 72 79 85 88 94
+EXP-04-n400,pilot-lattice100-0029,110 112 113 122 178
+EXP-05,pilot-random50-0029,55 56 60 89 97
+EXP-06,pilot-lattice50-0029,39 55 89 147 173
+EXP-03,pilot-lattice50-0030,116 119 121 127 140
+EXP-04-initial3,pilot-lattice50-0030,117 120 141
+EXP-04-initial10,pilot-lattice50-0030,102 115 117 118 119 124 133 135 145 146
+EXP-04-k3,pilot-lattice50-0030,116 119 121 127 140
+EXP-04-k3-initial10,pilot-lattice50-0030,102 115 117 118 119 124 133 135 145 146
+EXP-04-n400,pilot-lattice100-0030,234 240 242 255 283
+EXP-05,pilot-random50-0030,116 119 121 127 140
+EXP-06,pilot-lattice50-0030,21 27 84 118 188
+EXP-03,pilot-lattice50-0031,151 160 180 183 186
+EXP-04-initial3,pilot-lattice50-0031,160 181 187
+EXP-04-initial10,pilot-lattice50-0031,151 159 163 173 176 180 182 186 193 194
+EXP-04-k3,pilot-lattice50-0031,151 160 180 183 186
+EXP-04-k3-initial10,pilot-lattice50-0031,151 159 163 173 176 180 182 186 193 194
+EXP-04-n400,pilot-lattice100-0031,303 321 362 367 375
+EXP-05,pilot-random50-0031,151 160 180 183 186
+EXP-06,pilot-lattice50-0031,45 51 83 113 174
+EXP-03,pilot-lattice50-0032,2 11 15 21 26
+EXP-04-initial3,pilot-lattice50-0032,2 16 22
+EXP-04-initial10,pilot-lattice50-0032,2 10 13 14 16 19 22 23 29 49
+EXP-04-k3,pilot-lattice50-0032,2 11 15 21 26
+EXP-04-k3-initial10,pilot-lattice50-0032,2 10 13 14 16 19 22 23 29 49
+EXP-04-n400,pilot-lattice100-0032,5 23 32 44 53
+EXP-05,pilot-random50-0032,2 11 15 21 26
+EXP-06,pilot-lattice50-0032,11 26 67 130 165
+EXP-03,pilot-lattice50-0033,63 79 83 90 97
+EXP-04-initial3,pilot-lattice50-0033,80 85 92
+EXP-04-initial10,pilot-lattice50-0033,51 62 76 80 86 89 92 95 96 97
+EXP-04-k3,pilot-lattice50-0033,63 79 83 90 97
+EXP-04-k3-initial10,pilot-lattice50-0033,51 62 76 80 86 89 92 95 96 97
+EXP-04-n400,pilot-lattice100-0033,127 160 170 183 195
+EXP-05,pilot-random50-0033,63 79 83 90 97
+EXP-06,pilot-lattice50-0033,48 63 97 148 192
+EXP-03,pilot-lattice50-0034,100 117 122 124 145
+EXP-04-initial3,pilot-lattice50-0034,100 125 147
+EXP-04-initial10,pilot-lattice50-0034,100 109 115 116 120 121 122 123 126 140
+EXP-04-k3,pilot-lattice50-0034,100 117 122 124 145
+EXP-04-k3-initial10,pilot-lattice50-0034,100 109 115 116 120 121 122 123 126 140
+EXP-04-n400,pilot-lattice100-0034,200 235 245 250 295
+EXP-05,pilot-random50-0034,100 117 122 124 145
+EXP-06,pilot-lattice50-0034,26 67 117 122 159
+EXP-03,pilot-lattice50-0035,160 163 179 180 181
+EXP-04-initial3,pilot-lattice50-0035,160 181 182
+EXP-04-initial10,pilot-lattice50-0035,152 155 159 161 170 176 177 178 195 196
+EXP-04-k3,pilot-lattice50-0035,160 163 179 180 181
+EXP-04-k3-initial10,pilot-lattice50-0035,152 155 159 161 170 176 177 178 195 196
+EXP-04-n400,pilot-lattice100-0035,321 326 361 363 364
+EXP-05,pilot-random50-0035,160 163 179 180 181
+EXP-06,pilot-lattice50-0035,46 56 113 131 152
+EXP-03,pilot-lattice50-0036,14 34 43 46 47
+EXP-04-initial3,pilot-lattice50-0036,15 35 48
+EXP-04-initial10,pilot-lattice50-0036,0 13 17 22 30 39 41 42 44 46
+EXP-04-k3,pilot-lattice50-0036,14 34 43 46 47
+EXP-04-k3-initial10,pilot-lattice50-0036,0 13 17 22 30 39 41 42 44 46
+EXP-04-n400,pilot-lattice100-0036,30 70 71 87 95
+EXP-05,pilot-random50-0036,14 34 43 46 47
+EXP-06,pilot-lattice50-0036,45 93 97 144 168
+EXP-03,pilot-lattice50-0037,65 66 71 82 96
+EXP-04-initial3,pilot-lattice50-0037,66 72 98
+EXP-04-initial10,pilot-lattice50-0037,50 56 63 64 65 69 78 81 85 91
+EXP-04-k3,pilot-lattice50-0037,65 66 71 82 96
+EXP-04-k3-initial10,pilot-lattice50-0037,50 56 63 64 65 69 78 81 85 91
+EXP-04-n400,pilot-lattice100-0037,130 133 145 164 196
+EXP-05,pilot-random50-0037,65 66 71 82 96
+EXP-06,pilot-lattice50-0037,16 65 82 106 183
+EXP-03,pilot-lattice50-0038,105 134 138 139 146
+EXP-04-initial3,pilot-lattice50-0038,135 140 148
+EXP-04-initial10,pilot-lattice50-0038,105 111 122 127 130 132 134 135 141 147
+EXP-04-k3,pilot-lattice50-0038,105 134 138 139 146
+EXP-04-k3-initial10,pilot-lattice50-0038,105 111 122 127 130 132 134 135 141 147
+EXP-04-n400,pilot-lattice100-0038,211 271 278 280 294
+EXP-05,pilot-random50-0038,105 134 138 139 146
+EXP-06,pilot-lattice50-0038,49 62 105 139 172
+EXP-03,pilot-lattice50-0039,155 163 175 189 199
+EXP-04-initial3,pilot-lattice50-0039,155 163 191
+EXP-04-initial10,pilot-lattice50-0039,154 158 161 162 173 178 185 194 197 199
+EXP-04-k3,pilot-lattice50-0039,155 163 175 189 199
+EXP-04-k3-initial10,pilot-lattice50-0039,154 158 161 162 173 178 185 194 197 199
+EXP-04-n400,pilot-lattice100-0039,310 311 327 351 382
+EXP-05,pilot-random50-0039,155 163 175 189 199
+EXP-06,pilot-lattice50-0039,13 58 129 155 175
+EXP-03,pilot-lattice50-0040,20 23 27 31 40
+EXP-04-initial3,pilot-lattice50-0040,21 28 42
+EXP-04-initial10,pilot-lattice50-0040,1 2 13 18 21 24 28 36 46 47
+EXP-04-k3,pilot-lattice50-0040,20 23 27 31 40
+EXP-04-k3-initial10,pilot-lattice50-0040,1 2 13 18 21 24 28 36 46 47
+EXP-04-n400,pilot-lattice100-0040,42 47 55 62 83
+EXP-05,pilot-random50-0040,20 23 27 31 40
+EXP-06,pilot-lattice50-0040,1 99 137 173 181
+EXP-03,pilot-lattice50-0041,65 71 89 92 98
+EXP-04-initial3,pilot-lattice50-0041,65 72 94
+EXP-04-initial10,pilot-lattice50-0041,58 63 69 78 85 87 88 91 97 98
+EXP-04-k3,pilot-lattice50-0041,65 71 89 92 98
+EXP-04-k3-initial10,pilot-lattice50-0041,58 63 69 78 85 87 88 91 97 98
+EXP-04-n400,pilot-lattice100-0041,131 144 179 185 187
+EXP-05,pilot-random50-0041,65 71 89 92 98
+EXP-06,pilot-lattice50-0041,41 80 109 138 188
+EXP-03,pilot-lattice50-0042,100 112 124 135 137
+EXP-04-initial3,pilot-lattice50-0042,100 137 139
+EXP-04-initial10,pilot-lattice50-0042,100 110 118 120 122 125 126 132 133 139
+EXP-04-k3,pilot-lattice50-0042,100 112 124 135 137
+EXP-04-k3-initial10,pilot-lattice50-0042,100 110 118 120 122 125 126 132 133 139
+EXP-04-n400,pilot-lattice100-0042,201 224 249 274 276
+EXP-05,pilot-random50-0042,100 112 124 135 137
+EXP-06,pilot-lattice50-0042,41 78 112 124 168
+EXP-03,pilot-lattice50-0043,162 171 177 190 192
+EXP-04-initial3,pilot-lattice50-0043,178 192 194
+EXP-04-initial10,pilot-lattice50-0043,157 161 162 168 170 174 184 186 188 199
+EXP-04-k3,pilot-lattice50-0043,162 171 177 190 192
+EXP-04-k3-initial10,pilot-lattice50-0043,157 161 162 168 170 174 184 186 188 199
+EXP-04-n400,pilot-lattice100-0043,325 342 355 382 389
+EXP-05,pilot-random50-0043,162 171 177 190 192
+EXP-06,pilot-lattice50-0043,21 63 112 121 185
+EXP-03,pilot-lattice50-0044,11 26 29 38 42
+EXP-04-initial3,pilot-lattice50-0044,27 31 44
+EXP-04-initial10,pilot-lattice50-0044,10 17 23 26 28 34 38 39 47 49
+EXP-04-k3,pilot-lattice50-0044,11 26 29 38 42
+EXP-04-k3-initial10,pilot-lattice50-0044,10 17 23 26 28 34 38 39 47 49
+EXP-04-n400,pilot-lattice100-0044,22 54 62 76 87
+EXP-05,pilot-random50-0044,11 26 29 38 42
+EXP-06,pilot-lattice50-0044,11 38 80 141 168
+EXP-03,pilot-lattice50-0045,55 59 69 85 91
+EXP-04-initial3,pilot-lattice50-0045,55 86 93
+EXP-04-initial10,pilot-lattice50-0045,55 58 62 66 67 81 83 85 87 92
+EXP-04-k3,pilot-lattice50-0045,55 59 69 85 91
+EXP-04-k3-initial10,pilot-lattice50-0045,55 58 62 66 67 81 83 85 87 92
+EXP-04-n400,pilot-lattice100-0045,111 120 139 172 186
+EXP-05,pilot-random50-0045,55 59 69 85 91
+EXP-06,pilot-lattice50-0045,35 62 134 169 196
+EXP-03,pilot-lattice50-0046,101 110 111 127 136
+EXP-04-initial3,pilot-lattice50-0046,110 128 137
+EXP-04-initial10,pilot-lattice50-0046,101 109 110 112 124 126 131 132 133 148
+EXP-04-k3,pilot-lattice50-0046,101 110 111 127 136
+EXP-04-k3-initial10,pilot-lattice50-0046,101 109 110 112 124 126 131 132 133 148
+EXP-04-n400,pilot-lattice100-0046,203 221 222 257 273
+EXP-05,pilot-random50-0046,101 110 111 127 136
+EXP-06,pilot-lattice50-0046,10 51 86 132 176
+EXP-03,pilot-lattice50-0047,155 168 169 191 194
+EXP-04-initial3,pilot-lattice50-0047,169 196 198
+EXP-04-initial10,pilot-lattice50-0047,154 162 166 167 181 186 187 189 195 198
+EXP-04-k3,pilot-lattice50-0047,155 168 169 191 194
+EXP-04-k3-initial10,pilot-lattice50-0047,154 162 166 167 181 186 187 189 195 198
+EXP-04-n400,pilot-lattice100-0047,310 338 339 382 390
+EXP-05,pilot-random50-0047,155 168 169 191 194
+EXP-06,pilot-lattice50-0047,5 41 82 149 188
+EXP-03,pilot-lattice50-0048,20 24 30 32 42
+EXP-04-initial3,pilot-lattice50-0048,21 25 33
+EXP-04-initial10,pilot-lattice50-0048,12 17 18 22 24 27 28 38 43 48
+EXP-04-k3,pilot-lattice50-0048,20 24 30 32 42
+EXP-04-k3-initial10,pilot-lattice50-0048,12 17 18 22 24 27 28 38 43 48
+EXP-04-n400,pilot-lattice100-0048,42 51 61 65 85
+EXP-05,pilot-random50-0048,20 24 30 32 42
+EXP-06,pilot-lattice50-0048,26 62 144 180 192
+EXP-03,pilot-lattice50-0049,55 70 77 79 99
+EXP-04-initial3,pilot-lattice50-0049,55 71 80
+EXP-04-initial10,pilot-lattice50-0049,50 54 61 65 68 75 76 77 91 94
+EXP-04-k3,pilot-lattice50-0049,55 70 77 79 99
+EXP-04-k3-initial10,pilot-lattice50-0049,50 54 61 65 68 75 76 77 91 94
+EXP-04-n400,pilot-lattice100-0049,110 142 156 159 160
+EXP-05,pilot-random50-0049,55 70 77 79 99
+EXP-06,pilot-lattice50-0049,27 29 93 129 165
+EXP-03,pilot-lattice50-0050,106 125 127 133 148
+EXP-04-initial3,pilot-lattice50-0050,126 128 135
+EXP-04-initial10,pilot-lattice50-0050,103 105 109 117 122 124 126 130 143 147
+EXP-04-k3,pilot-lattice50-0050,106 125 127 133 148
+EXP-04-k3-initial10,pilot-lattice50-0050,103 105 109 117 122 124 126 130 143 147
+EXP-04-n400,pilot-lattice100-0050,213 253 256 270 297
+EXP-05,pilot-random50-0050,106 125 127 133 148
+EXP-06,pilot-lattice50-0050,6 48 78 104 173
+EXP-03,pilot-lattice50-0051,150 154 182 189 193
+EXP-04-initial3,pilot-lattice50-0051,154 183 191
+EXP-04-initial10,pilot-lattice50-0051,150 154 163 172 178 182 185 187 189 195
+EXP-04-k3,pilot-lattice50-0051,150 154 182 189 193
+EXP-04-k3-initial10,pilot-lattice50-0051,150 154 163 172 178 182 185 187 189 195
+EXP-04-n400,pilot-lattice100-0051,301 309 367 380 387
+EXP-05,pilot-random50-0051,150 154 182 189 193
+EXP-06,pilot-lattice50-0051,46 64 133 150 193
+EXP-03,pilot-lattice50-0052,6 7 31 39 40
+EXP-04-initial3,pilot-lattice50-0052,6 7 40
+EXP-04-initial10,pilot-lattice50-0052,5 6 12 28 34 35 36 41 44 45
+EXP-04-k3,pilot-lattice50-0052,6 7 31 39 40
+EXP-04-k3-initial10,pilot-lattice50-0052,5 6 12 28 34 35 36 41 44 45
+EXP-04-n400,pilot-lattice100-0052,12 15 63 80 82
+EXP-05,pilot-random50-0052,6 7 31 39 40
+EXP-06,pilot-lattice50-0052,47 62 146 181 190
+EXP-03,pilot-lattice50-0053,52 62 78 91 98
+EXP-04-initial3,pilot-lattice50-0053,52 79 93
+EXP-04-initial10,pilot-lattice50-0053,52 61 63 75 76 79 82 87 89 93
+EXP-04-k3,pilot-lattice50-0053,52 62 78 91 98
+EXP-04-k3-initial10,pilot-lattice50-0053,52 61 63 75 76 79 82 87 89 93
+EXP-04-n400,pilot-lattice100-0053,104 125 159 185 198
+EXP-05,pilot-random50-0053,52 62 78 91 98
+EXP-06,pilot-lattice50-0053,42 52 62 130 164
+EXP-03,pilot-lattice50-0054,114 118 129 134 144
+EXP-04-initial3,pilot-lattice50-0054,115 130 146
+EXP-04-initial10,pilot-lattice50-0054,112 116 125 126 130 131 132 134 139 145
+EXP-04-k3,pilot-lattice50-0054,114 118 129 134 144
+EXP-04-k3-initial10,pilot-lattice50-0054,112 116 125 126 130 131 132 134 139 145
+EXP-04-n400,pilot-lattice100-0054,230 236 259 269 292
+EXP-05,pilot-random50-0054,114 118 129 134 144
+EXP-06,pilot-lattice50-0054,36 81 118 134 175
+EXP-03,pilot-lattice50-0055,154 163 167 174 184
+EXP-04-initial3,pilot-lattice50-0055,164 167 185
+EXP-04-initial10,pilot-lattice50-0055,153 154 156 162 165 171 173 180 197 198
+EXP-04-k3,pilot-lattice50-0055,154 163 167 174 184
+EXP-04-k3-initial10,pilot-lattice50-0055,153 154 156 162 165 171 173 180 197 198
+EXP-04-n400,pilot-lattice100-0055,309 327 334 348 371
+EXP-05,pilot-random50-0055,154 163 167 174 184
+EXP-06,pilot-lattice50-0055,4 24 62 122 157
+EXP-03,pilot-lattice50-0056,18 19 20 27 40
+EXP-04-initial3,pilot-lattice50-0056,19 20 21
+EXP-04-initial10,pilot-lattice50-0056,3 7 12 16 17 18 24 36 37 41
+EXP-04-k3,pilot-lattice50-0056,18 19 20 27 40
+EXP-04-k3-initial10,pilot-lattice50-0056,3 7 12 16 17 18 24 36 37 41
+EXP-04-n400,pilot-lattice100-0056,39 40 41 55 80
+EXP-05,pilot-random50-0056,18 19 20 27 40
+EXP-06,pilot-lattice50-0056,43 57 127 140 153
+EXP-03,pilot-lattice50-0057,68 69 74 78 98
+EXP-04-initial3,pilot-lattice50-0057,69 70 79
+EXP-04-initial10,pilot-lattice50-0057,64 66 67 71 75 85 88 93 96 97
+EXP-04-k3,pilot-lattice50-0057,68 69 74 78 98
+EXP-04-k3-initial10,pilot-lattice50-0057,64 66 67 71 75 85 88 93 96 97
+EXP-04-n400,pilot-lattice100-0057,138 139 148 157 158
+EXP-05,pilot-random50-0057,68 69 74 78 98
+EXP-06,pilot-lattice50-0057,24 28 72 118 164
+EXP-03,pilot-lattice50-0058,112 116 118 121 139
+EXP-04-initial3,pilot-lattice50-0058,112 116 122
+EXP-04-initial10,pilot-lattice50-0058,110 113 114 117 118 119 128 135 142 146
+EXP-04-k3,pilot-lattice50-0058,112 116 118 121 139
+EXP-04-k3-initial10,pilot-lattice50-0058,110 113 114 117 118 119 128 135 142 146
+EXP-04-n400,pilot-lattice100-0058,224 233 237 245 280
+EXP-05,pilot-random50-0058,112 116 118 121 139
+EXP-06,pilot-lattice50-0058,42 98 114 118 178
+EXP-03,pilot-lattice50-0059,151 161 172 194 199
+EXP-04-initial3,pilot-lattice50-0059,162 173 196
+EXP-04-initial10,pilot-lattice50-0059,151 160 162 170 185 189 192 194 195 197
+EXP-04-k3,pilot-lattice50-0059,151 161 172 194 199
+EXP-04-k3-initial10,pilot-lattice50-0059,151 160 162 170 185 189 192 194 195 197
+EXP-04-n400,pilot-lattice100-0059,302 324 346 392 399
+EXP-05,pilot-random50-0059,151 161 172 194 199
+EXP-06,pilot-lattice50-0059,48 88 101 149 194
+EXP-03,pilot-lattice50-0060,5 28 34 44 49
+EXP-04-initial3,pilot-lattice50-0060,6 29 36
+EXP-04-initial10,pilot-lattice50-0060,5 8 14 18 25 30 31 40 46 48
+EXP-04-k3,pilot-lattice50-0060,5 28 34 44 49
+EXP-04-k3-initial10,pilot-lattice50-0060,5 8 14 18 25 30 31 40 46 48
+EXP-04-n400,pilot-lattice100-0060,11 59 68 72 90
+EXP-05,pilot-random50-0060,5 28 34 44 49
+EXP-06,pilot-lattice50-0060,41 64 134 144 193
+EXP-03,pilot-lattice50-0061,62 68 75 80 87
+EXP-04-initial3,pilot-lattice50-0061,69 76 82
+EXP-04-initial10,pilot-lattice50-0061,60 61 62 66 72 76 77 83 84 85
+EXP-04-k3,pilot-lattice50-0061,62 68 75 80 87
+EXP-04-k3-initial10,pilot-lattice50-0061,60 61 62 66 72 76 77 83 84 85
+EXP-04-n400,pilot-lattice100-0061,125 138 152 164 175
+EXP-05,pilot-random50-0061,62 68 75 80 87
+EXP-06,pilot-lattice50-0061,12 37 62 110 186
+EXP-03,pilot-lattice50-0062,107 114 116 120 121
+EXP-04-initial3,pilot-lattice50-0062,115 117 122
+EXP-04-initial10,pilot-lattice50-0062,102 106 113 114 118 128 144 145 147 148
+EXP-04-k3,pilot-lattice50-0062,107 114 116 120 121
+EXP-04-k3-initial10,pilot-lattice50-0062,102 106 113 114 118 128 144 145 147 148
+EXP-04-n400,pilot-lattice100-0062,215 230 234 241 244
+EXP-05,pilot-random50-0062,107 114 116 120 121
+EXP-06,pilot-lattice50-0062,30 56 107 120 196
+EXP-03,pilot-lattice50-0063,155 168 177 190 199
+EXP-04-initial3,pilot-lattice50-0063,155 169 192
+EXP-04-initial10,pilot-lattice50-0063,154 159 166 175 176 178 186 192 194 197
+EXP-04-k3,pilot-lattice50-0063,155 168 177 190 199
+EXP-04-k3-initial10,pilot-lattice50-0063,154 159 166 175 176 178 186 192 194 197
+EXP-04-n400,pilot-lattice100-0063,310 337 356 380 383
+EXP-05,pilot-random50-0063,155 168 177 190 199
+EXP-06,pilot-lattice50-0063,28 60 95 127 169
+EXP-03,pilot-lattice50-0064,7 11 16 20 27
+EXP-04-initial3,pilot-lattice50-0064,11 16 28
+EXP-04-initial10,pilot-lattice50-0064,1 6 7 9 14 18 24 30 33 39
+EXP-04-k3,pilot-lattice50-0064,7 11 16 20 27
+EXP-04-k3-initial10,pilot-lattice50-0064,1 6 7 9 14 18 24 30 33 39
+EXP-04-n400,pilot-lattice100-0064,15 22 33 40 57
+EXP-05,pilot-random50-0064,7 11 16 20 27
+EXP-06,pilot-lattice50-0064,8 57 83 140 151
+EXP-03,pilot-lattice50-0065,53 82 90 91 94
+EXP-04-initial3,pilot-lattice50-0065,84 92 95
+EXP-04-initial10,pilot-lattice50-0065,52 53 56 57 79 82 86 87 89 98
+EXP-04-k3,pilot-lattice50-0065,53 82 90 91 94
+EXP-04-k3-initial10,pilot-lattice50-0065,52 53 56 57 79 82 86 87 89 98
+EXP-04-n400,pilot-lattice100-0065,107 167 184 185 190
+EXP-05,pilot-random50-0065,53 82 90 91 94
+EXP-06,pilot-lattice50-0065,48 52 53 107 184
+EXP-03,pilot-lattice50-0066,106 123 136 138 139
+EXP-04-initial3,pilot-lattice50-0066,107 137 141
+EXP-04-initial10,pilot-lattice50-0066,105 121 123 132 134 135 140 142 145 149
+EXP-04-k3,pilot-lattice50-0066,106 123 136 138 139
+EXP-04-k3-initial10,pilot-lattice50-0066,105 121 123 132 134 135 140 142 145 149
+EXP-04-n400,pilot-lattice100-0066,214 247 273 276 281
+EXP-05,pilot-random50-0066,106 123 136 138 139
+EXP-06,pilot-lattice50-0066,25 92 143 173 188
+EXP-03,pilot-lattice50-0067,158 163 166 188 193
+EXP-04-initial3,pilot-lattice50-0067,167 190 195
+EXP-04-initial10,pilot-lattice50-0067,154 157 162 165 166 169 184 189 198 199
+EXP-04-k3,pilot-lattice50-0067,158 163 166 188 193
+EXP-04-k3-initial10,pilot-lattice50-0067,154 157 162 165 166 169 184 189 198 199
+EXP-04-n400,pilot-lattice100-0067,316 327 334 378 391
+EXP-05,pilot-random50-0067,158 163 166 188 193
+EXP-06,pilot-lattice50-0067,7 21 67 113 166
+EXP-03,pilot-lattice50-0068,9 10 16 19 40
+EXP-04-initial3,pilot-lattice50-0068,17 20 41
+EXP-04-initial10,pilot-lattice50-0068,1 8 9 11 14 15 17 19 35 40
+EXP-04-k3,pilot-lattice50-0068,9 10 16 19 40
+EXP-04-k3-initial10,pilot-lattice50-0068,1 8 9 11 14 15 17 19 35 40
+EXP-04-n400,pilot-lattice100-0068,18 21 34 40 81
+EXP-05,pilot-random50-0068,9 10 16 19 40
+EXP-06,pilot-lattice50-0068,41 51 66 121 169
+EXP-03,pilot-lattice50-0069,66 71 82 86 97
+EXP-04-initial3,pilot-lattice50-0069,67 71 99
+EXP-04-initial10,pilot-lattice50-0069,58 64 67 68 71 79 80 83 92 99
+EXP-04-k3,pilot-lattice50-0069,66 71 82 86 97
+EXP-04-k3-initial10,pilot-lattice50-0069,58 64 67 68 71 79 80 83 92 99
+EXP-04-n400,pilot-lattice100-0069,133 143 164 174 197
+EXP-05,pilot-random50-0069,66 71 82 86 97
+EXP-06,pilot-lattice50-0069,32 36 58 117 182
+EXP-03,pilot-lattice50-0070,102 107 127 141 142
+EXP-04-initial3,pilot-lattice50-0070,108 128 144
+EXP-04-initial10,pilot-lattice50-0070,102 107 118 119 124 130 137 138 147 149
+EXP-04-k3,pilot-lattice50-0070,102 107 127 141 142
+EXP-04-k3-initial10,pilot-lattice50-0070,102 107 118 119 124 130 137 138 147 149
+EXP-04-n400,pilot-lattice100-0070,205 216 256 283 287
+EXP-05,pilot-random50-0070,102 107 127 141 142
+EXP-06,pilot-lattice50-0070,31 52 91 102 169
+EXP-03,pilot-lattice50-0071,157 181 191 192 196
+EXP-04-initial3,pilot-lattice50-0071,157 193 198
+EXP-04-initial10,pilot-lattice50-0071,151 156 168 178 180 185 187 188 191 196
+EXP-04-k3,pilot-lattice50-0071,157 181 191 192 196
+EXP-04-k3-initial10,pilot-lattice50-0071,151 156 168 178 180 185 187 188 191 196
+EXP-04-n400,pilot-lattice100-0071,314 362 385 386 395
+EXP-05,pilot-random50-0071,157 181 191 192 196
+EXP-06,pilot-lattice50-0071,31 87 131 142 169
+EXP-03,pilot-lattice50-0072,8 14 23 26 38
+EXP-04-initial3,pilot-lattice50-0072,8 28 40
+EXP-04-initial10,pilot-lattice50-0072,7 12 13 20 22 23 33 34 40 47
+EXP-04-k3,pilot-lattice50-0072,8 14 23 26 38
+EXP-04-k3-initial10,pilot-lattice50-0072,7 12 13 20 22 23 33 34 40 47
+EXP-04-n400,pilot-lattice100-0072,16 28 46 56 80
+EXP-05,pilot-random50-0072,8 14 23 26 38
+EXP-06,pilot-lattice50-0072,13 64 73 135 184
+EXP-03,pilot-lattice50-0073,57 67 82 84 91
+EXP-04-initial3,pilot-lattice50-0073,57 84 85
+EXP-04-initial10,pilot-lattice50-0073,51 56 61 65 73 79 80 82 87 96
+EXP-04-k3,pilot-lattice50-0073,57 67 82 84 91
+EXP-04-k3-initial10,pilot-lattice50-0073,51 56 61 65 73 79 80 82 87 96
+EXP-04-n400,pilot-lattice100-0073,114 134 168 169 184
+EXP-05,pilot-random50-0073,57 67 82 84 91
+EXP-06,pilot-lattice50-0073,34 67 91 124 198
+EXP-03,pilot-lattice50-0074,104 108 119 121 128
+EXP-04-initial3,pilot-lattice50-0074,105 108 120
+EXP-04-initial10,pilot-lattice50-0074,100 104 106 107 110 117 119 125 130 149
+EXP-04-k3,pilot-lattice50-0074,104 108 119 121 128
+EXP-04-k3-initial10,pilot-lattice50-0074,100 104 106 107 110 117 119 125 130 149
+EXP-04-n400,pilot-lattice100-0074,210 217 239 243 256
+EXP-05,pilot-random50-0074,104 108 119 121 128
+EXP-06,pilot-lattice50-0074,32 60 106 171 178
+EXP-03,pilot-lattice50-0075,154 169 172 175 183
+EXP-04-initial3,pilot-lattice50-0075,169 176 185
+EXP-04-initial10,pilot-lattice50-0075,153 154 157 161 166 170 172 176 180 199
+EXP-04-k3,pilot-lattice50-0075,154 169 172 175 183
+EXP-04-k3-initial10,pilot-lattice50-0075,153 154 157 161 166 170 172 176 180 199
+EXP-04-n400,pilot-lattice100-0075,308 339 345 351 369
+EXP-05,pilot-random50-0075,154 169 172 175 183
+EXP-06,pilot-lattice50-0075,4 62 126 154 172
+EXP-03,pilot-lattice50-0076,5 16 21 23 39
+EXP-04-initial3,pilot-lattice50-0076,17 24 41
+EXP-04-initial10,pilot-lattice50-0076,4 14 19 20 24 35 36 41 45 47
+EXP-04-k3,pilot-lattice50-0076,5 16 21 23 39
+EXP-04-k3-initial10,pilot-lattice50-0076,4 14 19 20 24 35 36 41 45 47
+EXP-04-n400,pilot-lattice100-0076,11 33 43 49 82
+EXP-05,pilot-random50-0076,5 16 21 23 39
+EXP-06,pilot-lattice50-0076,15 26 98 136 155
+EXP-03,pilot-lattice50-0077,54 68 71 87 98
+EXP-04-initial3,pilot-lattice50-0077,69 72 89
+EXP-04-initial10,pilot-lattice50-0077,53 66 69 73 74 78 83 93 96 98
+EXP-04-k3,pilot-lattice50-0077,54 68 71 87 98
+EXP-04-k3-initial10,pilot-lattice50-0077,53 66 69 73 74 78 83 93 96 98
+EXP-04-n400,pilot-lattice100-0077,108 137 145 178 198
+EXP-05,pilot-random50-0077,54 68 71 87 98
+EXP-06,pilot-lattice50-0077,49 54 98 126 174
+EXP-03,pilot-lattice50-0078,107 120 125 142 145
+EXP-04-initial3,pilot-lattice50-0078,108 121 147
+EXP-04-initial10,pilot-lattice50-0078,107 110 118 123 130 138 140 143 144 145
+EXP-04-k3,pilot-lattice50-0078,107 120 125 142 145
+EXP-04-k3-initial10,pilot-lattice50-0078,107 110 118 123 130 138 140 143 144 145
+EXP-04-n400,pilot-lattice100-0078,216 242 251 285 294
+EXP-05,pilot-random50-0078,107 120 125 142 145
+EXP-06,pilot-lattice50-0078,25 42 81 144 161
+EXP-03,pilot-lattice50-0079,168 178 185 195 196
+EXP-04-initial3,pilot-lattice50-0079,169 179 196
+EXP-04-initial10,pilot-lattice50-0079,150 156 166 173 175 179 181 190 192 199
+EXP-04-k3,pilot-lattice50-0079,168 178 185 195 196
+EXP-04-k3-initial10,pilot-lattice50-0079,150 156 166 173 175 179 181 190 192 199
+EXP-04-n400,pilot-lattice100-0079,338 358 371 393 394
+EXP-05,pilot-random50-0079,168 178 185 195 196
+EXP-06,pilot-lattice50-0079,24 85 96 131 156
+EXP-03,pilot-lattice50-0080,23 28 42 43 46
+EXP-04-initial3,pilot-lattice50-0080,29 44 45
+EXP-04-initial10,pilot-lattice50-0080,13 19 21 25 28 38 40 41 44 49
+EXP-04-k3,pilot-lattice50-0080,23 28 42 43 46
+EXP-04-k3-initial10,pilot-lattice50-0080,13 19 21 25 28 38 40 41 44 49
+EXP-04-n400,pilot-lattice100-0080,47 57 89 92 96
+EXP-05,pilot-random50-0080,23 28 42 43 46
+EXP-06,pilot-lattice50-0080,20 92 123 146 163
+EXP-03,pilot-lattice50-0081,66 85 93 94 97
+EXP-04-initial3,pilot-lattice50-0081,87 95 96
+EXP-04-initial10,pilot-lattice50-0081,52 53 54 65 81 88 90 91 92 97
+EXP-04-k3,pilot-lattice50-0081,66 85 93 94 97
+EXP-04-k3-initial10,pilot-lattice50-0081,52 53 54 65 81 88 90 91 92 97
+EXP-04-n400,pilot-lattice100-0081,133 173 188 193 195
+EXP-05,pilot-random50-0081,66 85 93 94 97
+EXP-06,pilot-lattice50-0081,4 5 52 141 186
+EXP-03,pilot-lattice50-0082,106 118 119 130 136
+EXP-04-initial3,pilot-lattice50-0082,107 120 137
+EXP-04-initial10,pilot-lattice50-0082,106 113 117 125 127 129 132 138 144 146
+EXP-04-k3,pilot-lattice50-0082,106 118 119 130 136
+EXP-04-k3-initial10,pilot-lattice50-0082,106 113 117 125 127 129 132 138 144 146
+EXP-04-n400,pilot-lattice100-0082,214 237 239 261 274
+EXP-05,pilot-random50-0082,106 118 119 130 136
+EXP-06,pilot-lattice50-0082,40 97 127 168 180
+EXP-03,pilot-lattice50-0083,156 160 161 167 189
+EXP-04-initial3,pilot-lattice50-0083,161 168 198
+EXP-04-initial10,pilot-lattice50-0083,155 158 159 160 162 165 180 183 185 197
+EXP-04-k3,pilot-lattice50-0083,156 160 161 167 189
+EXP-04-k3-initial10,pilot-lattice50-0083,155 158 159 160 162 165 180 183 185 197
+EXP-04-n400,pilot-lattice100-0083,313 322 323 335 379
+EXP-05,pilot-random50-0083,156 160 161 167 189
+EXP-06,pilot-lattice50-0083,6 39 99 132 163
+EXP-03,pilot-lattice50-0084,5 7 9 34 46
+EXP-04-initial3,pilot-lattice50-0084,10 35 48
+EXP-04-initial10,pilot-lattice50-0084,5 6 8 22 23 30 35 38 39 41
+EXP-04-k3,pilot-lattice50-0084,5 7 9 34 46
+EXP-04-k3-initial10,pilot-lattice50-0084,5 6 8 22 23 30 35 38 39 41
+EXP-04-n400,pilot-lattice100-0084,11 14 20 71 95
+EXP-05,pilot-random50-0084,5 7 9 34 46
+EXP-06,pilot-lattice50-0084,39 91 105 107 188
+EXP-03,pilot-lattice50-0085,52 56 70 85 99
+EXP-04-initial3,pilot-lattice50-0085,52 71 87
+EXP-04-initial10,pilot-lattice50-0085,51 52 53 55 68 73 81 94 95 97
+EXP-04-k3,pilot-lattice50-0085,52 56 70 85 99
+EXP-04-k3-initial10,pilot-lattice50-0085,51 52 53 55 68 73 81 94 95 97
+EXP-04-n400,pilot-lattice100-0085,105 112 142 174 199
+EXP-05,pilot-random50-0085,52 56 70 85 99
+EXP-06,pilot-lattice50-0085,32 53 98 123 152
+EXP-03,pilot-lattice50-0086,110 114 115 131 132
+EXP-04-initial3,pilot-lattice50-0086,115 116 133
+EXP-04-initial10,pilot-lattice50-0086,109 110 113 114 115 123 128 135 144 145
+EXP-04-k3,pilot-lattice50-0086,110 114 115 131 132
+EXP-04-k3-initial10,pilot-lattice50-0086,109 110 113 114 115 123 128 135 144 145
+EXP-04-n400,pilot-lattice100-0086,220 231 232 263 266
+EXP-05,pilot-random50-0086,110 114 115 131 132
+EXP-06,pilot-lattice50-0086,45 73 115 180 188
+EXP-03,pilot-lattice50-0087,161 179 180 190 197
+EXP-04-initial3,pilot-lattice50-0087,181 182 192
+EXP-04-initial10,pilot-lattice50-0087,160 161 163 168 176 177 180 186 192 195
+EXP-04-k3,pilot-lattice50-0087,161 179 180 190 197
+EXP-04-k3-initial10,pilot-lattice50-0087,160 161 163 168 176 177 180 186 192 195
+EXP-04-n400,pilot-lattice100-0087,323 358 363 384 397
+EXP-05,pilot-random50-0087,161 179 180 190 197
+EXP-06,pilot-lattice50-0087,11 29 68 132 161
+EXP-03,pilot-lattice50-0088,0 12 17 31 36
+EXP-04-initial3,pilot-lattice50-0088,0 18 32
+EXP-04-initial10,pilot-lattice50-0088,0 11 14 15 20 22 28 32 33 46
+EXP-04-k3,pilot-lattice50-0088,0 12 17 31 36
+EXP-04-k3-initial10,pilot-lattice50-0088,0 11 14 15 20 22 28 32 33 46
+EXP-04-n400,pilot-lattice100-0088,0 25 36 64 74
+EXP-05,pilot-random50-0088,0 12 17 31 36
+EXP-06,pilot-lattice50-0088,46 64 134 162 172
+EXP-03,pilot-lattice50-0089,54 69 84 92 97
+EXP-04-initial3,pilot-lattice50-0089,70 85 86
+EXP-04-initial10,pilot-lattice50-0089,53 55 65 67 69 73 74 80 88 92
+EXP-04-k3,pilot-lattice50-0089,54 69 84 92 97
+EXP-04-k3-initial10,pilot-lattice50-0089,53 55 65 67 69 73 74 80 88 92
+EXP-04-n400,pilot-lattice100-0089,108 140 169 171 186
+EXP-05,pilot-random50-0089,54 69 84 92 97
+EXP-06,pilot-lattice50-0089,15 54 92 120 175
+EXP-03,pilot-lattice50-0090,100 102 115 122 132
+EXP-04-initial3,pilot-lattice50-0090,102 116 134
+EXP-04-initial10,pilot-lattice50-0090,100 102 113 114 120 123 129 133 135 138
+EXP-04-k3,pilot-lattice50-0090,100 102 115 122 132
+EXP-04-k3-initial10,pilot-lattice50-0090,100 102 113 114 120 123 129 133 135 138
+EXP-04-n400,pilot-lattice100-0090,201 205 232 245 268
+EXP-05,pilot-random50-0090,100 102 115 122 132
+EXP-06,pilot-lattice50-0090,0 22 74 139 164
+EXP-03,pilot-lattice50-0091,150 166 170 194 197
+EXP-04-initial3,pilot-lattice50-0091,166 167 171
+EXP-04-initial10,pilot-lattice50-0091,150 154 164 165 168 177 190 192 194 197
+EXP-04-k3,pilot-lattice50-0091,150 166 170 194 197
+EXP-04-k3-initial10,pilot-lattice50-0091,150 154 164 165 168 177 190 192 194 197
+EXP-04-n400,pilot-lattice100-0091,300 333 334 342 389
+EXP-05,pilot-random50-0091,150 166 170 194 197
+EXP-06,pilot-lattice50-0091,29 50 94 149 154
+EXP-03,pilot-lattice50-0092,10 28 34 42 46
+EXP-04-initial3,pilot-lattice50-0092,11 30 44
+EXP-04-initial10,pilot-lattice50-0092,2 3 9 19 25 30 37 40 41 46
+EXP-04-k3,pilot-lattice50-0092,10 28 34 42 46
+EXP-04-k3-initial10,pilot-lattice50-0092,2 3 9 19 25 30 37 40 41 46
+EXP-04-n400,pilot-lattice100-0092,22 59 68 88 94
+EXP-05,pilot-random50-0092,10 28 34 42 46
+EXP-06,pilot-lattice50-0092,2 91 104 133 170
+EXP-03,pilot-lattice50-0093,52 54 56 58 95
+EXP-04-initial3,pilot-lattice50-0093,52 57 97
+EXP-04-initial10,pilot-lattice50-0093,52 54 56 57 80 91 93 94 98 99
+EXP-04-k3,pilot-lattice50-0093,52 54 56 58 95
+EXP-04-k3-initial10,pilot-lattice50-0093,52 54 56 57 80 91 93 94 98 99
+EXP-04-n400,pilot-lattice100-0093,105 109 114 116 193
+EXP-05,pilot-random50-0093,52 54 56 58 95
+EXP-06,pilot-lattice50-0093,49 96 104 108 195
+EXP-03,pilot-lattice50-0094,104 109 120 135 139
+EXP-04-initial3,pilot-lattice50-0094,110 121 141
+EXP-04-initial10,pilot-lattice50-0094,104 108 114 116 118 128 131 135 145 148
+EXP-04-k3,pilot-lattice50-0094,104 109 120 135 139
+EXP-04-k3-initial10,pilot-lattice50-0094,104 108 114 116 118 128 131 135 145 148
+EXP-04-n400,pilot-lattice100-0094,209 220 243 270 281
+EXP-05,pilot-random50-0094,104 109 120 135 139
+EXP-06,pilot-lattice50-0094,4 34 78 114 154
+EXP-03,pilot-lattice50-0095,153 162 179 182 186
+EXP-04-initial3,pilot-lattice50-0095,153 180 188
+EXP-04-initial10,pilot-lattice50-0095,153 155 156 161 175 176 179 182 195 198
+EXP-04-k3,pilot-lattice50-0095,153 162 179 182 186
+EXP-04-k3-initial10,pilot-lattice50-0095,153 155 156 161 175 176 179 182 195 198
+EXP-04-n400,pilot-lattice100-0095,307 325 360 365 376
+EXP-05,pilot-random50-0095,153 162 179 182 186
+EXP-06,pilot-lattice50-0095,7 55 133 162 182
+EXP-03,pilot-lattice50-0096,8 17 19 40 46
+EXP-04-initial3,pilot-lattice50-0096,18 19 20
+EXP-04-initial10,pilot-lattice50-0096,7 9 15 16 17 20 30 36 38 42
+EXP-04-k3,pilot-lattice50-0096,8 17 19 40 46
+EXP-04-k3-initial10,pilot-lattice50-0096,7 9 15 16 17 20 30 36 38 42
+EXP-04-n400,pilot-lattice100-0096,17 36 39 40 82
+EXP-05,pilot-random50-0096,8 17 19 40 46
+EXP-06,pilot-lattice50-0096,42 88 108 132 171
+EXP-03,pilot-lattice50-0097,59 81 84 90 99
+EXP-04-initial3,pilot-lattice50-0097,59 83 92
+EXP-04-initial10,pilot-lattice50-0097,56 57 58 60 70 78 80 86 94 96
+EXP-04-k3,pilot-lattice50-0097,59 81 84 90 99
+EXP-04-k3-initial10,pilot-lattice50-0097,56 57 58 60 70 78 80 86 94 96
+EXP-04-n400,pilot-lattice100-0097,118 165 168 185 199
+EXP-05,pilot-random50-0097,59 81 84 90 99
+EXP-06,pilot-lattice50-0097,11 70 109 134 158
+EXP-03,pilot-lattice50-0098,114 119 128 132 140
+EXP-04-initial3,pilot-lattice50-0098,130 133 142
+EXP-04-initial10,pilot-lattice50-0098,103 110 112 117 124 125 128 134 136 138
+EXP-04-k3,pilot-lattice50-0098,114 119 128 132 140
+EXP-04-k3-initial10,pilot-lattice50-0098,103 110 112 117 124 125 128 134 136 138
+EXP-04-n400,pilot-lattice100-0098,228 239 259 267 283
+EXP-05,pilot-random50-0098,114 119 128 132 140
+EXP-06,pilot-lattice50-0098,14 19 60 136 153
+EXP-03,pilot-lattice50-0099,152 168 171 185 195
+EXP-04-initial3,pilot-lattice50-0099,153 169 172
+EXP-04-initial10,pilot-lattice50-0099,151 152 163 166 169 172 175 181 182 190
+EXP-04-k3,pilot-lattice50-0099,152 168 171 185 195
+EXP-04-k3-initial10,pilot-lattice50-0099,151 152 163 166 169 172 175 181 182 190
+EXP-04-n400,pilot-lattice100-0099,306 338 345 370 391
+EXP-05,pilot-random50-0099,152 168 171 185 195
+EXP-06,pilot-lattice50-0099,35 45 73 101 176

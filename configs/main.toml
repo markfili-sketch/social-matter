@@ -1,0 +1,69 @@
+# Main runs (SM17). Frozen with docs/protocol.md.
+stage = "main"
+
+[seeds]
+graph = 100000
+initial = 200000
+
+[design]
+groups = 4
+group_size = 50
+degree = 8
+cross_shares = [0.1, 0.5]
+tolerance = 0.02
+pairs = 800
+
+[[experiment]]
+id = "EXP-03"
+k = 2
+initial = 5
+
+[[experiment]]
+id = "EXP-04-initial3"
+k = 2
+initial = 3
+
+[[experiment]]
+id = "EXP-04-initial10"
+k = 2
+initial = 10
+
+[[experiment]]
+id = "EXP-04-k3"
+k = 3
+initial = 5
+
+[[experiment]]
+id = "EXP-04-k3-initial10"
+k = 3
+initial = 10
+
+[[experiment]]
+id = "EXP-04-n400"
+k = 2
+initial = 5
+group_size = 100
+
+[[experiment]]
+id = "EXP-05"
+k = 2
+initial = 5
+generator = "random"
+
+[[experiment]]
+id = "EXP-06"
+k = 2
+initial = 5
+placement = "spread"
+
+[[experiment]]
+id = "EXP-01"
+k = 1
+initial = 5
+pairs = 50
+
+[[experiment]]
+id = "EXP-02"
+k = 2
+initial = 0
+pairs = 50

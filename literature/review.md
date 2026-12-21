@@ -1,0 +1,53 @@
+# Comparison with earlier models (SM05)
+
+| Ref | Mechanism | Main result | Limit for our purpose | Difference from SOCIAL MATTER |
+|---|---|---|---|---|
+| REF-001 Watts 2002 | Threshold on the **fraction** of active neighbors, random networks | Rare, very large cascades; two regimes | No imposed communities | We use an **absolute number** k. With equal degrees d the rule matches a fraction k/d |
+| REF-002 Centola 2010 | Experiment with people in clustered and random networks | Behavior spread farther and faster in clustered networks | Observes adoption of a health behavior | We simulate a rule and observe nobody |
+| REF-003 Centola and Macy 2007 | Thresholds above one source; lattices with degree-preserving rewiring | A few long ties do not help complex contagion, and many can stop it | Rewiring is not organized by groups | Closest precedent for our swaps. We add four fixed groups and matched pairs |
+| REF-004 Centola et al. 2007 | Threshold model on several network classes | Random links help simple contagion and hinder contagion that needs several sources | No group outcome | Same tension, measured on external nodes |
+| REF-005 Galstyan and Cohen 2007 | **Absolute** threshold, two communities, seeds in one | Activity can reach the two communities at separate times | Large random graphs, analytical focus | Closest precedent for our origin group |
+| REF-006 Gleeson 2008 | Analytical cascades on modular and correlated networks | General method for mean cascade size | Infinite-size approximation | We use small finite graphs |
+| REF-007 Nematzadeh et al. 2014 | Fractional threshold, two communities, seeds in one | An intermediate community strength lets a cascade spread with the fewest seeds | Fractional rule, very large networks | We compare two shares only, so we cannot locate an optimum |
+| REF-008 Baxter et al. 2010 | Bootstrap percolation: at least k active neighbors | Continuous and discontinuous transitions | Random seeds, no groups | Same activation rule |
+| REF-009 Ghasemiesfeh et al. 2013 | k-complex contagion, k=2 | Speed depends on how weak ties are arranged | Asymptotic bounds on speed | We measure reach on fixed small networks |
+| REF-010 Wan et al. 2025 | Probability rises after i distinct sources; ring lattice against degree-preserving rewiring | Random ties favor reach and clustered ties favor reinforcement; random networks do as well or better in most of the parameter space | Probabilistic rule | Our deterministic threshold is a limiting case (p1=0, p2=1, unlimited influence) |
+
+## Positioning
+
+The mechanism, the absolute threshold, the rewiring and the community setting all
+have precedents. The project is therefore an **open teaching replication** (D-01).
+What it offers is a small, fully reproducible comparison with matched pairs, a
+frozen protocol and a second implementation. It makes no claim of novelty.
+
+## Where the materials analogy fails
+
+| Materials | This model |
+|---|---|
+| Structure changes under controlled forces | Edges are swapped by a random procedure |
+| Energy, temperature and equilibrium are defined | None is defined |
+| Large systems have sharp transitions | Networks here have 200 or 400 nodes |
+| Changes can be reversed or show hysteresis | Sharing is permanent by rule, so permanence is not a finding |
+
+Percolation is the closest physical relative: the threshold rule is bootstrap
+percolation.
+
+## Search log (2026-12-21)
+
+Queries, web search: optimal modularity and information diffusion; complex
+contagions and weak ties; cascades in modular networks; bootstrap percolation with
+communities and degree-preserving rewiring; the two starting readings of the plan;
+and in Russian, "пороговая модель каскады модульные сети сообщества
+бутстреп-перколяция распространение информации".
+
+| Access | References |
+|---|---|
+| Full text or preprint, read through automated extraction | REF-002, 003, 005, 007 (main text), 008 (partly), 009, 010 (partly) |
+| Abstract only | REF-001, 004, 006 |
+
+Limits: no systematic database search (zbMATH Open, Scopus and Web of Science were
+not queried). The Russian query returned general work on influence models in social
+networks that was not read. The longer 2018 paper by Nematzadeh and co-authors
+(arXiv:1806.00074) was found but not read. A search that finds nothing similar
+would not prove originality. Quotations should be checked against the published
+versions before the paper is submitted.

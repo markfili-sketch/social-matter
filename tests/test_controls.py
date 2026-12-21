@@ -83,3 +83,12 @@ def test_external_share_uses_all_outside_nodes():
 def test_invalid_input_is_rejected(graph, initial, k):
     with pytest.raises(ValueError):
         simulate(graph, initial, k)
+
+
+def test_second_hand_case():
+    """Path 1-2-3-4-5 with initial nodes 1 and 3 (docs/model.md)."""
+    path = [(1, 2), (2, 3), (3, 4), (4, 5)]
+    expected = [{1, 3}, {1, 2, 3}]
+    run = simulate(nx.Graph(path), [1, 3], 2)
+    assert [s.shared for s in run.steps] == expected == replicate(range(1, 6), path, [1, 3], 2)
+    assert run.final.exposed == {1, 2, 3, 4}
