@@ -102,7 +102,6 @@ let P={...BASE},lang=(navigator.language||"en").startsWith("it")?"it":"en",t=0,t
 const L=()=>T[lang],par=()=>({...P,loosen:P.loosen/100}),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const css=n=>getComputedStyle(probe).getPropertyValue(n);const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);
 const colour=n=>{probe.style.color=`var(${n})`;probe.hidden=false;const c=getComputedStyle(probe).color;probe.hidden=true;return c};
-const snap=()=>({P,lang,t,custom,data});
 function rebuild(keep){
   const p=par(),a=P.shareA/100,b=P.shareB/100,made=E.build(p,[Math.min(a,b),Math.max(a,b)],P.seed);
   nets=made&&(a<=b?made:[made[1],made[0]]);
@@ -170,5 +169,5 @@ const ro=new ResizeObserver(()=>draw());ro.observe($("cA"));new MutationObserver
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",draw);
 function boot(d){let first=true;if(d&&d.P){P={...BASE,...d.P};lang=d.lang||lang;custom=d.custom||null;data=d.data||null;first=false}
   words();rebuild(true);if(!first){t=Math.min(d.t||0,last());draw()}else{t=Math.min(4,last());draw();many(300)}}
-hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data||{});
+boot({});
 }</script></body></html>
