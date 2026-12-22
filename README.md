@@ -7,7 +7,7 @@
 
 # SOCIAL MATTER
 
-*A project of K₀ Lab, a small personal laboratory for mathematics and simulation.*
+*A project of [K₀ Lab](https://k0lab.com), a small personal laboratory for mathematics and simulation.*
 
 How does the spread of a synthetic narrative change when relationships are
 concentrated inside separate groups, with the number of people, contacts and
