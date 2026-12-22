@@ -1,6 +1,6 @@
 # Ethics and data (SM06)
 
-**Data perimeter.** Networks, groups, initial nodes and sentences are synthetic.
+**Data perimeter of studies 1 to 3.** Networks, groups, initial nodes and sentences are synthetic.
 Networks come from the seeds in `configs/`; sentences were written for this
 project. No account, profile, message or image of a real person is used.
 
@@ -16,10 +16,15 @@ project. No account, profile, message or image of a real person is used.
 
 **Checklist for data and screens**
 
-- [x] Every file in `data/` and `results/` comes from a configuration and seeds
+- [x] Every file in `data/` and in the results of studies 1 to 3 comes from a configuration and seeds
 - [x] No personal data, names or credentials
 - [x] Sharing, exposure and initial status are shown with symbols and text, not color alone
 - [x] Pilot, official and free runs are labeled
-- [ ] External ethics review, required before any use of real data
+- [ ] External ethics review: **not done**
 
-Empirical data are outside the scope until a separate review approves them.
+**Exception for study 4 (D-23).** The checklist asked for an external review before any use
+of real data. The project owner asked for tests on real data and has nobody to ask for such
+a review, so it is recorded as missing, not as passed. Study 4 uses only surveys that were
+published long ago, under an open license, with numbers in place of names. One of them is
+about family planning, a private matter. For that reason the files stay out of this
+repository, nobody is singled out, and only totals for whole villages are published.

@@ -1,0 +1,4 @@
+ndlib==6.0.1
+cynetdiff==0.1.18
+rdata==1.1.0
+six==1.17.0  # NDlib needs it but does not declare it
