@@ -1,4 +1,4 @@
-"""Synchronous threshold rule (PROJECT_PLAN.md, section 4.2).
+"""Synchronous threshold rule (docs/model.md).
 
     A(t+1) = A(t) | { i : |N(i) & A(t)| >= k }
 
@@ -76,7 +76,7 @@ def simulate(graph: nx.Graph, initial: Iterable[Hashable], k) -> Run:
 
 
 def external_share(run: Run, groups: Mapping[Hashable, Hashable], origin: Hashable) -> float:
-    """Fraction of all nodes outside `origin` that shared at the end (section 4.4)."""
+    """Fraction of all nodes outside `origin` that shared at the end."""
     outside = {i for i, g in groups.items() if g != origin}
     if len(groups) != run.n or not run.final.shared <= set(groups):
         raise ValueError("groups must label every node exactly once")

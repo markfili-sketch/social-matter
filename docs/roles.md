@@ -1,10 +1,10 @@
 # Roles (SM01)
 
-One person, `markfili-sketch`, currently fills roles P01 to P15 of the plan, in
-sequence, with AI assistance for code, text and searches. The person is
+One person, `markfili-sketch`, fills all 15 roles of the original project design,
+in sequence, with AI assistance for code, text and searches. The person is
 responsible for the content.
 
-| Role | Assignment | Reviewer in the plan | Second area |
+| Role | Assignment | Intended reviewer | Second area |
 |---|---|---|---|
 | P01 | Scientific direction | P03 | Writing |
 | P02 | Coordination | P12 | Release |
@@ -23,4 +23,5 @@ responsible for the content.
 | P15 | Writing | P04 | Guide |
 
 Because author and reviewer are the same person, **every review in this
-repository is a self-review**. An external reviewer is needed before publication.
+repository is a self-review**. No external reviewer is
+available, and the paper says so (D-22).

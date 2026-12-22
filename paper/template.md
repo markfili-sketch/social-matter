@@ -2,9 +2,8 @@
 
 **Author.** Markiyan Filipchuk
 
-**Status.** Draft of an open teaching replication. Self-reviewed only, not
-submitted, no license chosen. Reference codes refer to
-[references.bib](../literature/references.bib).
+**Status.** Open teaching replication, version 0.3.0, December 2026. **Not reviewed by anyone
+outside the project**, not submitted to a journal. All rights reserved.
 
 ## Abstract
 
@@ -23,10 +22,10 @@ and reaches too few others. With many, it fails to start. When triangles
 are held fixed, the loss from 10% to 50% remains with three initial nodes.
 A third study, with
 3,000 new sets, replaced 80% of the ties inside groups and kept every tie between groups. The
-effect of the cross-group share changed by {{v3:D:difference|pp}} points (95% interval {{v3:D:ci_low|pp}} to
+gain from raising the cross-group share from 10% to 20% changed by {{v3:D:difference|pp}} points (95% interval {{v3:D:ci_low|pp}} to
 {{v3:D:ci_high|pp}}), and the better of 10% and 20% switched from 20% to 10%. The arrangement inside groups acts mostly
 on whether the message fills its first group.
-This agrees with earlier work and we claim no novelty. The results describe artificial
+The intermediate optimum was already known and we claim no novelty. The results describe artificial
 rules on artificial networks. They say nothing about beliefs or real platforms.
 
 ## 1. Introduction
@@ -60,7 +59,11 @@ far or farther in most of the settings they studied. The optimum persists
 with many communities, and the same authors describe both sides of it: groups that are
 too insulated, and groups with too few internal ties to start [REF-011]. Triangles can
 raise or lower cascade size in random networks, depending on the mean degree [REF-012].
-Our rule is bootstrap percolation [REF-008]. The [comparison table](../literature/review.md) lists the
+Our rule is bootstrap percolation [REF-008]. On two coupled random communities, ties inside
+decide how many jumps the process makes, and ties between decide whether the jumps happen
+together [REF-017]. Stegehuis and co-authors [REF-016] found that the exact structure inside
+communities barely matters when communities are dense, and expected sparse ones to matter
+more. We found these last two sources after study 3. The [comparison table](../literature/review.md) lists the
 limits of our search.
 
 ## 3. Model
@@ -264,8 +267,8 @@ was found (N2). The size effect of study 1 came with a smaller fraction of initi
 
 ## 8. Study 3: ties inside groups
 
-Studies 1 and 2 build every group from a ring lattice. An external review of the repository
-found, in the browser engine, that shuffling ties *inside* groups moved the most frequent
+Studies 1 and 2 build every group from a ring lattice. An unsigned review of the repository,
+forwarded to the author, found, in the browser engine, that shuffling ties *inside* groups moved the most frequent
 cascade from 20% to 10% cross-group ties. Its two series, and our pilot, count as already
 seen. The [third protocol](../docs/protocol-v3.md) was frozen before 3,000 new sets and
 186,000 runs.
@@ -346,7 +349,7 @@ which of them matters.
 
 A second implementation, written with a different algorithm and only the standard
 library, rebuilt every network from its saved edges and recomputed all 13,000 runs
-of study 1 all 200,000 runs of study 2 and all 186,000 runs of study 3 without discrepancies. A third engine, in the
+of study 1, all 200,000 runs of study 2 and all 186,000 runs of study 3 without discrepancies. A third engine, in the
 browser simulator, agrees on the same networks, and its own network generator gives similar
 cascade rates. Repeating study 1 in full, the first 200
 sets of study 2 and the first 100 of study 3 in a clean environment gave identical values. All implementations have the same author, so this does not
@@ -363,7 +366,9 @@ setting reversed its sign.
 
 Study 3 adds that this position also depends on something the construction usually hides:
 how ties are arranged inside each group. One curve mixes two questions, and it is clearer
-to ask them separately.
+to ask them separately. This does not contradict Stegehuis and co-authors [REF-016], where communities are dense. Here a
+node has at most eight neighbors among the 49 others of its group, and three starters must
+find a common one.
 
 The optimum was already known for fractional thresholds and large networks [REF-007,
 REF-011]. Here it appears with an absolute threshold, small networks and matched sets, and
@@ -382,7 +387,10 @@ keeps its shape at a fixed triangle count was not tested.
   knew the direction from the review that suggested it.
 - Sharing is permanent by rule, so permanence is not a finding.
 - Sharing is not endorsement. The same sentence can be quoted, denied or endorsed.
-- One source was read only as an abstract, some were read through automated extraction,
+- **No person outside the project has checked the model, the code, the conclusions or the
+  guide.** The agreement of three programs by the same author does not replace that.
+- Some sources were read through automated extraction, one through an abstract and a summary [REF-017],
+  one only as an abstract [REF-006],
   and there was no systematic search.
 
 ## 11. Availability and contributions
@@ -391,3 +399,7 @@ Code, configurations, seeds and results are in this public repository. The edges
 are stored. Those of studies 2 and 3 are rebuilt from the seeds, and a checksum confirms them. The author is responsible for the content. AI tools were used to
 draft code and text and to search the literature. There is no external data and no
 human participant. No license has been chosen, so all rights are reserved.
+
+## References
+
+@@REFERENCES@@

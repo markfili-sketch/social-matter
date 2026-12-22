@@ -14,6 +14,6 @@ A program that only looks for the sentence counts four identical shares. In the
 simulator all four would be "sharing" too.
 
 **Limits.** One annotator chose the labels, so agreement cannot be measured. Irony
-and missing context are not covered. Automatic analysis with spaCy is a section 10
-extension: it needs two independent annotators and separate test texts, and it
-stays frozen until M4 is closed.
+and missing context are not covered. Automatic analysis with spaCy is a
+possible [extension](charter.md#extensions): it needs two independent annotators and
+separate test texts.

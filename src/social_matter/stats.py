@@ -1,4 +1,4 @@
-"""Paired differences and their bootstrap interval (PROJECT_PLAN.md, section 4.4)."""
+"""Paired differences and their bootstrap interval (docs/protocol.md)."""
 
 from dataclasses import dataclass
 from statistics import NormalDist

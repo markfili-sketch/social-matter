@@ -8,7 +8,7 @@ fs.mkdirSync(out, { recursive: true });
 
 (async () => {
   const channel = process.env.CHROME_CHANNEL, browser = await chromium.launch(channel ? { channel } : {});
-  const context = await browser.newContext({ viewport: { width: 1100, height: 1300 }, locale: "en-US",
+  const context = await browser.newContext({ viewport: { width: 1100, height: 1300 }, locale: "it-IT",
     permissions: ["clipboard-read", "clipboard-write"] });
   const page = await context.newPage(), errors = [];
   page.on("pageerror", (e) => errors.push(e.message));

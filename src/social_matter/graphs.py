@@ -1,6 +1,6 @@
 """Paired graphs with equal degrees and different cross-group edge shares.
 
-Two procedures (PROJECT_PLAN.md, sections 4.3 and 6):
+Two procedures (docs/protocol.md):
 
 - `lattice` (main): ring lattice in each group, then degree-preserving swaps that
   turn two within-group edges into two cross-group edges. The high-share graph
@@ -20,7 +20,7 @@ MAX_RESTARTS = 20
 
 
 class GenerationError(RuntimeError):
-    """The stopping rule of section 4.3 was reached without a valid pair."""
+    """The stopping rule (tries per edge, restarts) was reached without a valid pair."""
 
 
 @dataclass(frozen=True)

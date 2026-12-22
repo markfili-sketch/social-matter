@@ -17,6 +17,8 @@
 | REF-013 Goles and Olivos 1981 | Symmetric binary threshold networks | Synchronous runs end still or with period two | Bibliographic record only; we prove the case we use | Bounds the cycles of the reversible rule |
 | REF-014 Swire-Thompson et al. 2020 | Review of experiments on corrections | No robust backfire effect; avoiding repetition of the claim seems unnecessary | About beliefs, not sharing in networks | Our echo is an assumption without support as a general effect |
 | REF-015 Budak et al. 2011 | Two competing campaigns, chance rule | Delay of the good campaign matters most | One contact can be enough | We use thresholds and show the same direction |
+| REF-016 Stegehuis et al. 2016 | Bond and bootstrap percolation and SIR on networks with communities, with and without random ties inside them | The exact structure inside communities barely matters, because communities are dense. The authors expect sparse ones to matter more | Large networks built from data | Our groups are sparse (8 contacts among 49), and there the inside does matter |
+| REF-017 Wu et al. 2014 | Bootstrap percolation on two coupled random communities | Ties inside set the number of jumps, ties between set whether they happen together | Two communities, infinite size, random seeds | Closest precedent for our split into ignition and passage |
 
 ## Positioning
 
@@ -41,9 +43,8 @@ percolation.
 
 Queries, web search: optimal modularity and information diffusion; complex
 contagions and weak ties; cascades in modular networks; bootstrap percolation with
-communities and degree-preserving rewiring; the two starting readings of the plan;
-and in Russian, "пороговая модель каскады модульные сети сообщества
-бутстреп-перколяция распространение информации".
+communities and degree-preserving rewiring; REF-001 and REF-002;
+and one query in Russian on threshold models, modular networks and bootstrap percolation.
 
 | Access | References |
 |---|---|
@@ -60,3 +61,6 @@ versions before the paper is submitted.
 
 REF-013 to REF-015 were added for the general engine. REF-014 and REF-015 were read
 through automated extraction, REF-013 only as a bibliographic record.
+
+REF-016 and REF-017 were found on 2026-12-22, **after** study 3. REF-016 was read through
+automated extraction, REF-017 as an abstract and a summary. They did not shape the protocol.

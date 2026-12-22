@@ -1,4 +1,4 @@
-"""Print the four-node example of PROJECT_PLAN.md, section 4.2."""
+"""Print the four-node example of docs/model.md."""
 
 import networkx as nx
 

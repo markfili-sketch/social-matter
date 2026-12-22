@@ -1,4 +1,4 @@
-"""EXP-00, EXP-01 and EXP-02 (PROJECT_PLAN.md, section 6)."""
+"""EXP-00, EXP-01 and EXP-02 (docs/reproduction.md)."""
 
 import networkx as nx
 import pytest
@@ -7,7 +7,7 @@ from replication.threshold import replicate
 from social_matter import external_share, simulate
 
 EDGES = [("A", "C"), ("B", "C"), ("C", "D")]
-# Expected values are copied from the table in section 4.2, not computed.
+# Expected values are copied from the table in docs/model.md, not computed.
 EXP_00 = [(1, ["AB", "ABC", "ABCD"], 1.0), (2, ["AB", "ABC"], 0.75)]
 
 

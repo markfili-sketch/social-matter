@@ -125,7 +125,7 @@ const BASE={rule:"threshold",shareA:10,shareB:50,initial:5,k:2,careful:0,off:1,c
 const PRE=[{},{initial:3,shareA:20,shareB:70,seed:2},{k:3,initial:15,shareA:10,shareB:30,seed:2},{rule:"chance",shareA:2,shareB:50,seed:7},{careful:80,shareA:20,seed:3},{rule:"competing",shareA:20,seed:5},{rule:"competing",shareA:20,delay:3,seed:5},{rule:"competing",shareA:20,echo:50,seed:5},{twin:true,initial:3,shareA:10,seed:9}];
 const LIMIT=500,single=()=>!P.spread&&(!custom||custom.every(v=>Math.floor(v/P.size)===P.seed%P.groups));
 const both=()=>P.rule==="competing"&&P.versus,twin=()=>P.rule!=="competing"&&P.twin,same=()=>both()||twin();
-let P={...BASE},lang=(navigator.language||"en").startsWith("it")?"it":"en",t=0,timer=0,nets,start,runs,custom=null,data=null,job=0;
+let P={...BASE},lang="en",t=0,timer=0,nets,start,runs,custom=null,data=null,job=0;
 const L=()=>T[lang],par=()=>({...P,...Object.fromEntries(PC.map(f=>[f,P[f]/100]))}),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const css=n=>getComputedStyle(probe).getPropertyValue(n);const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);
 const colour=n=>{probe.style.color=`var(${n})`;probe.hidden=false;const c=getComputedStyle(probe).color;probe.hidden=true;return c};

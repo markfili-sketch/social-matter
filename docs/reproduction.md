@@ -1,6 +1,6 @@
 # Control experiments
 
-Question: does the simulator follow the synchronous rule of plan section 4.2?
+Question: does the simulator follow the synchronous rule of [model.md](model.md)?
 
 Reproduce with `make install && make test`. Dependency versions are pinned in
 `requirements.lock`; Python 3.12 or 3.13.

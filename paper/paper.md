@@ -2,9 +2,8 @@
 
 **Author.** Markiyan Filipchuk
 
-**Status.** Draft of an open teaching replication. Self-reviewed only, not
-submitted, no license chosen. Reference codes refer to
-[references.bib](../literature/references.bib).
+**Status.** Open teaching replication, version 0.3.0, December 2026. **Not reviewed by anyone
+outside the project**, not submitted to a journal. All rights reserved.
 
 ## Abstract
 
@@ -23,19 +22,19 @@ and reaches too few others. With many, it fails to start. When triangles
 are held fixed, the loss from 10% to 50% remains with three initial nodes.
 A third study, with
 3,000 new sets, replaced 80% of the ties inside groups and kept every tie between groups. The
-effect of the cross-group share changed by −7.1 points (95% interval −9.0 to
+gain from raising the cross-group share from 10% to 20% changed by −7.1 points (95% interval −9.0 to
 −5.3), and the better of 10% and 20% switched from 20% to 10%. The arrangement inside groups acts mostly
 on whether the message fills its first group.
-This agrees with earlier work and we claim no novelty. The results describe artificial
+The intermediate optimum was already known and we claim no novelty. The results describe artificial
 rules on artificial networks. They say nothing about beliefs or real platforms.
 
 ## 1. Introduction
 
 A message that needs one source to be repeated benefits from any shortcut. A
 message that needs confirmation from several sources depends on overlapping ties,
-which shortcuts tend to remove [REF-003, REF-004]. Community structure therefore has
+which shortcuts tend to remove [1, 2]. Community structure therefore has
 two opposed effects: it helps reinforcement inside a group and limits passage
-between groups [REF-005, REF-007].
+between groups [3, 4].
 
 We rebuild this known tension in a small setting that a beginner can check by hand.
 **We claim no novelty.** Nematzadeh and co-authors look for the community strength that
@@ -47,20 +46,24 @@ that anyone can use in a browser.
 
 ## 2. Earlier work
 
-Watts [REF-001] studied thresholds on the fraction of active neighbors in random
-networks. Centola and Macy [REF-003] rewired lattices while preserving degrees and
+Watts [5] studied thresholds on the fraction of active neighbors in random
+networks. Centola and Macy [1] rewired lattices while preserving degrees and
 found that contagions needing several sources can fail when ties are randomized.
-Centola [REF-002] observed wider spread of a health behavior in clustered online
-networks. Galstyan and Cohen [REF-005] used an absolute threshold with initial nodes
-in one of two communities, and Nematzadeh and co-authors [REF-007] found that an
+Centola [6] observed wider spread of a health behavior in clustered online
+networks. Galstyan and Cohen [3] used an absolute threshold with initial nodes
+in one of two communities, and Nematzadeh and co-authors [4] found that an
 intermediate community strength lets a cascade spread with the fewest initial nodes.
-Wan and co-authors [REF-010] compared ring lattices with degree-preserving rewired
+Wan and co-authors [7] compared ring lattices with degree-preserving rewired
 networks under probabilistic reinforcement, and found that random networks spread as
 far or farther in most of the settings they studied. The optimum persists
 with many communities, and the same authors describe both sides of it: groups that are
-too insulated, and groups with too few internal ties to start [REF-011]. Triangles can
-raise or lower cascade size in random networks, depending on the mean degree [REF-012].
-Our rule is bootstrap percolation [REF-008]. The [comparison table](../literature/review.md) lists the
+too insulated, and groups with too few internal ties to start [8]. Triangles can
+raise or lower cascade size in random networks, depending on the mean degree [9].
+Our rule is bootstrap percolation [10]. On two coupled random communities, ties inside
+decide how many jumps the process makes, and ties between decide whether the jumps happen
+together [11]. Stegehuis and co-authors [12] found that the exact structure inside
+communities barely matters when communities are dense, and expected sparse ones to matter
+more. We found these last two sources after study 3. The [comparison table](../literature/review.md) lists the
 limits of our search.
 
 ## 3. Model
@@ -264,8 +267,8 @@ was found (N2). The size effect of study 1 came with a smaller fraction of initi
 
 ## 8. Study 3: ties inside groups
 
-Studies 1 and 2 build every group from a ring lattice. An external review of the repository
-found, in the browser engine, that shuffling ties *inside* groups moved the most frequent
+Studies 1 and 2 build every group from a ring lattice. An unsigned review of the repository,
+forwarded to the author, found, in the browser engine, that shuffling ties *inside* groups moved the most frequent
 cascade from 20% to 10% cross-group ties. Its two series, and our pilot, count as already
 seen. The [third protocol](../docs/protocol-v3.md) was frozen before 3,000 new sets and
 186,000 runs.
@@ -346,7 +349,7 @@ which of them matters.
 
 A second implementation, written with a different algorithm and only the standard
 library, rebuilt every network from its saved edges and recomputed all 13,000 runs
-of study 1 all 200,000 runs of study 2 and all 186,000 runs of study 3 without discrepancies. A third engine, in the
+of study 1, all 200,000 runs of study 2 and all 186,000 runs of study 3 without discrepancies. A third engine, in the
 browser simulator, agrees on the same networks, and its own network generator gives similar
 cascade rates. Repeating study 1 in full, the first 200
 sets of study 2 and the first 100 of study 3 in a clean environment gave identical values. All implementations have the same author, so this does not
@@ -363,10 +366,12 @@ setting reversed its sign.
 
 Study 3 adds that this position also depends on something the construction usually hides:
 how ties are arranged inside each group. One curve mixes two questions, and it is clearer
-to ask them separately.
+to ask them separately. This does not contradict Stegehuis and co-authors [12], where communities are dense. Here a
+node has at most eight neighbors among the 49 others of its group, and three starters must
+find a common one.
 
-The optimum was already known for fractional thresholds and large networks [REF-007,
-REF-011]. Here it appears with an absolute threshold, small networks and matched sets, and
+The optimum was already known for fractional thresholds and large networks [4,
+8]. Here it appears with an absolute threshold, small networks and matched sets, and
 the loss from 10% to 50% remains when triangles are held fixed. Whether the whole curve
 keeps its shape at a fixed triangle count was not tested.
 
@@ -382,7 +387,10 @@ keeps its shape at a fixed triangle count was not tested.
   knew the direction from the review that suggested it.
 - Sharing is permanent by rule, so permanence is not a finding.
 - Sharing is not endorsement. The same sentence can be quoted, denied or endorsed.
-- One source was read only as an abstract, some were read through automated extraction,
+- **No person outside the project has checked the model, the code, the conclusions or the
+  guide.** The agreement of three programs by the same author does not replace that.
+- Some sources were read through automated extraction, one through an abstract and a summary [11],
+  one only as an abstract [13],
   and there was no systematic search.
 
 ## 11. Availability and contributions
@@ -391,3 +399,19 @@ Code, configurations, seeds and results are in this public repository. The edges
 are stored. Those of studies 2 and 3 are rebuilt from the seeds, and a checksum confirms them. The author is responsible for the content. AI tools were used to
 draft code and text and to search the literature. There is no external data and no
 human participant. No license has been chosen, so all rights are reserved.
+
+## References
+
+1. Damon Centola, Michael Macy. Complex Contagions and the Weakness of Long Ties. American Journal of Sociology (2007). https://doi.org/10.1086/521848
+2. Damon Centola, Víctor M. Eguíluz, Michael W. Macy. Cascade dynamics of complex propagation. Physica A 374, 449–456 (2007). https://doi.org/10.1016/j.physa.2006.06.018
+3. Aram Galstyan, Paul Cohen. Cascading dynamics in modular networks. Physical Review E 75, 036109 (2007). https://arxiv.org/abs/0803.1932
+4. Azadeh Nematzadeh, Emilio Ferrara, Alessandro Flammini, Yong-Yeol Ahn. Optimal Network Modularity for Information Diffusion. Physical Review Letters 113, 088701 (2014). https://doi.org/10.1103/PhysRevLett.113.088701
+5. Duncan J. Watts. A simple model of global cascades on random networks. Proceedings of the National Academy of Sciences 99, 5766–5771 (2002). https://doi.org/10.1073/pnas.082090499
+6. Damon Centola. The Spread of Behavior in an Online Social Network Experiment. Science 329, 1194–1197 (2010). https://doi.org/10.1126/science.1185231
+7. A. Wan, C. Riedl, D. Lazer. Diffusion of complex contagions is shaped by a trade-off between reach and reinforcement. Proceedings of the National Academy of Sciences (2025). https://doi.org/10.1073/pnas.2422892122
+8. Azadeh Nematzadeh, Nathaniel Rodriguez, Alessandro Flammini, Yong-Yeol Ahn. Optimal modularity in complex contagion. (2018). https://arxiv.org/abs/1806.00074
+9. Adam Hackett, Sergey Melnik, James P. Gleeson. Cascades on a class of clustered random networks. Physical Review E 83, 056107 (2011). https://doi.org/10.1103/PhysRevE.83.056107
+10. G. J. Baxter, S. N. Dorogovtsev, A. V. Goltsev, J. F. F. Mendes. Bootstrap percolation on complex networks. Physical Review E 82, 011103 (2010). https://doi.org/10.1103/PhysRevE.82.011103
+11. Chong Wu, Shenggong Ji, Rui Zhang, Liujun Chen, Jiawei Chen, Xiaobin Li, Yanqing Hu. Multiple hybrid phase transition: Bootstrap percolation on complex networks with communities. EPL 107, 48001 (2014). https://doi.org/10.1209/0295-5075/107/48001
+12. Clara Stegehuis, Remco van der Hofstad, Johan S. H. van Leeuwaarden. Epidemic spreading on complex networks with community structures. Scientific Reports 6, 29748 (2016). https://doi.org/10.1038/srep29748
+13. James P. Gleeson. Cascades on correlated and modular random networks. Physical Review E 77, 046117 (2008).

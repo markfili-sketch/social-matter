@@ -1,6 +1,6 @@
 """Second calculation of the threshold process (SM11).
 
-Written from PROJECT_PLAN.md, section 4.2, with the standard library only. It
+Written from docs/model.md, with the standard library only. It
 must not import `social_matter`. It takes a list of edges and tracks, for each
 node, how many distinct sources it has received, pushing messages outward from
 the newest sharers instead of recounting neighborhoods.

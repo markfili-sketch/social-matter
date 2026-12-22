@@ -1,4 +1,4 @@
-"""Interface in three views (plan section 8).
+"""Interface in three views of the saved results of study 1.
 
     streamlit run dashboard/app.py
 """

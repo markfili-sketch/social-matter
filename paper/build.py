@@ -7,6 +7,7 @@ outside the main family) and {{v3:TEST:column|format}}.
 """
 
 import re
+import unicodedata
 from pathlib import Path
 
 import pandas as pd
@@ -20,6 +21,36 @@ FORMATS = {
     "two": lambda v: f"{v:,.2f}",
     "int": lambda v: f"{int(v):,}",
 }
+
+
+def references(text: str) -> str:
+    """Number the cited sources in order of appearance and list them at the end."""
+    entries = {}
+    for block in re.split(r"\n@", (ROOT / "literature" / "references.bib").read_text())[1:]:
+        fields = dict(re.findall(r"(\w+)\s*=\s*\{((?:[^{}]|\{[^{}]*\})*)\}", block))
+        entries[re.match(r"\w+\{(REF-\d+)", block)[1]] = {k: plain(v) for k, v in fields.items()}
+    cited = list(dict.fromkeys(re.findall(r"REF-\d+", text)))
+    lines = []
+    for number, code in enumerate(cited, 1):
+        e = entries[code]
+        people = [" ".join(reversed(name.split(", "))) for name in e["author"].split(" and ")]
+        place = e.get("journal") or e.get("booktitle") or ""
+        place += f" {e['volume']}" if "volume" in e else ""
+        place += f", {e['pages'].replace('--', '–')}" if "pages" in e else ""
+        link = f" https://doi.org/{e['doi']}" if "doi" in e else ""
+        arxiv = re.search(r"arXiv:([\w./-]*\w)", e.get("note", ""))
+        if arxiv and not link:
+            link = f" https://arxiv.org/abs/{arxiv[1]}"
+        lines.append(f"{number}. {', '.join(people)}. {e['title']}. {place + ' ' if place else ''}"
+                     f"({e['year']}).{link}")
+        text = text.replace(code, str(number))
+    return text.replace("@@REFERENCES@@", "\n".join(lines))
+
+
+def plain(value: str) -> str:
+    value = re.sub(r"\{\\(['`])\{?\\?(\w)\}?\}", lambda m: unicodedata.normalize(
+        "NFC", m[2] + {"'": "\u0301", "`": "\u0300"}[m[1]]), value)
+    return value.replace("{", "").replace("}", "")
 
 
 def build() -> str:
@@ -64,7 +95,7 @@ def build() -> str:
 
     text = (ROOT / "paper" / "template.md").read_text()
     text = re.sub(r"\{\{(v[23]):([\w:.-]+)\|(\w+)\}\}", fill_study, text)
-    return re.sub(r"\{\{([\w-]+)\.(\w+)(?:\|(\w+))?\}\}", fill, text)
+    return references(re.sub(r"\{\{([\w-]+)\.(\w+)(?:\|(\w+))?\}\}", fill, text))
 
 
 if __name__ == "__main__":

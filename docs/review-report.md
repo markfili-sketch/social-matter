@@ -41,9 +41,9 @@ is useful criticism, but it is not an independent human review.
 | Same degree for all, small networks, permanent sharing | None | Open, stated as limits |
 | Protocol written after the pilot | Also true of version 2 | Open, stated |
 | Sources read only as abstracts | Two of three now read, two more added | One left (REF-006); no systematic search |
-| No independent review, same author for every implementation | None | **Needs another person** |
+| No independent review, same author for every implementation | None | **Not done**, no outside person available (D-22) |
 | No license | Owner decision D-10 | Open by choice |
-| Guide not tried by an outside reader | None | **Needs another person** |
+| Guide not tried by an outside reader | None | **Not done**, no outside person available (D-22) |
 
 # Second external review (2026-12-22)
 
@@ -70,4 +70,4 @@ checks before changing anything. **Every defect we tested was real.**
 | Shuffle intensity may explain it | Replaced share fixed at 80%; the original version kept as a secondary arm | Done |
 | Four-person example, table under the chart, starters by number, narrow screens | Added | Done |
 | A mode that shows the saved results of the studies | Not added: README and paper show them | Open |
-| Outside reader, independent review | None | **Needs another person** |
+| Outside reader, independent review | None | **Not done**, no outside person available (D-22) |

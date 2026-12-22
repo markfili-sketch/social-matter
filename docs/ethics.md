@@ -22,5 +22,4 @@ project. No account, profile, message or image of a real person is used.
 - [x] Pilot, official and free runs are labeled
 - [ ] External ethics review, required before any use of real data
 
-Empirical data are outside the scope until M4 is closed and a separate review
-approves them.
+Empirical data are outside the scope until a separate review approves them.

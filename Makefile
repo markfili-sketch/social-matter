@@ -1,4 +1,4 @@
-.PHONY: v3 v3-check browser scenarios scenarios-check install test demo pilot main analysis verify reproduce dashboard paper v2 v2-check
+.PHONY: pdf v3 v3-check browser scenarios scenarios-check install test demo pilot main analysis verify reproduce dashboard paper v2 v2-check
 install:
 	python -m pip install -r requirements.lock
 	python -m pip install --no-deps -e .
@@ -59,3 +59,5 @@ browser:
 	node simulator/test/browser.cjs build/browser
 	for file in build/browser/run-*.json; do social-matter replay $$file || exit 1; done
 	social-matter check build/browser/*.toml
+pdf:
+	node paper/make_pdf.cjs

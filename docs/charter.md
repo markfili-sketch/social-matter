@@ -20,3 +20,15 @@ stated. A null result meets these criteria.
 network constructions. Swapping edges changes cross-group ties, triangles and
 distances together, so the effect belongs to the comparison of constructions, not
 to one isolated cause.
+
+# Extensions
+
+Not started, except the first. Each needs its condition before any work.
+
+| Extension | Condition |
+|---|---|
+| Reversible sharing and memory | Built in the general engine (D-15), exploratory. A finding needs its own protocol |
+| Language analysis with spaCy | A working definition, examples labeled by two people, evaluation on separate texts. A critical quotation must not count as endorsement |
+| Topology and K-theory | Define the space, the objects and the property to measure. Show more than simple network measures give, or document that they do not |
+| Real data | A compatible observable, provenance, permission, protection and ethics review before collection |
+| Defensive computer security | Its own package and ethics page, only synthetic or authorized networks |

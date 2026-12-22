@@ -17,7 +17,8 @@ This repository studies that question with explicit threshold rules on synthetic
 networks. The model describes sharing only. It says nothing about belief, intent
 or truth, and its results do not transfer to real populations by themselves.
 
-- Full plan (Italian): [PROJECT_PLAN.md](PROJECT_PLAN.md)
+- Question and limits: [docs/charter.md](docs/charter.md)
+- State of every task: [docs/evidence.md](docs/evidence.md)
 - Working rules: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Result
@@ -45,8 +46,9 @@ Each protocol was frozen before its main runs, with exact paired tests adjusted 
 multiple comparisons. [Study 1](docs/protocol.md) compared only 10% and 50% and found a small difference
 whose sign was unstable, because those shares lie on opposite sides of the peak.
 
-This is an open teaching replication. The effect was already known and we claim no
-novelty. Every review so far is a self-review. Read the [paper draft](paper/paper.md),
+This is an open teaching replication. The optimum was already known and we claim no
+novelty. **Nobody outside the project has reviewed it or tested the guide.** Every review is a
+self-review. Read the [paper](paper/paper.md) ([PDF](paper/paper.pdf)),
 the [beginner's guide](docs/guide.md) or the [review report](docs/review-report.md).
 
 ## Simulator
@@ -54,7 +56,7 @@ the [beginner's guide](docs/guide.md) or the [review report](docs/review-report.
 Download the repository (green **Code** button, then **Download ZIP**), unpack it and open
 `simulator/index.html` in a browser. Keep `engine.js` in the same folder. Nothing to install. Choose
 how a message passes on, change the networks and the people, watch it step by step, and
-repeat it hundreds of times. English and Italian.
+repeat it hundreds of times. The page is in English, with a button for Italian.
 
 | Rule | What it asks |
 |---|---|
@@ -91,6 +93,7 @@ Requires Python 3.12 or later. Work in a virtual environment.
 | `make browser` | Try the simulator in a real browser (needs Node and Playwright) | See `Makefile` |
 | `make scenarios` | Run the four example scenarios (about 20 seconds on 4 cores) | See `Makefile` |
 | `make paper` | Rebuild tables, figures and paper from saved results | See `Makefile` |
+| `make pdf` | Rebuild the PDF of the paper (needs pandoc, Node and Playwright) | See `Makefile` |
 
 ## Layout
 
