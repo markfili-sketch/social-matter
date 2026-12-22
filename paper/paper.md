@@ -25,8 +25,11 @@ A third study, with
 gain from raising the cross-group share from 10% to 20% changed by −7.1 points (95% interval −9.0 to
 −5.3), and the better of 10% and 20% switched from 20% to 10%. The arrangement inside groups acts mostly
 on whether the message fills its first group.
+Two programs written by others agree with ours on the rule, and the peak also appears in simulations
+that use the real ties of 36 villages. It does not appear in what people there really adopted, and
+667 policies of the US states do not show that two contacts are needed.
 The intermediate optimum was already known and we claim no novelty. The results describe artificial
-rules on artificial networks. They say nothing about beliefs or real platforms.
+rules. We have no evidence that they describe real people, and they say nothing about beliefs or real platforms.
 
 ## 1. Introduction
 
@@ -355,7 +358,42 @@ cascade rates. Repeating study 1 in full, the first 200
 sets of study 2 and the first 100 of study 3 in a clean environment gave identical values. All implementations have the same author, so this does not
 replace an independent review. See the [reproduction log](../docs/reproduction.md).
 
-## 10. Discussion
+## 10. Checks with software and data made by others
+
+Two later studies, each with a protocol frozen before its results, leave our own programs and
+networks. Full tables are in the reports of [study 4](../docs/external-report.md) and
+[study 6](../docs/states-report.md).
+
+**Software.** CyNetDiff repeated all 200,000 runs of study 2 and NDlib 5,400 of them. No run
+differed. This checks the rule, not the networks, which were ours.
+
+**Networks we did not design.** Spreading is still simulated here, with k=2 and three starters. With random
+groups drawn by NetworkX, cascades happen in 1% of runs at 2% cross-group ties, 89% at 10%
+and 34% at 70%. We then took the real ties inside villages from two published surveys and
+swapped some for ties between villages. Cascades go from 29% to 81% to 52% with 25 Korean villages, and
+from 18% to 57% to 27% with 11 Brazilian ones, at 5%, 20% and 70%. All six tests hold after
+adjustment.
+
+**What people really adopted.** The same surveys record who adopted family planning in Korea
+and hybrid corn in Brazil. None of six tests supports the model. Adoption was not higher in
+villages with an intermediate share of ties between communities (p = 0.74 and 0.37), and the
+reach predicted by the rule did not tell which villages adopted more. The odds of adopting
+after two contacts rather than one were 1.39 in Korea (adjusted p = 0.14) and 1.19 in Brazil.
+No village had a share below 21%, so the insulated side of the peak was not observed.
+
+**Laws of the US states.** In 667 policies of the State Policy Innovation and Diffusion database
+(DOI 10.7910/DVN/CVYSR7), states adopted more often after two or more bordering states had, rather than one
+(odds 1.42), also within regions. But the second neighbor added no more than the first (ratio 0.99, 95%
+interval 0.90 to 1.08). Our rule says that the first does nothing. This test needed three
+results and got two, so the two-contact rule is not supported. With one map, it says nothing
+about the peak.
+
+![Simulated cascades and real adoption](../figures/v4-main/outside.png)
+
+*Figure 6. Left, cascades in simulations on networks we did not design. Right, real adoption
+in each village against the share of ties between its communities.*
+
+## 11. Discussion
 
 Asking whether more or fewer cross-group ties help has no single answer in this model.
 Too few keep the message inside its group. Too many leave initial nodes with few shared
@@ -375,6 +413,10 @@ The optimum was already known for fractional thresholds and large networks [4,
 the loss from 10% to 50% remains when triangles are held fixed. Whether the whole curve
 keeps its shape at a fixed triangle count was not tested.
 
+The checks in section 10 separate two claims. The peak follows from the rule on
+grouped networks, whoever builds the networks or writes the program. Whether people or
+institutions follow such a rule is another matter, and the records we tried do not show it.
+
 **Limits**
 
 - Networks have 200 or 400 nodes and four groups. Unequal groups and degrees appear only in
@@ -385,20 +427,25 @@ keeps its shape at a fixed triangle count was not tested.
   Outcomes near 0 or 1 make the first one matter little.
 - The three protocols are internal and were written after seeing their pilots. Study 3 also
   knew the direction from the review that suggested it.
+- The real records come from few villages and one map, nobody assigned the shares, and neighbors may be
+  alike without influencing each other. They fail to support the model and do not refute it.
 - Sharing is permanent by rule, so permanence is not a finding.
 - Sharing is not endorsement. The same sentence can be quoted, denied or endorsed.
 - **No person outside the project has checked the model, the code, the conclusions or the
-  guide.** The agreement of three programs by the same author does not replace that.
+  guide.** The agreement of three programs by the same author does not replace that,
+  and neither do two outside programs that check only the rule.
 - Some sources were read through automated extraction, one through an abstract and a summary [11],
   one only as an abstract [13],
   and there was no systematic search.
 
-## 11. Availability and contributions
+## 12. Availability and contributions
 
 Code, configurations, seeds and results are in this public repository. The edges of study 1
 are stored. Those of studies 2 and 3 are rebuilt from the seeds, and a checksum confirms them. The author is responsible for the content. AI tools were used to
-draft code and text and to search the literature. There is no external data and no
-human participant. No license has been chosen, so all rights are reserved.
+draft code and text and to search the literature. Studies 1 to 3 use no
+external data. Studies 4 and 6 use published records, which are downloaded and not copied here. One
+is a survey of people, identified by numbers only. The external ethics review that our own
+rules asked for was [not done](../docs/ethics.md). No license has been chosen, so all rights are reserved.
 
 ## References
 

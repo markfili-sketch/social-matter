@@ -57,3 +57,28 @@ def test_local_links_resolve():
     for path in [*ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md"), *(ROOT / "paper").glob("*.md")]:
         for link in re.findall(r"\]\((?!https?:|#)([^)#]+)", path.read_text()):
             assert (path.parent / link).exists(), (path.name, link)
+
+
+def test_numbers_of_the_outside_checks():
+    """Section 10 is typed by hand, so its numbers are compared with the saved results."""
+    text = " ".join((ROOT / "paper" / "paper.md").read_text().split())
+    results = ROOT / "results"
+    runs = pd.read_csv(results / "v4-main" / "simulated_summary.csv").set_index(["experiment_id", "share"])
+    share = lambda exp, s: f"{100 * runs.loc[(exp, s), 'cascade_share']:.0f}%"  # noqa: E731
+    a = [share("EXP-19", s) for s in (0.02, 0.10, 0.70)]
+    assert f"in {a[0]} of runs at 2% cross-group ties, {a[1]} at 10% and {a[2]} at 70%" in text
+    for place in ("korea", "brazil"):
+        b = [share(f"EXP-20-{place}", s) for s in (0.05, 0.20, 0.70)]
+        assert f"from {b[0]} to {b[1]} to {b[2]} with" in text
+    tests = pd.read_csv(results / "v4-main" / "tests.csv").set_index(["experiment_id", "contrast"])
+    assert tests["supported"].tolist() == [True] * 6 + [False] * 6
+    odds = [tests.loc[(f"EXP-21-{p}", "two or more against one")] for p in ("korea", "brazil")]
+    assert (f"were {odds[0]['estimate']:.2f} in Korea (adjusted p = {odds[0]['p_holm']:.2f}) "
+            f"and {odds[1]['estimate']:.2f} in Brazil") in text
+    bend = [tests.loc[(f"EXP-22-{p}", "curvature of adoption over share"), "p_value"] for p in ("korea", "brazil")]
+    assert f"(p = {bend[0]:.2f} and {bend[1]:.2f})" in text
+    assert pd.read_csv(results / "v4-main" / "villages.csv")["share"].min() > 0.21
+    laws = pd.read_csv(results / "v6-main" / "tests.csv").set_index(["test", "contrast"])
+    assert f"(odds {laws.loc[('whole map', 'two or more against one'), 'odds_ratio']:.2f})" in text
+    step = laws.loc[("second step against first", "ratio of the odds ratios")]
+    assert f"(ratio {step['odds_ratio']:.2f}, 95% interval {step['low']:.2f} to {step['high']:.2f})" in text

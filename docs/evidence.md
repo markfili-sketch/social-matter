@@ -31,5 +31,6 @@ done**. They no longer hold back the other tasks (D-22), and the paper states th
 | Study 2 | Protocol frozen, all runs recomputed | [protocol-v2.md](protocol-v2.md), `results/v2-main/` | Done |
 | Study 3 | Protocol frozen, all runs recomputed | [protocol-v3.md](protocol-v3.md), [pilot](pilot-report-v3.md), `results/v3-main/` | Done |
 | Study 4 | Protocol frozen, outside programs agree, real data tested and reported whatever the result | [protocol-v4.md](protocol-v4.md), [report](external-report.md), `results/v4-main/` | Done. Finding **not supported** on real adoption |
+| Study 6 | Protocol frozen, odds ratios recomputed by a second program, reported whatever the result | [protocol-v6.md](protocol-v6.md), [report](states-report.md), `results/v6-main/` | Done. Two-contact rule **not supported** on laws of the US states |
 | General engine and scenarios | Three implementations agree | [engine.md](engine.md), [scenarios.md](scenarios.md), `tests/test_graphdyn.py` | Done |
 | Simulator | Checked in a real browser | `simulator/test/browser.cjs`, `tests/test_simulator.py` | Done |

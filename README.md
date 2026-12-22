@@ -51,6 +51,10 @@ independent programs, CyNetDiff and NDlib, agreed with ours in every run. The pe
 appears in simulations on the real ties of 36 Korean and Brazilian villages. **What people in
 those villages really adopted does not show it.** It remains a result about a model.
 
+**Laws do not show the two-contact rule either.** In [study 6](docs/states-report.md), 667 policies
+adopted by the US states, one bordering state that has adopted already matters, and the second
+adds about as much as the first. (Number 5 is kept for a planned study.)
+
 This is an open teaching replication. The optimum was already known and we claim no
 novelty. **Nobody outside the project has reviewed it or tested the guide.** Every review is a
 self-review. Read the [paper](paper/paper.md) ([PDF](paper/paper.pdf)),
@@ -96,6 +100,7 @@ Requires Python 3.12 or later. Work in a virtual environment.
 | `make v3` | Repeat and compare the 186,000 runs of study 3 (about 15 minutes on 4 cores) | See `Makefile` |
 | `make v3-check` | Same, for the first 100 sets (about 1 minute) | See `Makefile` |
 | `make outside` | Install outside software, download the village data and repeat study 4 (about 10 minutes on 4 cores) | See `Makefile` |
+| `make states` | Download the records of the US states and repeat study 6 (about 2 minutes) | See `Makefile` |
 | `make browser` | Try the simulator in a real browser (needs Node and Playwright) | See `Makefile` |
 | `make scenarios` | Run the four example scenarios (about 20 seconds on 4 cores) | See `Makefile` |
 | `make paper` | Rebuild tables, figures and paper from saved results | See `Makefile` |
@@ -106,9 +111,9 @@ Requires Python 3.12 or later. Work in a virtual environment.
 | Path | Content |
 |---|---|
 | `replication/` | Second implementation, which never imports the engine |
-| `external/` | Study 4: software and data made by others |
+| `external/` | Studies 4 and 6: software and data made by others |
 | `configs/`, `schemas/` | Experiment settings and file formats |
-| `results/`, `figures/` | Saved pilot and main results of the four studies |
+| `results/`, `figures/` | Saved pilot and main results of the studies |
 | `analysis/`, `paper/` | Analysis scripts and paper draft |
 | `src/graphdyn/` | General engine, scenario files and command line |
 | `src/social_matter/` | Social networks, and the engine of studies 1 and 2 |
