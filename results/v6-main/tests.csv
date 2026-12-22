@@ -1,0 +1,8 @@
+test,contrast,odds_ratio,null_median,low,high,p_value
+whole map,two or more against one,1.41762,0.999574,0.907462,1.10348,0.00019998
+whole map,one against none,1.32877,1.00047,0.902683,1.10728,0.00019998
+whole map,exactly two against one,1.31153,0.999313,0.91033,1.09876,0.00019998
+inside regions,two or more against one,1.41762,1.17558,1.0872,1.27405,0.00019998
+inside regions,one against none,1.32877,1.18211,1.08619,1.28454,0.00679932
+inside regions,exactly two against one,1.31153,1.12763,1.03799,1.22434,0.0009999
+second step against first,ratio of the odds ratios,0.987024,,0.897951,1.08465,0.794121
