@@ -1,4 +1,4 @@
-.PHONY: outside pdf v3 v3-check browser scenarios scenarios-check install test demo pilot main analysis verify reproduce dashboard paper v2 v2-check
+.PHONY: states outside pdf v3 v3-check browser scenarios scenarios-check install test demo pilot main analysis verify reproduce dashboard paper v2 v2-check
 install:
 	python -m pip install -r requirements.lock
 	python -m pip install --no-deps -e .
@@ -67,3 +67,7 @@ outside:
 	python -m external.simulated build/v4
 	python -m external.adoption build/v4
 	python -m external.analyze build/v4 build/v4-figures
+states:
+	python -m pip install -r external/requirements.txt
+	python -m external.states build/v6
+	python -m replication.recompute_v6 build/v6
