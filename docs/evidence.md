@@ -11,7 +11,7 @@ done**. They no longer hold back the other tasks (D-22), and the paper states th
 | SM04 Vocabulary | Each term has an example and a counterexample | [glossary.md](glossary.md) | Done |
 | SM05 Earlier models | Mechanism, result, limits and difference of each source; original work or replication decided | [review.md](../literature/review.md), D-01 | Done |
 | SM06 Data | All sources are synthetic | [ethics.md](ethics.md) | Done |
-| SM07 Rules and hand cases | Two readers derive the same steps | [model.md](model.md), `tests/test_controls.py` | Done by two programs. **Hand check by a person not done** |
+| SM07 Rules and hand cases | Two readers derive the same steps | [model.md](model.md), `tests/test_controls.py` | Done by two programs, and by hand by the project owner |
 | SM08 File formats | A valid example passes, an incoherent one is refused | `schemas/`, `records.py`, `tests/test_records.py` | Done |
 | SM09 Paired graphs | Degrees, connection and shares as declared; stopping rule tested | `graphs.py`, `tests/test_graphs.py` | Done |
 | SM10 Simulator | Hand cases match step by step | `engine.py`, `tests/test_controls.py` | Done |

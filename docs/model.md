@@ -65,5 +65,6 @@ Four nodes, edges AC, BC, CD, $A(0)=\{A,B\}$.
 Path 1-2-3-4-5, $A(0)=\{1,3\}$, $k=2$: step 1 adds node 2, then stops. Node 4 is
 exposed only to 3, and node 5 is not exposed. Final share 60%.
 
-Review status: self-review. The criterion "two readers derive the same states"
-has been met by two programs, not by two people.
+Review status: self-review. Two programs derive the same states. On 2026-12-22 the project
+owner also worked the path case by hand, with the same result at every step: node 2 joins,
+node 4 has one active contact, node 5 has none, and the process stops at 1, 2, 3.
