@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "social-matter"
-version = "0.2.0"
+version = "0.3.0"
 description = "Simulator of how messages spread through synthetic networks, on a general engine"
 requires-python = ">=3.12"
 dependencies = ["networkx>=3.4", "numpy>=2.1", "pandas>=2.2"]

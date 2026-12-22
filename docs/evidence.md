@@ -27,6 +27,8 @@ the task in the last column. Dependencies constrain closing (plan, section 5).
 | SM20 | `dashboard/` | Ready, after SM14 and SM18 |
 | General engine | [engine.md](engine.md), [scenarios.md](scenarios.md), `src/graphdyn/`, `replication/dynamics.py`, `tests/test_graphdyn.py`, `tests/test_scenario.py` | Done, self-reviewed |
 | Version 2 | [protocol-v2.md](protocol-v2.md), `results/v2-main/`, `tests/test_design_v2.py`, `simulator/`, `tests/test_simulator.py` | Done, self-reviewed |
+| Version 3 | [protocol-v3.md](protocol-v3.md), [pilot](pilot-report-v3.md), `results/v3-main/`, `tests/test_study3.py`, `replication/recompute_v3.py` | Done, self-reviewed |
+| Review response | [review-report.md](review-report.md), `tests/test_review.py`, `simulator/test/browser.cjs` | Done, self-reviewed |
 | SM21 | [paper.md](../paper/paper.md), `paper/claims.csv` | Ready, after SM13 |
 | SM22 | [review-report.md](review-report.md) | Ready, after SM21 |
 | SM23 | [release-checklist.md](release-checklist.md) | Needs a license decision from the owner |

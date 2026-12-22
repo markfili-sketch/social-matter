@@ -41,3 +41,10 @@ implementation without discrepancies, including the 17 tests and their adjustmen
 `make v2-check` repeats the first 200 sets and compares every row.
 
 The main runs of version 1 used commit `8acdaeb`, after the protocol commit `737264f`.
+
+The version 3 runs used commit `79fca6c`, which froze the protocol. All 186,000 were
+recomputed by the second implementation without discrepancies, with degrees, connection and
+cross-group ties of every network and all tests. `make v3-check` repeats the first 100 sets. `make v3`
+repeats all and compares the checksum of the edges, which are not stored (197 MB).
+
+Files of studies 2 and 3 match only with the locked dependencies.

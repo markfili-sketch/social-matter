@@ -44,3 +44,30 @@ is useful criticism, but it is not an independent human review.
 | No independent review, same author for every implementation | None | **Needs another person** |
 | No license | Owner decision D-10 | Open by choice |
 | Guide not tried by an outside reader | None | **Needs another person** |
+
+# Second external review (2026-12-22)
+
+The project owner forwarded a longer review of commit `ead480e`. It rebuilt all 24,000
+networks and 200,000 runs of study 2 with a separate program and confirmed them. It is not
+signed, so we do not count it as the independent human review. We repeated each of its
+checks before changing anything. **Every defect we tested was real.**
+
+| Point | Answer | State |
+|---|---|---|
+| Repeats ignored "starters spread over all groups" | Repeats, chart and export now follow the setting, with their own measure | Fixed, browser test |
+| Five correctors asked for, none created | Numbers are capped in view, and the engine refuses impossible ones | Fixed |
+| Export differed from what was repeated; hand-picked starters lost | "Copy experiment plan" keeps the real settings. "Copy this run" saves everything, and `social-matter replay` checks it | Fixed |
+| The browser shuffle replaced 137 of 160 cross-group ties | All four ends must be in one group. The list of cross-group ties is compared in tests | Fixed |
+| Runs at the step limit counted as failures | Counted as unresolved, with bounds | Fixed (D-18) |
+| Settings failed only during long runs | `check` tries every setting first, including capacity and loops | Fixed |
+| Node 1.7 became node 1 | Refused | Fixed |
+| Two p-values stored as zero | Exact fractions, scientific notation | Fixed (D-17), same decisions |
+| Comparison by row position, and by whatever length was produced | Tests matched by ID with counts; the number of sets is given | Fixed |
+| Inputs missing from the manifest; order of settings changed the draws | Checksums of inputs and engine; draws tied to the field | Fixed |
+| "Stops at the border", "optimum" and the triangle claim said too much | Rewritten in README, paper and claims | Fixed |
+| Means cut to 182, "private" repository, versions, REF-007 row | Corrected | Fixed |
+| Ties inside groups may move the best share | [Study 3](protocol-v3.md), new seeds, controlled intensity | Done, see the paper |
+| Shuffle intensity may explain it | Replaced share fixed at 80%; the original version kept as a secondary arm | Done |
+| Four-person example, table under the chart, starters by number, narrow screens | Added | Done |
+| A mode that shows the saved results of the studies | Not added: README and paper show them | Open |
+| Outside reader, independent review | None | **Needs another person** |

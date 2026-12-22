@@ -8,9 +8,12 @@ on:
       - "analysis/**"
       - "scenarios/**"
       - "results/scenarios/**"
+      - "replication/**"
+      - "Makefile"
       - "requirements.lock"
       - "results/main/**"
       - "results/v2-main/**"
+      - "results/v3-main/**"
       - ".github/workflows/reproduce.yml"
 permissions:
   contents: read
@@ -18,9 +21,9 @@ jobs:
   reproduce:
     strategy:
       matrix:
-        target: [reproduce, v2-check, scenarios-check]
+        target: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["reproduce", "v2", "v3", "scenarios-check"]' || '["reproduce", "v2-check", "v3-check", "scenarios-check"]') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

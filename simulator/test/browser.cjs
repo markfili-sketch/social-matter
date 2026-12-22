@@ -78,6 +78,15 @@ fs.mkdirSync(out, { recursive: true });
   assert.deepEqual(await crossing(), before);
   fs.writeFileSync(path.join(out, "plan-loosen.toml"), await copied("#toml"));
 
+  // The right side can keep every bridge and change only the friends inside groups.
+  await preset(8);
+  const pair = JSON.parse(await copied("#save")).runs.map((r) => r.edges.map((e) => [...e].sort((x, y) => x - y))
+    .map(([a, b]) => ({ name: a + "-" + b, bridge: r.groups[a] !== r.groups[b] })));
+  const names = (rows, bridge) => rows.filter((e) => e.bridge === bridge).map((e) => e.name).sort();
+  assert.deepEqual(names(pair[0], true), names(pair[1], true));
+  assert.notDeepEqual(names(pair[0], false), names(pair[1], false));
+  assert.ok(await page.isDisabled("#shareB"));
+
   // The guided example, the table and the other language.
   await page.click(".guide summary");
   await page.click("#gn");

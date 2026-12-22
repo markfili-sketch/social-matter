@@ -12,7 +12,8 @@
 | Synthetic examples, no beliefs attributed | Done |
 | Paper, guide, bibliography, contributions | Drafts ready |
 | Author name for the paper and `CITATION.cff` | Done: Markiyan Filipchuk |
-| Licenses for code, text and data | **Owner decision** |
+| Licenses for code, text and data | Decided: none for now, all rights reserved (D-14). Can be reopened |
+| Versions in `CITATION.cff` and `pyproject.toml` agree | Done, 0.3.0; studies are numbered separately |
 | Independent review | **Needs another person** |
 | Comprehension test with an outside reader | **Needs another person** |
 | Publication, DOI, journal submission | **Owner decision, separate from this package** |

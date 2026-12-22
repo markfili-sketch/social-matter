@@ -7,6 +7,8 @@
 
 # SOCIAL MATTER
 
+*A project of K₀ Lab, a small personal laboratory for mathematics and simulation.*
+
 How does the spread of a synthetic narrative change when relationships are
 concentrated inside separate groups, with the number of people, contacts and
 initial sharers held fixed?
@@ -20,16 +22,28 @@ or truth, and its results do not transfer to real populations by themselves.
 
 ## Result
 
-**A message needing confirmation travels best at an intermediate share of ties between
-groups.** With too few, it stops at the border of its group. With too many, it fails to
-start. The best share depends on the threshold and the number of starters.
+**When two confirmations are needed, a message can spread more with an intermediate share of
+ties between groups.** In our synthetic networks with three starters, a cascade happens in
+15.4% of runs at 5% cross-group ties, 71.65% at 20% and 18.5% at 70%. With ten starters,
+every run from 20% to 70% cascades. The rule measures who shares, not what a person believes.
 
 ![Cascades by share of cross-group ties](figures/v2-main/sweep.png)
 
-This comes from 2,000 matched sets of networks and 200,000 runs, under a
-[protocol](docs/protocol-v2.md) frozen beforehand, with exact paired tests adjusted for
-multiple comparisons. The first study compared only 10% and 50% and found a small
-difference whose sign was unstable. The second study points to a reason: those two shares lie on opposite sides of the peak.
+This is [study 2](docs/protocol-v2.md): 2,000 matched sets, 24,000 networks and 200,000 runs.
+Of these, 8,000 runs repeat earlier conditions on purpose and are not new evidence.
+
+**The best share is not a constant. It also depends on who is tied to whom *inside* each
+group.** In [study 3](docs/protocol-v3.md), 3,000 new sets, we kept every tie between groups and replaced
+80% of those inside. The better of 10% and 20% switched from 20% to 10%.
+
+![Cascades and the two steps behind them](figures/v3-main/curves.png)
+
+A cascade answers two questions at once: does the message **fill its first group**, and
+does a full group **reach the others**? Ties inside groups act mostly on the first. With unequal groups the effect remains, but 20% stays ahead.
+
+Each protocol was frozen before its main runs, with exact paired tests adjusted for
+multiple comparisons. [Study 1](docs/protocol.md) compared only 10% and 50% and found a small difference
+whose sign was unstable, because those shares lie on opposite sides of the peak.
 
 This is an open teaching replication. The effect was already known and we claim no
 novelty. Every review so far is a self-review. Read the [paper draft](paper/paper.md),
@@ -37,7 +51,8 @@ the [beginner's guide](docs/guide.md) or the [review report](docs/review-report.
 
 ## Simulator
 
-Open [simulator/index.html](simulator/index.html) in a browser. Nothing to install. Choose
+Download the repository (green **Code** button, then **Download ZIP**), unpack it and open
+`simulator/index.html` in a browser. Keep `engine.js` in the same folder. Nothing to install. Choose
 how a message passes on, change the networks and the people, watch it step by step, and
 repeat it hundreds of times. English and Italian.
 
@@ -71,6 +86,9 @@ Requires Python 3.12 or later. Work in a virtual environment.
 | `make reproduce` | Repeat and compare the main results (about 3 minutes on 4 cores) | See `Makefile` |
 | `make v2` | Repeat and compare the 200,000 runs of version 2 (about 10 minutes on 4 cores) | See `Makefile` |
 | `make v2-check` | Same, for the first 200 sets (about 1 minute) | See `Makefile` |
+| `make v3` | Repeat and compare the 186,000 runs of study 3 (about 15 minutes on 4 cores) | See `Makefile` |
+| `make v3-check` | Same, for the first 100 sets (about 1 minute) | See `Makefile` |
+| `make browser` | Try the simulator in a real browser (needs Node and Playwright) | See `Makefile` |
 | `make scenarios` | Run the four example scenarios (about 20 seconds on 4 cores) | See `Makefile` |
 | `make paper` | Rebuild tables, figures and paper from saved results | See `Makefile` |
 
@@ -80,7 +98,7 @@ Requires Python 3.12 or later. Work in a virtual environment.
 |---|---|
 | `replication/` | Second implementation, which never imports the engine |
 | `configs/`, `schemas/` | Experiment settings and file formats |
-| `results/`, `figures/` | Saved pilot and main results of both versions |
+| `results/`, `figures/` | Saved pilot and main results of the three studies |
 | `analysis/`, `paper/` | Analysis scripts and paper draft |
 | `src/graphdyn/` | General engine, scenario files and command line |
 | `src/social_matter/` | Social networks, and the engine of studies 1 and 2 |

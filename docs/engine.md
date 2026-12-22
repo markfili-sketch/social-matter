@@ -12,6 +12,7 @@ stay reproducible. Tests check that the two give the same steps.
 | `engine.py` | The clock, delayed and pinned starts, stopping, loops |
 | `scenario.py` | Reading and checking scenario files |
 | `runner.py` | Many runs on shared random draws, tables, provenance |
+| `replay.py` | Repeating one saved run |
 | `cli.py` | Commands |
 
 ## Common definitions
@@ -107,18 +108,34 @@ key = "start.1.step"
 values = [0, 1, 2, 3, 4]
 ```
 
+The report says what to count and when:
+
+```toml
+[report]
+among = "outside"   # nodes outside the group of the starters; "others" = all who did not start
+when = "end"        # final state; "ever" = active at least once; "horizon" = at step `horizon`
+cascade = 0.5
+```
+
+"Outside" needs one group of starters, so it is refused when starters are spread. A run
+that hits the step limit has no final state. With `when = "end"` it counts as
+**unresolved**: the share of cascades stays empty, and `cascade_low` and `cascade_high`
+give the bounds $C/N$ and $(C+U)/N$. If the measure is about a fixed step, use `horizon`.
+
 ```sh
 social-matter list                        # rules, networks and their settings
-social-matter check my.toml               # check only
+social-matter check my.toml               # check, with a trial of every setting
 social-matter run my.toml --out results   # tables, copy of the file, checksums
 social-matter trace my.toml --run 7       # one run, step by step
+social-matter replay run.json             # repeat a run saved by the browser
 ```
 
 Run number $r$ uses the same network, starters and random draws in every tested setting,
 as far as the setting allows. So `runs.csv` holds matched comparisons.
 
 The browser simulator can copy its settings as a scenario file. Its random numbers
-differ, so rates agree but single runs do not.
+differ, so rates agree but single runs do not. To move a single run, use "Copy this run":
+it holds the edges, starters, events and every state, and `replay` checks them step by step.
 
 ## Adding a rule or a network
 
@@ -133,7 +150,9 @@ class MyRule(Rule):
         ...
 ```
 
-The fields become settings of the scenario file, with type checks. A network kind is a
+The fields become settings of the scenario file, with type checks. Random values follow
+the position of a field in the class, not the order in the file. **Add new fields last**,
+or old scenarios change. A network kind is a
 dataclass with `build(rng, folder)`. Add the same rule to `replication/dynamics.py` and,
 if the browser needs it, to `simulator/engine.js`. The tests then compare all versions
 step by step on random cases.

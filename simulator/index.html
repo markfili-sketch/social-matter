@@ -81,17 +81,17 @@ kinds:{cascade:"Reaches at least half of the people outside the starting group."
 size:"People per group",groups:"Groups",degree:"Contacts per person",k:"Contacts needed (threshold)",initial:"Starters",loosen:"Loosen friend circles inside groups",
 rule:"How a message passes on",rules:{threshold:"Enough different contacts",reversible:"Enough contacts, and can stop",chance:"By chance, at every contact",competing:"Message against correction"},
 off:"Contacts needed to keep repeating",chance:"Chance to pass on, per contact",f_stop:"Chance to lose interest, per step",kb:"Contacts needed for the correction",correctors:"People who start the correction",delay:"Correction starts at step",echo:"How much the correction repeats the message",careful:"People who need one more contact",
-versus:"Right side: same network, without the correction",corr:(a,n)=>`${a} repeat the correction`,once:(a,n)=>`${a} of ${n} have repeated it`,cycle:"It never settles: some people keep switching on and off.",toml:"Copy experiment plan",save:"Copy this run",limit:"Not finished when the step limit was reached.",
+versus:"Right side: same network, without the correction",twin:"Right side: same ties between groups, friend circles loosened",twinNote:"The chart repeats the left side. For the right side, set “Loosen friend circles” to 100% and run it again.",corr:(a,n)=>`${a} repeat the correction`,once:(a,n)=>`${a} of ${n} have repeated it`,cycle:"It never settles: some people keep switching on and off.",toml:"Copy experiment plan",save:"Copy this run",limit:"Not finished when the step limit was reached.",
 others:{cascade:"Reaches at least half of the people who did not start.",short:"Stops before reaching half of the people who did not start."},changed:n=>`The correction started after ${n} of its people had already repeated the message, and moved them.`,
 who:"Starters, by number (from 0)",badwho:"Use different numbers, from 0 to ",hand:"You chose the starters by hand. A repeated experiment draws new ones, so it is not available. Press “New networks” to go back.",
 tiesCol:"Ties between groups",hits:"Reaches half",total:"Runs",range:"95% interval",open:"Not finished",numbers:"Show the numbers",
 g0:"Start here: four people",g1:"A and B repeat a message. A person repeats it after hearing it from",g2:"different contacts. C knows A, B and D. D knows only C. Will D repeat it?",yes:"Yes",no:"No",
 g:{2:["No. C hears it from A and B and repeats it. D hears it only from C, and one contact is not enough.","Now try with one contact."],1:["Yes. C repeats it, and for D one contact is enough.","Same people, same ties. Only the rule changed."]},right:"Correct.",wrong:"Not quite.",spreadOut:"Starters spread over all groups",
-presets:["Main comparison","Best mix","Demanding rule","One contact is enough","Careful readers","Correction at once","Late correction","Correction that repeats"],
+presets:["Main comparison","Best mix","Demanding rule","One contact is enough","Careful readers","Correction at once","Late correction","Correction that repeats","Same bridges, other friends"],
 repeatTitle:"Repeat it many times",repeatLead:"One run can mislead. Here the settings above are repeated on new networks and new starters, for nine shares of ties between groups.",many:"Run the experiment",stop:"Stop",copy:"Copy data (CSV)",copied:"Copied",nocopy:"Copy was refused by the browser",
 bars:["Reaches half or more outside","Fills the starting group, less than half outside","Fills neither"],barsO:["Reaches half or more of the others","","Reaches less than half"],barU:"Not finished",basis:(n,t,sp)=>`${n} runs per bar. ${t&&t+" "}The number is the share of runs that reach at least half of the people ${sp?"who did not start":"outside the starting group"}.`,
 stale:"Settings have changed since this chart.",
-n1:"Why both extremes fail",n1t:"This holds when a person needs several contacts. With few ties between groups, a message fills its group and rarely gets confirmed outside. With many, starters seldom share contacts, so nobody hears it twice. When one contact can be enough, more ties help and then stop mattering.",
+n1:"Why both extremes fail",n1t:"This holds when a person needs several contacts. With few ties between groups, a message fills its group and rarely gets confirmed outside. With many, starters seldom share contacts, so nobody hears it twice. Who is friends with whom inside a group matters too: it can move the best mix. When one contact can be enough, more ties help and then stop mattering.",
 n2:"What this is",n2t:"A small model with artificial people and fixed rules. Everyone decides at the same moment. People, networks and rules are assumptions, not measurements. You can tap people to add or remove starters.",
 n3:"What it is not",n3t:"It says nothing about real platforms, or about what people believe. Repeating a message can mean denying it. Runs made here are for exploring and are not the results of the study.",
 fail:"These settings cannot produce connected networks. Try fewer contacts or larger groups."},
@@ -102,35 +102,37 @@ kinds:{cascade:"Raggiunge almeno metà delle persone fuori dal gruppo di partenz
 size:"Persone per gruppo",groups:"Gruppi",degree:"Contatti per persona",k:"Contatti necessari (soglia)",initial:"Persone che iniziano",loosen:"Allenta le cerchie dentro i gruppi",
 rule:"Come passa il messaggio",rules:{threshold:"Abbastanza contatti diversi",reversible:"Abbastanza contatti, ma si può smettere",chance:"A caso, a ogni contatto",competing:"Messaggio contro smentita"},
 off:"Contatti necessari per continuare",chance:"Probabilità di passarlo, per contatto",f_stop:"Probabilità di perdere interesse, per passo",kb:"Contatti necessari per la smentita",correctors:"Persone che lanciano la smentita",delay:"La smentita parte al passo",echo:"Quanto la smentita ripete il messaggio",careful:"Persone a cui serve un contatto in più",
-versus:"A destra: stessa rete, senza smentita",corr:(a,n)=>`${a} ripetono la smentita`,once:(a,n)=>`${a} su ${n} lo hanno ripetuto`,cycle:"Non si ferma mai: alcune persone continuano ad accendersi e spegnersi.",toml:"Copia il piano dell'esperimento",save:"Copia questa prova",limit:"Non era finita quando si è raggiunto il limite di passi.",
+versus:"A destra: stessa rete, senza smentita",twin:"A destra: stessi legami tra gruppi, cerchie allentate",twinNote:"Il grafico ripete il lato sinistro. Per il lato destro, porta “Allenta le cerchie” al 100% ed eseguilo di nuovo.",corr:(a,n)=>`${a} ripetono la smentita`,once:(a,n)=>`${a} su ${n} lo hanno ripetuto`,cycle:"Non si ferma mai: alcune persone continuano ad accendersi e spegnersi.",toml:"Copia il piano dell'esperimento",save:"Copia questa prova",limit:"Non era finita quando si è raggiunto il limite di passi.",
 others:{cascade:"Raggiunge almeno metà delle persone che non l'hanno lanciato.",short:"Si ferma prima di raggiungere metà delle persone che non l'hanno lanciato."},changed:n=>`La smentita è partita quando ${n} delle sue persone avevano già ripetuto il messaggio, e le ha spostate.`,
 who:"Chi inizia, per numero (da 0)",badwho:"Usa numeri diversi, da 0 a ",hand:"Hai scelto a mano chi inizia. L'esperimento ripetuto sorteggia persone nuove, quindi non è disponibile. Premi “Nuove reti” per tornare indietro.",
 tiesCol:"Legami tra gruppi",hits:"Raggiunge metà",total:"Prove",range:"Intervallo al 95%",open:"Non finite",numbers:"Mostra i numeri",
 g0:"Comincia da qui: quattro persone",g1:"A e B ripetono un messaggio. Una persona lo ripete dopo averlo sentito da",g2:"contatti diversi. C conosce A, B e D. D conosce solo C. D lo ripeterà?",yes:"Sì",no:"No",
 g:{2:["No. C lo sente da A e da B e lo ripete. D lo sente solo da C, e un contatto non basta.","Ora prova con un contatto."],1:["Sì. C lo ripete, e a D basta un contatto.","Stesse persone, stessi legami. È cambiata solo la regola."]},right:"Giusto.",wrong:"Non proprio.",spreadOut:"Chi inizia è sparso in tutti i gruppi",
-presets:["Confronto principale","Dosaggio migliore","Regola esigente","Basta un contatto","Lettori attenti","Smentita immediata","Smentita in ritardo","Smentita che ripete"],
+presets:["Confronto principale","Dosaggio migliore","Regola esigente","Basta un contatto","Lettori attenti","Smentita immediata","Smentita in ritardo","Smentita che ripete","Stessi ponti, altre amicizie"],
 repeatTitle:"Ripetilo molte volte",repeatLead:"Una sola prova può ingannare. Qui le impostazioni di sopra vengono ripetute su reti nuove e con persone iniziali nuove, per nove quote di legami tra gruppi.",many:"Esegui l'esperimento",stop:"Ferma",copy:"Copia i dati (CSV)",copied:"Copiato",nocopy:"Il browser ha rifiutato la copia",
 bars:["Raggiunge metà o più, fuori","Riempie il gruppo di partenza, meno di metà fuori","Non riempie né l'uno né l'altro"],barsO:["Raggiunge metà o più degli altri","","Raggiunge meno di metà"],barU:"Non finite",basis:(n,t,sp)=>`${n} prove per barra. ${t&&t+" "}Il numero è la quota di prove che raggiungono almeno metà delle persone ${sp?"che non l'hanno lanciato":"fuori dal gruppo di partenza"}.`,
 stale:"Le impostazioni sono cambiate dopo questo grafico.",
-n1:"Perché i due estremi falliscono",n1t:"Vale quando servono più contatti. Con pochi legami tra gruppi il messaggio riempie il suo gruppo, ma fuori riceve raramente conferma. Con molti legami chi inizia ha pochi contatti in comune, e nessuno lo sente due volte. Quando può bastare un contatto, più legami aiutano e poi smettono di contare.",
+n1:"Perché i due estremi falliscono",n1t:"Vale quando servono più contatti. Con pochi legami tra gruppi il messaggio riempie il suo gruppo, ma fuori riceve raramente conferma. Con molti legami chi inizia ha pochi contatti in comune, e nessuno lo sente due volte. Conta anche chi conosce chi dentro un gruppo: può spostare il dosaggio migliore. Quando può bastare un contatto, più legami aiutano e poi smettono di contare.",
 n2:"Che cos'è",n2t:"Un piccolo modello con persone artificiali e regole fisse. Tutti decidono nello stesso momento. Persone, reti e regole sono ipotesi, non misure. Tocca le persone per aggiungere o togliere chi inizia.",
 n3:"Che cosa non è",n3t:"Non dice nulla sulle piattaforme reali né su ciò che le persone credono. Ripetere un messaggio può voler dire smentirlo. Le prove fatte qui servono a esplorare e non sono i risultati dello studio.",
 fail:"Con queste impostazioni non si ottengono reti connesse. Prova con meno contatti o gruppi più grandi."}};
 const $=i=>document.getElementById(i),E=Engine,SH=[2,5,10,20,30,40,50,60,70];
 const FIELDS=[["initial",1,30,1],["k",1,5,1,"threshold reversible competing"],["careful",0,100,5,"threshold reversible competing"],["off",0,5,1,"reversible"],["chance",1,50,1,"chance"],["stop",0,100,5,"chance"],["correctors",0,30,1,"competing"],["delay",0,12,1,"competing"],["kb",1,5,1,"competing"],["echo",0,100,10,"competing"],["size",20,100,5],["groups",2,6,1],["degree",4,12,2],["loosen",0,100,10]];
-const PC=["careful","chance","stop","echo","loosen"],CHECKS=[["versus","competing"],["spread",""]];
-const BASE={rule:"threshold",shareA:10,shareB:50,initial:5,k:2,careful:0,off:1,chance:10,stop:30,correctors:5,delay:0,kb:2,echo:0,size:50,groups:4,degree:8,loosen:0,versus:true,spread:false,seed:1};
-/* The seeds show runs close to the average of each setting. */
-const PRE=[{},{initial:3,shareA:20,shareB:70,seed:2},{k:3,initial:15,shareA:10,shareB:30,seed:2},{rule:"chance",shareA:2,shareB:50,seed:7},{careful:80,shareA:20,seed:3},{rule:"competing",shareA:20,seed:5},{rule:"competing",shareA:20,delay:3,seed:5},{rule:"competing",shareA:20,echo:50,seed:5}];
+const PC=["careful","chance","stop","echo","loosen"],CHECKS=[["versus","competing"],["spread",""],["twin","threshold reversible chance"]];
+const BASE={rule:"threshold",shareA:10,shareB:50,initial:5,k:2,careful:0,off:1,chance:10,stop:30,correctors:5,delay:0,kb:2,echo:0,size:50,groups:4,degree:8,loosen:0,versus:true,spread:false,twin:false,seed:1};
+/* The seeds show runs close to the average of each setting. The last one shows the more
+   common of the two ways in which its networks can differ. */
+const PRE=[{},{initial:3,shareA:20,shareB:70,seed:2},{k:3,initial:15,shareA:10,shareB:30,seed:2},{rule:"chance",shareA:2,shareB:50,seed:7},{careful:80,shareA:20,seed:3},{rule:"competing",shareA:20,seed:5},{rule:"competing",shareA:20,delay:3,seed:5},{rule:"competing",shareA:20,echo:50,seed:5},{twin:true,initial:3,shareA:10,seed:9}];
 const LIMIT=500,single=()=>!P.spread&&(!custom||custom.every(v=>Math.floor(v/P.size)===P.seed%P.groups));
-const both=()=>P.rule==="competing"&&P.versus;
+const both=()=>P.rule==="competing"&&P.versus,twin=()=>P.rule!=="competing"&&P.twin,same=()=>both()||twin();
 let P={...BASE},lang=(navigator.language||"en").startsWith("it")?"it":"en",t=0,timer=0,nets,start,runs,custom=null,data=null,job=0;
 const L=()=>T[lang],par=()=>({...P,...Object.fromEntries(PC.map(f=>[f,P[f]/100]))}),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const css=n=>getComputedStyle(probe).getPropertyValue(n);const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);
 const colour=n=>{probe.style.color=`var(${n})`;probe.hidden=false;const c=getComputedStyle(probe).color;probe.hidden=true;return c};
 function rebuild(keep){
-  const p=par(),a=P.shareA/100,b=both()?a:P.shareB/100,made=a===b?(m=>m&&[m[0],m[0]])(E.build(p,[a],P.seed)):E.build(p,[Math.min(a,b),Math.max(a,b)],P.seed);
+  const p=par(),a=P.shareA/100,b=same()?a:P.shareB/100,made=a===b?(m=>m&&[m[0],m[0]])(E.build(p,[a],P.seed)):E.build(p,[Math.min(a,b),Math.max(a,b)],P.seed);
   nets=made&&(a<=b?made:[made[1],made[0]]);
+  if(nets&&twin()){const m=nets[0].copy();m.loosen(1,E.random(P.seed+700001));if(m.connected())nets=[nets[0],m];else nets=null}
   if(!keep)custom=null;recompute()}
 /* Keep the numbers possible, and show them: nothing is cut in silence. */
 function fit(){const all=E.capacity(P),two=P.rule==="competing",free=custom?all-custom.filter(v=>P.spread||Math.floor(v/P.size)===P.seed%P.groups).length:0;
@@ -168,12 +170,12 @@ $("fresh").onclick=()=>{P.seed=1+Math.floor(Math.random()*999999);rebuild()};
   $("c"+id).onclick=e=>{if(!nets)return;const b=e.target.getBoundingClientRect(),pos=place(nets[i],b.width);let best=0,bd=1e9;
     for(let v=0;v<nets[i].n;v++){const[x,y]=pos(v),d=(x-e.clientX+b.left)**2+(y-e.clientY+b.top)**2;if(d<bd)bd=d,best=v}
     if(bd>625)return;const s=new Set(start.nodes);s.has(best)?s.delete(best):s.add(best);custom=[...s].sort((x,y)=>x-y);recompute()}});
-function ui(){for(const id of["A","B"]){const f="share"+(both()?"A":id);$("share"+id).value=P[f];$("v"+id).textContent=P[f]+"%"}$("shareB").disabled=both();$("rule").value=P.rule;
+function ui(){for(const id of["A","B"]){const f="share"+(same()?"A":id);$("share"+id).value=P[f];$("v"+id).textContent=P[f]+"%"}$("shareB").disabled=same();$("rule").value=P.rule;
   for(const[f]of FIELDS){const e=$(f);if(e){e.value=P[f];$("v_"+f).textContent=f==="initial"&&custom?custom.length:PC.includes(f)?P[f]+"%":P[f]}}
   for(const[f]of CHECKS)if($(f))$(f).checked=P[f];
   if($("initial")){$("initial").max=Math.min(30,E.capacity(P)-(P.rule==="competing"?P.correctors:0));$("initial").disabled=!!custom}
   if($("correctors"))$("correctors").max=Math.min(30,E.capacity(P)-(custom?0:P.initial));
-  $("who").value=start?start.nodes.join(" "):"";$("whoNote").textContent="";$("many").disabled=$("toml").disabled=!!custom;$("hand").textContent=custom?L().hand:"";chart()}
+  $("who").value=start?start.nodes.join(" "):"";$("whoNote").textContent="";$("many").disabled=$("toml").disabled=!!custom;$("hand").textContent=custom?L().hand:twin()?L().twinNote:"";chart()}
 const svg=(s)=>`<svg viewBox="0 0 16 16" style="color:var(${COL[s]})">${['<path fill="currentColor" d="M8 0l8 8-8 8-8-8z"/>','<circle cx="8" cy="8" r="6" fill="currentColor"/>','<path fill="currentColor" d="M8 2l7 12H1z"/>','<circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2"/>','<path fill="currentColor" d="M2 2h12v12H2z"/>','<path fill="none" stroke="currentColor" stroke-width="2.5" d="M3 3l10 10M13 3L3 13"/>'][s]}</svg>`;
 function words(){document.documentElement.lang=lang;for(const e of document.querySelectorAll("[data-t]"))e.textContent=L()[e.dataset.t];
   $("lang").textContent=lang==="it"?"English":"Italiano";

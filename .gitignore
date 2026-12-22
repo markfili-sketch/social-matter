@@ -7,3 +7,4 @@ results/v2-*/edges.csv.gz
 results/v3-*/edges.csv.gz
 results/scenarios/*/runs.csv
 results/scenarios/*/loops.csv
+node_modules/

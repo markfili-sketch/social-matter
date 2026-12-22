@@ -4,7 +4,7 @@
   "input_sha256": {},
   "engine": {
     "version": "0.2.0",
-    "graphdyn_sha256": "8aca0748d2f82d3735c0ad652b94aa1f806c569222a0ee87a5df9fa07c2c9c19"
+    "graphdyn_sha256": "7b4eaa1189d12d4c803879658266f1c4b15ee9f613884eaf4b77e2359055ce93"
   },
   "python": "3.13.18",
   "packages": {

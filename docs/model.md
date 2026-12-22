@@ -33,6 +33,18 @@ the final set can only grow, on a fixed graph.
 $|N(i)\cap B(t)|\ge|N(i)\cap A(t)|\ge k_A\ge k_B$ for each new $i$ in $A(t+1)$, so
 $A(t+1)\subseteq B(t+1)$. ∎
 
+**THM-007 (a cascade is two questions).** Let the starters $S$ lie in one group $G$, and
+write $F(S)$ for the final set. Then $F(S)\subseteq F(G)$, with equality iff
+$G\subseteq F(S)$.
+*Proof.* The inclusion is THM-004. If $G\subseteq F(S)$, then
+$F(G)\subseteq F(F(S))=F(S)$. The converse holds because $G\subseteq F(G)$. ∎
+
+So a run that fills its group ends exactly like a run where the whole group starts.
+*Ignition* asks whether these starters fill $G$. It is the only place where their number
+and position matter. *Passage* asks whether a full $G$ reaches the others, and it depends
+on the network and on $k$ alone. A run that stops short of a full group can still reach
+outsiders, never more than a full one.
+
 No such monotonicity holds between the two networks of a pair, because their edge
 sets are not nested. The sign of the main difference is an empirical question.
 

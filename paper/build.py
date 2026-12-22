@@ -1,7 +1,9 @@
 """Fill paper/template.md with numbers from saved results and write paper/paper.md.
 
 Numbers are never typed by hand. A placeholder is {{EXPERIMENT.column|format}},
-or {{v2:EXPERIMENT:ARM:column|format}} and {{v2:TEST:column|format}} for version 2.
+or {{v2:EXPERIMENT:ARM:column|format}} and {{v2:TEST:column|format}} for study 2.
+Study 3 uses {{v3:EXPERIMENT:SHARE:TREATMENT:column|format}} (or EXPERIMENT:FAMILY:SHARE:...
+outside the main family) and {{v3:TEST:column|format}}.
 """
 
 import re
@@ -15,6 +17,7 @@ FORMATS = {
     "pct0": lambda v: f"{100 * v:.0f}%",
     "pp": lambda v: f"{100 * v:.1f}".replace("-0.0", "0.0").replace("-", "−"),
     "p": lambda v: "< 0.0001" if v < 1e-4 else f"{v:.4f}",
+    "two": lambda v: f"{v:,.2f}",
     "int": lambda v: f"{int(v):,}",
 }
 
@@ -47,11 +50,20 @@ def build() -> str:
     for _, row in pd.read_csv(second / "tests.csv").iterrows():
         v2.update({f"{row['test_id']}:{c}": row[c] for c in row.index})
 
-    def fill_v2(match):
-        return FORMATS[match[2]](v2[match[1]])
+    third = ROOT / "results" / "v3-main"
+    v3 = {}
+    for _, row in pd.read_csv(third / "summary.csv").iterrows():
+        family = "" if row["family"] == "lattice" else f"{row['family']}:"
+        name = f"{row['experiment_id']}:{family}{row['share']:.2f}:{row['treatment']}"
+        v3.update({f"{name}:{c}": row[c] for c in row.index})
+    for _, row in pd.read_csv(third / "tests.csv").iterrows():
+        v3.update({f"{row['test_id']}:{c}": row[c] for c in row.index})
+
+    def fill_study(match):
+        return FORMATS[match[3]]((v2 if match[1] == "v2" else v3)[match[2]])
 
     text = (ROOT / "paper" / "template.md").read_text()
-    text = re.sub(r"\{\{v2:([\w:.-]+)\|(\w+)\}\}", fill_v2, text)
+    text = re.sub(r"\{\{(v[23]):([\w:.-]+)\|(\w+)\}\}", fill_study, text)
     return re.sub(r"\{\{([\w-]+)\.(\w+)(?:\|(\w+))?\}\}", fill, text)
 
 
