@@ -4,6 +4,7 @@
 """
 
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 import matplotlib
@@ -12,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from social_matter.paired import holm, mcnemar, wilson
+from social_matter.paired import binomial_exact, holm, mcnemar, scientific, wilson
 
 CONTRASTS = {"EXP-19": ("random groups, NetworkX", 0.10, 0.02, 0.70),
              "EXP-20-korea": ("real ties, Korean villages", 0.20, 0.05, 0.70),
@@ -41,16 +42,20 @@ def confirm(runs, adoption):
         for other in (low, high):
             result = mcnemar(wide[other], wide[middle])
             rows.append({"experiment_id": exp, "contrast": f"cascades at {middle:.0%} minus {other:.0%}",
-                         "estimate": result["difference"], "p_value": result["p_value"],
+                         "estimate": result["difference"],
+                         "p_value": binomial_exact(result["only_first"],
+                                                   result["only_first"] + result["only_second"]),
                          "predicted": result["difference"] > 0})
     for r in adoption[adoption["contrast"].isin(CONFIRMATORY)].itertuples():
         value = r.odds_ratio if r.experiment_id == "EXP-21" else r.estimate
         sign = {"EXP-21": value > 1}.get(r.experiment_id, value < 0 if "curv" in r.contrast else value > 0)
         rows.append({"experiment_id": f"{r.experiment_id}-{r.place}", "contrast": r.contrast,
-                     "estimate": value, "p_value": r.p_value, "predicted": sign})
+                     "estimate": value, "p_value": Fraction(r.p_value), "predicted": sign})
     table = pd.DataFrame(rows)
-    table["p_holm"] = holm(table["p_value"].tolist())
-    table["supported"] = table["predicted"] & (table["p_holm"] < 0.05)
+    adjusted = holm(table["p_value"].tolist())
+    table["supported"] = [bool(ok) and p < 0.05 for ok, p in zip(table["predicted"], adjusted)]
+    table["p_value"] = [scientific(p) for p in table["p_value"]]  # some are too small for a float
+    table["p_holm"] = [scientific(p) for p in adjusted]
     return table
 
 

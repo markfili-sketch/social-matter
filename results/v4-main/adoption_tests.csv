@@ -1,0 +1,11 @@
+experiment_id,place,contrast,odds_ratio,null_median,null_low,null_high,p_value,estimate,peak
+EXP-21,korea,two or more against one,1.38708,1.00275,0.753567,1.32776,0.0233977,,
+EXP-21,korea,one against none,1.51518,0.998075,0.734239,1.34781,0.00879912,,
+EXP-22,korea,curvature of adoption over share,,,,,0.739726,0.0094147,0.38262
+EXP-22,korea,rank correlation of adoption with predicted_reach,,,,,0.592941,0.113077,
+EXP-22,korea,rank correlation of adoption with mean_degree,,,,,0.929507,0.0207692,
+EXP-21,brazil,two or more against one,1.19469,0.999539,0.696997,1.43267,0.317768,,
+EXP-21,brazil,one against none,1.88828,0.998356,0.694232,1.42548,0.0009999,,
+EXP-22,brazil,curvature of adoption over share,,,,,0.374363,0.0471356,0.368139
+EXP-22,brazil,rank correlation of adoption with predicted_reach,,,,,0.757324,-0.109091,
+EXP-22,brazil,rank correlation of adoption with mean_degree,,,,,0.817518,-0.0909091,

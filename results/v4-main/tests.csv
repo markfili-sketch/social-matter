@@ -1,0 +1,13 @@
+experiment_id,contrast,estimate,p_value,predicted,supported,p_holm
+EXP-19,cascades at 10% minus 2%,0.8825,4.25118E-529,True,True,5.10142E-528
+EXP-19,cascades at 10% minus 70%,0.5565,5.18344E-259,True,True,5.18344E-258
+EXP-20-korea,cascades at 20% minus 5%,0.5155,9.80040E-265,True,True,1.07804E-263
+EXP-20-korea,cascades at 20% minus 70%,0.291,5.46962E-117,True,True,3.82874E-116
+EXP-20-brazil,cascades at 20% minus 5%,0.389,2.58407E-181,True,True,2.32567E-180
+EXP-20-brazil,cascades at 20% minus 70%,0.3055,6.07855E-124,True,True,4.86284E-123
+EXP-21-korea,two or more against one,1.38708,2.33977E-2,True,False,1.40386E-1
+EXP-22-korea,curvature of adoption over share,0.0094147,7.39726E-1,False,False,1.00000E+0
+EXP-22-korea,rank correlation of adoption with predicted_reach,0.113077,5.92941E-1,True,False,1.00000E+0
+EXP-21-brazil,two or more against one,1.19469,3.17768E-1,True,False,1.00000E+0
+EXP-22-brazil,curvature of adoption over share,0.0471356,3.74363E-1,False,False,1.00000E+0
+EXP-22-brazil,rank correlation of adoption with predicted_reach,-0.109091,7.57324E-1,False,False,1.00000E+0
