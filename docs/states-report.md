@@ -1,6 +1,6 @@
 # Study 6: laws spreading between the US states
 
-[Protocol](protocol-v6.md), frozen in commit `482bab0` before these results. Files:
+[Protocol](protocol-v6.md), frozen in commit `45c4492` before these results. Files:
 `results/v6-main/`. To repeat: `make states` (about 2 minutes).
 
 **Laws do follow borders, but the two-contact rule is not supported.** One bordering state
