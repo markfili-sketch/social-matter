@@ -3,6 +3,8 @@ message: "Draft, not released. All rights reserved."
 title: "SOCIAL MATTER: a paired threshold simulation on synthetic networks"
 type: software
 version: 0.3.0
+url: "https://k0lab.com"
+repository-code: "https://github.com/markfili-sketch/social-matter"
 authors:
   - family-names: Filipchuk
     given-names: Markiyan
